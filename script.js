@@ -1,21 +1,114 @@
 document.getElementById("year").textContent = new Date().getFullYear();
 
-const filterButtons = document.querySelectorAll(".tab-btn");
-const projectRows = document.querySelectorAll(".proj-row");
+const viewTabs = document.querySelectorAll(".view-tab");
+const viewPanels = document.querySelectorAll(".view-panel");
 
-filterButtons.forEach((btn) => {
+function switchView(viewName) {
+  viewTabs.forEach((tab) => {
+    const active = tab.getAttribute("data-view") === viewName;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", String(active));
+  });
+
+  viewPanels.forEach((panel) => {
+    panel.classList.toggle("active", panel.id === `view-${viewName}`);
+  });
+}
+
+viewTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    switchView(tab.getAttribute("data-view"));
+  });
+});
+
+document.querySelectorAll("[data-jump]").forEach((el) => {
+  el.addEventListener("click", () => {
+    switchView(el.getAttribute("data-jump"));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+// Tech stack filter
+const stackBtns = document.querySelectorAll("[data-stack-filter]");
+const stackBoxes = document.querySelectorAll(".stack-box");
+
+stackBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
-    filterButtons.forEach((b) => b.classList.remove("active"));
+    stackBtns.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-
-    const filter = btn.getAttribute("data-filter");
-    projectRows.forEach((row) => {
-      const cat = row.getAttribute("data-category");
-      if (filter === "all" || cat === filter) {
-        row.classList.remove("hidden");
-      } else {
-        row.classList.add("hidden");
-      }
+    const filter = btn.getAttribute("data-stack-filter");
+    stackBoxes.forEach((box) => {
+      const type = box.getAttribute("data-stack-type");
+      box.classList.toggle("hidden", filter !== "all" && type !== filter);
     });
+  });
+});
+
+// Interactive mini terminal
+const miniForm = document.getElementById("mini-form");
+const miniInput = document.getElementById("mini-input");
+const miniOutput = document.getElementById("mini-output");
+
+const commands = {
+  help: "Available: help, whoami, projects, stack, contact, clear",
+  whoami: "Jayantha Nayak — ETL/Data Eng (Snowflake, Azure, Databricks) + K8s Security & Systems Builder",
+  projects: "1) k8s_security_assessment  2) tulu-model  3) ecommerce_microservices",
+  stack: "Beyond Resume: Kubernetes, FastAPI, Redis, PostgreSQL, TypeScript, React Native, Terraform, x86 Assembly, NMT, OCR",
+  contact: "Email: jayanthanayak28@gmail.com | Phone: +91-9483412141 | GH: @Jayantha1028",
+};
+
+miniForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const cmd = miniInput.value.trim().toLowerCase();
+  if (!cmd) return;
+
+  if (cmd === "clear") {
+    miniOutput.innerHTML = "";
+    miniInput.value = "";
+    return;
+  }
+
+  const cmdLine = document.createElement("div");
+  cmdLine.innerHTML = `<span class="prompt">$</span> ${cmd}`;
+  const respLine = document.createElement("div");
+  respLine.className = "out-line";
+  respLine.textContent = commands[cmd] || `Unknown command: '${cmd}'. Try 'help'.`;
+
+  miniOutput.appendChild(cmdLine);
+  miniOutput.appendChild(respLine);
+  miniOutput.scrollTop = miniOutput.scrollHeight;
+  miniInput.value = "";
+});
+
+// Command Palette Modal (Cmd/Ctrl+K)
+const cliModal = document.getElementById("cli-modal");
+const openCli = document.getElementById("open-cli");
+const closeCli = document.getElementById("close-cli");
+
+openCli.addEventListener("click", () => {
+  cliModal.hidden = false;
+});
+
+closeCli.addEventListener("click", () => {
+  cliModal.hidden = true;
+});
+
+cliModal.addEventListener("click", (e) => {
+  if (e.target === cliModal) cliModal.hidden = true;
+});
+
+document.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    cliModal.hidden = !cliModal.hidden;
+  } else if (e.key === "Escape") {
+    cliModal.hidden = true;
+  }
+});
+
+document.querySelectorAll("[data-cmd-view]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    switchView(btn.getAttribute("data-cmd-view"));
+    cliModal.hidden = true;
   });
 });
