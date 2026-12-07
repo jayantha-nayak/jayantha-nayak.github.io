@@ -1,5 +1,22 @@
 document.getElementById("year").textContent = new Date().getFullYear();
 
+// Profile Theme Switcher
+const themeSelect = document.getElementById("theme-select");
+const validThemes = ["workbench", "swiss", "terminal", "blueprint"];
+
+function applyTheme(theme) {
+  const chosen = validThemes.includes(theme) ? theme : "workbench";
+  document.documentElement.setAttribute("data-theme", chosen);
+  themeSelect.value = chosen;
+  localStorage.setItem("jn-profile-theme", chosen);
+}
+
+applyTheme(localStorage.getItem("jn-profile-theme") || "workbench");
+
+themeSelect.addEventListener("change", (e) => {
+  applyTheme(e.target.value);
+});
+
 const viewTabs = document.querySelectorAll(".view-tab");
 const viewPanels = document.querySelectorAll(".view-panel");
 
@@ -50,7 +67,7 @@ const miniInput = document.getElementById("mini-input");
 const miniOutput = document.getElementById("mini-output");
 
 const commands = {
-  help: "Available: help, whoami, projects, stack, contact, clear",
+  help: "Available: help, whoami, projects, stack, theme <workbench|swiss|terminal|blueprint>, contact, clear",
   whoami: "Jayantha Nayak — ETL/Data Eng (Snowflake, Azure, Databricks) + K8s Security & Systems Builder",
   projects: "1) k8s_security_assessment  2) tulu-model  3) ecommerce_microservices",
   stack: "Beyond Resume: Kubernetes, FastAPI, Redis, PostgreSQL, TypeScript, React Native, Terraform, x86 Assembly, NMT, OCR",
@@ -68,11 +85,22 @@ miniForm.addEventListener("submit", (e) => {
     return;
   }
 
+  let outputText = commands[cmd];
+  if (cmd.startsWith("theme ")) {
+    const requested = cmd.replace("theme ", "").trim();
+    if (validThemes.includes(requested)) {
+      applyTheme(requested);
+      outputText = `Switched profile theme to '${requested}'.`;
+    } else {
+      outputText = `Unknown theme '${requested}'. Options: workbench, swiss, terminal, blueprint.`;
+    }
+  }
+
   const cmdLine = document.createElement("div");
   cmdLine.innerHTML = `<span class="prompt">$</span> ${cmd}`;
   const respLine = document.createElement("div");
   respLine.className = "out-line";
-  respLine.textContent = commands[cmd] || `Unknown command: '${cmd}'. Try 'help'.`;
+  respLine.textContent = outputText || `Unknown command: '${cmd}'. Try 'help'.`;
 
   miniOutput.appendChild(cmdLine);
   miniOutput.appendChild(respLine);
@@ -109,6 +137,13 @@ document.addEventListener("keydown", (e) => {
 document.querySelectorAll("[data-cmd-view]").forEach((btn) => {
   btn.addEventListener("click", () => {
     switchView(btn.getAttribute("data-cmd-view"));
+    cliModal.hidden = true;
+  });
+});
+
+document.querySelectorAll("[data-cmd-theme]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    applyTheme(btn.getAttribute("data-cmd-theme"));
     cliModal.hidden = true;
   });
 });

@@ -1,5 +1,6 @@
 :root {
   --bg: #eceae4;
+  --grid-dot: #c8c5bc;
   --surface: #ffffff;
   --surface-alt: #f5f4ef;
   --ink: #141413;
@@ -9,6 +10,99 @@
   --amber: #ffcf56;
   --sky: #9de0ff;
   --coral: #ff6b4a;
+  --shadow-sm: 2px 2px 0 var(--border);
+  --shadow-md: 4px 4px 0 var(--border);
+  --shadow-lg: 5px 5px 0 var(--border);
+  --shadow-xl: 6px 6px 0 var(--border);
+}
+
+[data-theme="swiss"] {
+  --bg: #f6f5f1;
+  --grid-dot: transparent;
+  --surface: #ffffff;
+  --surface-alt: #eeece5;
+  --ink: #111111;
+  --muted: #5a5a56;
+  --border: #111111;
+  --lime: #d94426;
+  --amber: #eeece5;
+  --sky: #eeece5;
+  --coral: #d94426;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+}
+
+[data-theme="swiss"] .view-tab.active,
+[data-theme="swiss"] .btn-brutal.primary,
+[data-theme="swiss"] .btn-brutal.active,
+[data-theme="swiss"] .highlight-mark,
+[data-theme="swiss"] .accent-lime,
+[data-theme="swiss"] .badge-beyond {
+  color: #ffffff;
+}
+
+[data-theme="terminal"] {
+  --bg: #0b0f14;
+  --grid-dot: #1c2430;
+  --surface: #121821;
+  --surface-alt: #18202c;
+  --ink: #e6edf3;
+  --muted: #8b949e;
+  --border: #30363d;
+  --lime: #2ea043;
+  --amber: #d29922;
+  --sky: #1f6feb;
+  --coral: #f85149;
+  --shadow-sm: 0 0 0 1px var(--border);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 8px 26px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="terminal"] .view-tab.active,
+[data-theme="terminal"] .btn-brutal.primary,
+[data-theme="terminal"] .btn-brutal.active,
+[data-theme="terminal"] .highlight-mark,
+[data-theme="terminal"] .accent-lime,
+[data-theme="terminal"] .accent-sky,
+[data-theme="terminal"] .status-chip,
+[data-theme="terminal"] .badge-beyond {
+  color: #ffffff;
+}
+
+[data-theme="terminal"] .accent-amber {
+  color: #111111;
+}
+
+[data-theme="blueprint"] {
+  --bg: #0a2463;
+  --grid-dot: rgba(147, 197, 253, 0.25);
+  --surface: #102e7a;
+  --surface-alt: #16398f;
+  --ink: #f0f7ff;
+  --muted: #b6d0f7;
+  --border: #60a5fa;
+  --lime: #38bdf8;
+  --amber: #fbbf24;
+  --sky: #1e40af;
+  --coral: #fb7185;
+  --shadow-sm: 2px 2px 0 rgba(96, 165, 250, 0.45);
+  --shadow-md: 4px 4px 0 rgba(96, 165, 250, 0.45);
+  --shadow-lg: 5px 5px 0 rgba(96, 165, 250, 0.45);
+  --shadow-xl: 6px 6px 0 rgba(96, 165, 250, 0.45);
+}
+
+[data-theme="blueprint"] .view-tab.active,
+[data-theme="blueprint"] .btn-brutal.primary,
+[data-theme="blueprint"] .btn-brutal.active,
+[data-theme="blueprint"] .highlight-mark,
+[data-theme="blueprint"] .accent-lime,
+[data-theme="blueprint"] .accent-amber,
+[data-theme="blueprint"] .status-chip,
+[data-theme="blueprint"] .badge-beyond {
+  color: #091b47;
 }
 
 *,
@@ -20,11 +114,12 @@
 body {
   margin: 0;
   background-color: var(--bg);
-  background-image: radial-gradient(#c8c5bc 1px, transparent 1px);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
   background-size: 20px 20px;
   color: var(--ink);
   font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.55;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .mono {
@@ -55,7 +150,7 @@ a {
   gap: 1rem;
   background: var(--surface);
   border: 2px solid var(--border);
-  box-shadow: 4px 4px 0 var(--border);
+  box-shadow: var(--shadow-md);
   padding: 0.75rem 1.15rem;
   margin-bottom: 1.5rem;
 }
@@ -110,7 +205,29 @@ a {
 .cmd-right {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.6rem;
+}
+
+.theme-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 2px solid var(--border);
+  background: var(--surface-alt);
+  padding: 0.25rem 0.55rem;
+  font-weight: 600;
+}
+
+.theme-picker select {
+  background: transparent;
+  color: var(--ink);
+  border: none;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
 }
 
 .cli-trigger,
@@ -156,7 +273,7 @@ a {
 .tile {
   background: var(--surface);
   border: 2px solid var(--border);
-  box-shadow: 5px 5px 0 var(--border);
+  box-shadow: var(--shadow-lg);
   padding: 1.4rem;
 }
 
@@ -385,7 +502,7 @@ a {
 .showcase-card {
   background: var(--surface);
   border: 2px solid var(--border);
-  box-shadow: 6px 6px 0 var(--border);
+  box-shadow: var(--shadow-xl);
   padding: 1.6rem;
 }
 
