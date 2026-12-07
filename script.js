@@ -4,7 +4,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 const themeSelect = document.getElementById("theme-select");
 const templateSelect = document.getElementById("template-select");
 const validThemes = ["workbench", "swiss", "terminal", "blueprint"];
-const validTemplates = ["bento", "scroll", "split", "compact"];
+const validTemplates = ["workbench", "cv", "ssh", "dossier"];
 
 function applyTheme(theme) {
   const chosen = validThemes.includes(theme) ? theme : "workbench";
@@ -14,14 +14,14 @@ function applyTheme(theme) {
 }
 
 function applyTemplate(template) {
-  const chosen = validTemplates.includes(template) ? template : "bento";
+  const chosen = validTemplates.includes(template) ? template : "workbench";
   document.documentElement.setAttribute("data-template", chosen);
   templateSelect.value = chosen;
   localStorage.setItem("jn-profile-template", chosen);
 }
 
 applyTheme(localStorage.getItem("jn-profile-theme") || "workbench");
-applyTemplate(localStorage.getItem("jn-profile-template") || "bento");
+applyTemplate(localStorage.getItem("jn-profile-template") || "workbench");
 
 themeSelect.addEventListener("change", (e) => {
   applyTheme(e.target.value);
@@ -172,5 +172,56 @@ document.querySelectorAll("[data-cmd-template]").forEach((btn) => {
   btn.addEventListener("click", () => {
     applyTemplate(btn.getAttribute("data-cmd-template"));
     cliModal.hidden = true;
+  });
+});
+
+// Terminal OS Profile Template interactions
+const sshForm = document.getElementById("ssh-form");
+const sshInput = document.getElementById("ssh-input");
+const sshDynamic = document.getElementById("ssh-dynamic");
+const sshScreen = document.getElementById("ssh-screen");
+
+const sshOutputs = {
+  about:
+    "NOTE ABOUT ME: B.E. ECE (8.9 CGPA) -> ~3 yrs at TietoEVRY (Snowflake, Azure, Databricks, SQL Server). Outside work: building K8s ML security scanners, Unicode 16.0 Tulu/Tigalari NLP, FastAPI microservices, and x86 kernels.",
+  projects:
+    "[01] k8s_security_assessment — 56-rule AST scanner, SBOM unpacker, 349+ SQLite CVEs, GMM + Isolation Forest, Helm v2.0.0 (649+ tests)\n[02] tulu-model — Unicode 16.0 Tigalari engine, 1,000-word lexicon, 1886 Basel Mission Dict OCR, Tulu-NMT\n[03] ecommerce_microservices — FastAPI, Redis, PostgreSQL, Docker Compose, Kubernetes, Razorpay",
+  stack:
+    "BEYOND RESUME: TypeScript, JS, React 18, React Native, Expo, Tailwind, Vite, FastAPI, Redis, PostgreSQL, K8s, Docker, Helm, Terraform, Prometheus, SARIF, SBOM, CIS K8s, x86 Assembly, Limine, NDN/UDP, NMT, OCR, Unicode 16.0\nCORE RESUME: Snowflake, SQL Server, MySQL, Python, PySpark, C, Azure, Databricks, AWS Glue, Informatica, SnapLogic, Power BI, MongoDB",
+  career:
+    "2023-2025: Associate Software Engineer @ TietoEVRY (+30% data efficiency, -40% proc load time, -60% deploy time, -95% validation time)\n2022-2023: Trainee Engineer @ TietoEVRY R&D\n2018-2022: B.E. ECE @ MITE (8.9/10) | Certs: Azure Data Fundamentals, Snowflake Badge, Power BI, Gen AI, Tech Utsav, Team Kudos",
+};
+
+function runSshCommand(raw) {
+  const cmd = raw.trim().toLowerCase();
+  if (!cmd) return;
+  if (cmd === "clear") {
+    sshDynamic.innerHTML = "";
+    return;
+  }
+  const line = document.createElement("div");
+  line.style.marginTop = "0.75rem";
+  line.innerHTML = `<span class="prompt">jayantha@blr:~$</span> ${cmd}`;
+  const resp = document.createElement("pre");
+  resp.style.margin = "0.25rem 0 0";
+  resp.style.whiteSpace = "pre-wrap";
+  resp.style.color = "#c9d1d9";
+  resp.textContent = sshOutputs[cmd] || `Command not found: '${cmd}'. Try: about, projects, stack, career, clear`;
+  sshDynamic.appendChild(line);
+  sshDynamic.appendChild(resp);
+  sshScreen.scrollTop = sshScreen.scrollHeight;
+}
+
+if (sshForm) {
+  sshForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    runSshCommand(sshInput.value);
+    sshInput.value = "";
+  });
+}
+
+document.querySelectorAll("[data-ssh-cmd]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    runSshCommand(btn.getAttribute("data-ssh-cmd"));
   });
 });

@@ -29,16 +29,16 @@
       </nav>
 
       <div class="cmd-right">
-        <label class="theme-picker mono" title="Switch layout template">
-          <span>TEMPLATE:</span>
-          <select id="template-select" aria-label="Profile template">
-            <option value="bento">Bento Tabs</option>
-            <option value="scroll">Full Page</option>
-            <option value="split">Split Sidebar</option>
-            <option value="compact">Compact Feed</option>
+        <label class="theme-picker mono" title="Switch profile display template">
+          <span>PROFILE VIEW:</span>
+          <select id="template-select" aria-label="Profile display template">
+            <option value="workbench">Workbench (Bento)</option>
+            <option value="cv">Executive CV</option>
+            <option value="ssh">Terminal OS</option>
+            <option value="dossier">Editorial Dossier</option>
           </select>
         </label>
-        <label class="theme-picker mono" title="Switch profile theme">
+        <label class="theme-picker mono" title="Switch color theme">
           <span>THEME:</span>
           <select id="theme-select" aria-label="Profile theme">
             <option value="workbench">Workbench</option>
@@ -388,6 +388,157 @@
       </div>
     </section>
 
+    <!-- ALTERNATE PROFILE VIEW 2: EXECUTIVE CV -->
+    <section id="template-cv" class="alt-template">
+      <div class="cv-sheet">
+        <header class="cv-header">
+          <div>
+            <h1>JAYANTHA NAYAK</h1>
+            <p class="cv-role">Data &amp; ETL Engineer &bull; Cloud-Native &amp; Kubernetes Security Builder</p>
+          </div>
+          <div class="cv-contact mono">
+            <span>Bangalore, India</span>
+            <span>+91-9483412141</span>
+            <a href="mailto:jayanthanayak28@gmail.com">jayanthanayak28@gmail.com</a>
+            <a href="https://github.com/Jayantha1028" target="_blank" rel="noopener noreferrer">github.com/Jayantha1028</a>
+          </div>
+        </header>
+
+        <div class="cv-block">
+          <h2 class="mono">A NOTE ABOUT ME</h2>
+          <p>
+            Started in Electronics &amp; Communication Engineering (8.9 CGPA) and spent ~3 years at TietoEVRY (Healthcare &amp; Insurance) building Snowflake warehouses, Azure pipelines, and SQL Server automation. Outside work, I refuse to treat any layer of computing as a black box &mdash; building an ML-powered Kubernetes CNAPP scanner, a Unicode 16.0 Tigalari script &amp; Tulu translation model, and FastAPI microservices.
+          </p>
+        </div>
+
+        <div class="cv-block">
+          <h2 class="mono">SELECTED PROJECTS (3)</h2>
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <strong>Kubernetes ML Security Assessment Platform (<code>k8s_security_assessment</code>)</strong>
+              <span class="mono">649+ Tests &bull; CNAPP</span>
+            </div>
+            <p>56-rule AST static scanner, pure-Python container image layer SBOM unpacker, embedded SQLite CVE DB (349+ CVEs), GMM + Isolation Forest runtime anomaly detector, and Helm v2.0.0 admission enforcement.</p>
+          </div>
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <strong>Tulu Model &amp; Tigalari Script Engine (<code>tulu-model</code>)</strong>
+              <span class="mono">Unicode 16.0 &bull; NMT</span>
+            </div>
+            <p>Unicode 16.0 Tigalari script engine, 1,000-word lexicon, digitized 1886 Basel Mission Dictionary, AATA OCR collector, and Tulu-NMT neural translation pipeline.</p>
+          </div>
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <strong>High-Availability E-Commerce Microservices (<code>ecommerce_microservices</code>)</strong>
+              <span class="mono">FastAPI &bull; K8s</span>
+            </div>
+            <p>Distributed e-commerce microservices with FastAPI, Redis caching, PostgreSQL, Docker Compose, Kubernetes manifests, Go Templates, and Razorpay payments.</p>
+          </div>
+        </div>
+
+        <div class="cv-block">
+          <h2 class="mono">TECH STACK (RESUME + BEYOND RESUME)</h2>
+          <p><strong>Beyond Resume:</strong> TypeScript, JavaScript, React 18, React Native, Expo, Tailwind CSS, Vite, FastAPI, Redis, PostgreSQL, SQLite, Kubernetes, Docker, Helm, Terraform (HCL), GitHub Actions, Prometheus, SARIF, CycloneDX/SPDX SBOM, CIS K8s, GMM/Isolation Forest, NMT, OCR, Unicode 16.0, x86 Assembly, Limine, NDN/UDP, PowerShell, Scilab.</p>
+          <p><strong>Core Resume:</strong> Snowflake, SQL Server (SSMS), MySQL, Python, PySpark, C, Azure (Blob, Synapse, Functions, Analytics, DevOps/Pipelines), Databricks, AWS Glue, Informatica Cloud, SnapLogic, Power BI, MongoDB, Git, SAFe Agile.</p>
+        </div>
+
+        <div class="cv-block">
+          <h2 class="mono">EXPERIENCE &amp; CREDENTIALS</h2>
+          <div class="cv-entry">
+            <div class="cv-entry-head"><strong>Associate Software Engineer &mdash; TietoEVRY</strong><span class="mono">Oct 2023 &ndash; Aug 2025</span></div>
+            <p>Snowflake + Azure + Databricks (+30% efficiency), legacy stored proc optimization (-40% load time), Python-to-Git deployment utility (-60% deploy time), and automated Data Validation Tool (-95% manual effort).</p>
+          </div>
+          <div class="cv-entry">
+            <div class="cv-entry-head"><strong>Trainee Engineer &mdash; TietoEVRY (Digital Innovation R&amp;D)</strong><span class="mono">Aug 2022 &ndash; Sep 2023</span></div>
+            <p>SQL migration validation (SQL Server, MySQL, Informatica, Snowflake), ETL Validation Tool (-60% time), distributed DB ER modeling.</p>
+          </div>
+          <div class="cv-entry">
+            <div class="cv-entry-head"><strong>B.E. Electronics &amp; Communication &mdash; MITE Karnataka</strong><span class="mono">2018 &ndash; 2022 &bull; CGPA 8.9/10</span></div>
+            <p>Certifications &amp; Awards: Microsoft Azure Data Fundamentals (2025), Snowflake Badge (2024), Power BI Workshop (2024), Tech Utsav Award (2024), Gen AI Fundamentals (2024), Team Kudos Award (2024).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALTERNATE PROFILE VIEW 3: TERMINAL OS -->
+    <section id="template-ssh" class="alt-template">
+      <div class="ssh-window">
+        <div class="ssh-titlebar mono">
+          <span>jayantha@blr-workstation: ~ (ssh)</span>
+          <div class="ssh-quick-btns">
+            <button class="ssh-btn mono" data-ssh-cmd="about">cat about.md</button>
+            <button class="ssh-btn mono" data-ssh-cmd="projects">ls projects/</button>
+            <button class="ssh-btn mono" data-ssh-cmd="stack">cat stack.json</button>
+            <button class="ssh-btn mono" data-ssh-cmd="career">cat career.log</button>
+          </div>
+        </div>
+        <div id="ssh-screen" class="ssh-screen mono">
+          <div class="ssh-line"><span class="prompt">jayantha@blr:~$</span> neofetch --profile</div>
+          <pre class="ssh-ascii">
+   _                         _   _
+  | | __ _ _   _  __ _ _ __ | |_| |__   __ _
+  | |/ _` | | | |/ _` | '_ \| __| '_ \ / _` |
+  | | (_| | |_| | (_| | | | | |_| | | | (_| |
+ _/ |\__,_|\__, |\__,_|_| |_|\__|_| |_|\__,_|
+|__/       |___/   Data · K8s Security · NLP · Systems
+          </pre>
+          <div class="ssh-block">
+            <div><strong>HOST:</strong> Bangalore, India (MITE ECE 8.9/10 &rarr; TietoEVRY 2022-2025)</div>
+            <div><strong>PROJECTS:</strong> k8s_security_assessment | tulu-model | ecommerce_microservices</div>
+            <div><strong>BEYOND RESUME:</strong> K8s, FastAPI, Redis, PostgreSQL, TypeScript, React Native, Terraform, x86 Assembly, NMT, OCR</div>
+            <div><strong>CONTACT:</strong> jayanthanayak28@gmail.com | +91-9483412141 | github.com/Jayantha1028</div>
+          </div>
+          <div id="ssh-dynamic"></div>
+        </div>
+        <form id="ssh-form" class="ssh-prompt-row mono">
+          <span class="prompt">jayantha@blr:~$</span>
+          <input id="ssh-input" type="text" placeholder="Run: about, projects, stack, career, clear" autocomplete="off" />
+        </form>
+      </div>
+    </section>
+
+    <!-- ALTERNATE PROFILE VIEW 4: EDITORIAL DOSSIER -->
+    <section id="template-dossier" class="alt-template">
+      <div class="dossier-wrap">
+        <div class="dossier-hero">
+          <span class="mono badge-ink">DOSSIER // JAYANTHA NAYAK</span>
+          <h2>From Enterprise Data Warehouses to Bare-Metal Kernels &amp; Kubernetes ML Security.</h2>
+          <p class="dossier-quote">
+            &ldquo;I refuse to treat any layer of computing as a black box &mdash; whether that means cutting a SQL Server stored procedure's load time by 40%, training GMM anomaly detectors for Kubernetes, or digitizing an 1886 Basel Mission Tulu dictionary.&rdquo;
+          </p>
+        </div>
+
+        <div class="dossier-grid">
+          <article class="dossier-case">
+            <span class="mono">CASE STUDY 01</span>
+            <h3>k8s_security_assessment</h3>
+            <p>Full-spectrum CNAPP platform: 56-rule AST static scanner, pure-Python container layer SBOM extractor, 349+ indexed SQLite CVEs, unsupervised GMM + Isolation Forest anomaly detection, and Helm v2.0.0 dynamic admission enforcement (649+ tests passing).</p>
+          </article>
+          <article class="dossier-case">
+            <span class="mono">CASE STUDY 02</span>
+            <h3>tulu-model</h3>
+            <p>Cultural &amp; NLP engineering preserving coastal Karnataka's heritage: Unicode 16.0 Tigalari script engine, 1,000-word lexicon, 1886 Basel Mission Dictionary digitization, AATA OCR collector, and Tulu-NMT neural translation.</p>
+          </article>
+          <article class="dossier-case">
+            <span class="mono">CASE STUDY 03</span>
+            <h3>ecommerce_microservices</h3>
+            <p>Fault-tolerant distributed commerce backend built with FastAPI services, Redis caching, PostgreSQL, Docker Compose, Kubernetes orchestration, Go Templates, and live Razorpay payment flows.</p>
+          </article>
+        </div>
+
+        <div class="dossier-footer-box">
+          <div>
+            <span class="mono">ALL NON-RESUME TECH STACKS</span>
+            <p>TypeScript, JavaScript, React, React Native, Expo, Tailwind, Vite, FastAPI, Redis, PostgreSQL, Kubernetes, Docker, Helm, Terraform, Prometheus, SARIF, CycloneDX/SPDX SBOM, CIS K8s, x86 Assembly, Limine, NDN/UDP, NMT, OCR, Unicode 16.0.</p>
+          </div>
+          <div>
+            <span class="mono">CORE ENTERPRISE STACK</span>
+            <p>Snowflake, SQL Server (SSMS), MySQL, Python, PySpark, C, Azure (Blob, Synapse, Functions, Analytics, DevOps), Databricks, AWS Glue, Informatica Cloud, SnapLogic, Power BI, MongoDB.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer class="workbench-footer mono">
       <span>&copy; <span id="year"></span> JAYANTHA NAYAK &bull; +91-9483412141</span>
       <span>TARGET: JAYANTHA-NAYAK.GITHUB.IO</span>
@@ -410,10 +561,10 @@
         <button class="cmd-option" data-cmd-theme="swiss">Theme: Swiss Paper (Editorial)</button>
         <button class="cmd-option" data-cmd-theme="terminal">Theme: Midnight Ops (Dark)</button>
         <button class="cmd-option" data-cmd-theme="blueprint">Theme: Blueprint (Cobalt)</button>
-        <button class="cmd-option" data-cmd-template="bento">Template: Bento Tabs</button>
-        <button class="cmd-option" data-cmd-template="scroll">Template: Full Page Scroll</button>
-        <button class="cmd-option" data-cmd-template="split">Template: Split Sidebar</button>
-        <button class="cmd-option" data-cmd-template="compact">Template: Compact Feed</button>
+        <button class="cmd-option" data-cmd-template="workbench">Profile View: Workbench (Bento)</button>
+        <button class="cmd-option" data-cmd-template="cv">Profile View: Executive CV</button>
+        <button class="cmd-option" data-cmd-template="ssh">Profile View: Terminal OS</button>
+        <button class="cmd-option" data-cmd-template="dossier">Profile View: Editorial Dossier</button>
         <a class="cmd-option" href="https://github.com/Jayantha1028" target="_blank" rel="noopener noreferrer">Open GitHub (@Jayantha1028) &nearr;</a>
         <a class="cmd-option" href="mailto:jayanthanayak28@gmail.com">Email jayanthanayak28@gmail.com</a>
       </div>
