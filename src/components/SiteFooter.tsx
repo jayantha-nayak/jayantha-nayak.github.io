@@ -1,0 +1,46 @@
+"use client";
+
+import Link from "next/link";
+import { useTemplate } from "./TemplateProvider";
+import { portfolioData } from "@/data/portfolio";
+
+export function SiteFooter() {
+  const { mode } = useTemplate();
+
+  if (mode === "professional") {
+    return (
+      <footer className="border-t border-stone-300 bg-[#fafaf8] py-8 text-xs text-stone-500">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5">
+          <span>
+            &copy; {new Date().getFullYear()} {portfolioData.personal.name}
+          </span>
+          <div className="flex gap-5">
+            <Link href="/projects/" className="hover:text-stone-900">
+              Projects
+            </Link>
+            <Link href="/about/" className="hover:text-stone-900">
+              About
+            </Link>
+            <Link href="/resume/" className="hover:text-stone-900">
+              Resume
+            </Link>
+          </div>
+        </div>
+      </footer>
+    );
+  }
+
+  return (
+    <footer className="border-t-2 border-zinc-800 bg-[#0c0d0e] py-8 font-mono text-xs text-zinc-500">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
+        <span>
+          &copy; {new Date().getFullYear()} {portfolioData.personal.name} // {portfolioData.personal.location}
+        </span>
+        <span className="text-zinc-600">
+          Shortcut: <kbd className="border border-zinc-700 px-1 text-zinc-400">Cmd/Ctrl+K</kbd> palette &bull;{" "}
+          <kbd className="border border-zinc-700 px-1 text-zinc-400">Shift+M</kbd> switch mode
+        </span>
+      </div>
+    </footer>
+  );
+}
