@@ -1,548 +1,454 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jayantha Nayak — Data Engineer, Cloud-Native &amp; Systems Builder</title>
-  <meta name="description" content="Portfolio of Jayantha Nayak — Data & ETL Engineer, Kubernetes Security & Microservices Builder, Full-Stack Developer, and Systems Enthusiast based in Bangalore, India." />
+  <title>Jayantha Nayak — Data, Cloud &amp; Systems Engineer</title>
+  <meta name="description" content="Jayantha Nayak — Data & ETL Engineer (Snowflake, Azure, Databricks), Cloud-Native & Kubernetes Security Builder, and Systems Developer." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <nav class="nav container">
-      <a href="#top" class="brand">
-        <span class="brand-mark">&lt;JN /&gt;</span>
-        <span class="brand-name">Jayantha Nayak</span>
-      </a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links">
-        <li><a href="#about">About Me</a></li>
-        <li><a href="#tech-stack">Tech Stack</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#certifications">Credentials</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li>
-          <button id="theme-toggle" class="theme-btn" aria-label="Toggle color theme" title="Toggle light/dark theme">
-            <span class="theme-icon">☀</span>
-          </button>
-        </li>
-      </ul>
-    </nav>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="wordmark">JAYANTHA NAYAK</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#about">Note</a>
+        <a href="#projects">Projects</a>
+        <a href="#stacks">Tech Stack</a>
+        <a href="#experience">Experience</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="topbar-meta">
+        <span class="mono">BLR / IN</span>
+        <a class="mono ext-link" href="https://github.com/Jayantha1028" target="_blank" rel="noopener noreferrer">GH:@Jayantha1028</a>
+      </div>
+    </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
-    <section class="hero container">
-      <div class="hero-content">
-        <div class="status-pill">
-          <span class="pulse-dot"></span>
-          <span>Bangalore, India &bull; Open to Data, Cloud &amp; Platform Engineering</span>
+    <!-- Hero / Masthead -->
+    <section class="masthead wrap">
+      <div class="masthead-grid">
+        <div class="masthead-left">
+          <p class="eyebrow mono">INDEX 00 &mdash; PROFILE &amp; PRACTICE</p>
+          <h1>
+            Data &amp; ETL Engineer.<br />
+            <span class="serif-italic">Cloud-native &amp; systems builder.</span>
+          </h1>
         </div>
-        <h1 class="hero-title">
-          Building <span class="gradient-text">data platforms</span>,
-          <span class="gradient-text-alt">cloud-native systems</span> &amp;
-          low-level tools.
-        </h1>
-        <p class="hero-subtitle">
-          I'm <strong>Jayantha Nayak</strong> — an ETL &amp; Data Engineer with ~3 years of enterprise experience in Snowflake, Azure, and Databricks, who also builds Kubernetes security scanners, microservices, 3D web apps, and x86 OS kernels.
-        </p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">Explore Projects</a>
-          <a href="#tech-stack" class="btn btn-secondary">View Full Tech Stack</a>
-          <a href="https://github.com/Jayantha1028" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub @Jayantha1028 ↗</a>
+        <div class="masthead-right">
+          <p class="lead">
+            Nearly three years of enterprise data engineering at TietoEVRY (Snowflake, Azure, Databricks, SQL Server) paired with independent engineering across Kubernetes security, FastAPI microservices, 3D web mapping, NLP/OCR, and bare-metal x86 kernels.
+          </p>
+          <div class="masthead-actions">
+            <a href="#projects" class="btn-solid">Selected Projects</a>
+            <a href="#stacks" class="btn-outline">Full Tech Matrix</a>
+            <a href="mailto:jayanthanayak28@gmail.com" class="btn-text">jayanthanayak28@gmail.com</a>
+          </div>
         </div>
-        <div class="hero-metrics">
-          <div class="metric-card">
-            <span class="metric-value">~3 yrs</span>
-            <span class="metric-label">Enterprise Data &amp; ETL</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-value">95%</span>
-            <span class="metric-label">Validation Time Saved</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-value">30+</span>
-            <span class="metric-label">Technologies &amp; Stacks</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-value">8.9/10</span>
-            <span class="metric-label">B.E. CGPA (ECE)</span>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-cell">
+          <span class="kpi-num">~3 YRS</span>
+          <span class="kpi-label">Enterprise Data &amp; ETL</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-num">95%</span>
+          <span class="kpi-label">Validation Effort Saved</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-num">40%</span>
+          <span class="kpi-label">Stored Proc Load Reduction</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-num">8.9 / 10</span>
+          <span class="kpi-label">B.E. CGPA (ECE, MITE)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01: A Note About Me -->
+    <section id="about" class="band wrap">
+      <div class="band-grid">
+        <div class="band-rail">
+          <span class="mono band-num">01</span>
+          <h2>A Note About Me</h2>
+          <p class="mono muted">BANGALORE &amp; COASTAL KARNATAKA</p>
+        </div>
+        <div class="band-body">
+          <div class="editorial-cols">
+            <div class="editorial-prose">
+              <p class="dropcap">
+                I started in Electronics &amp; Communication Engineering before spending close to three years building enterprise data pipelines and validation systems at TietoEVRY for Healthcare &amp; Insurance clients. Most of my day-to-day work revolved around Snowflake warehousing, Azure Data services, Databricks, and untangling legacy SQL Server stored procedures.
+              </p>
+              <p>
+                What keeps me sharp outside of work is refusing to treat any layer of computing as a black box. When I want to understand how something actually works, I build a smaller version of it from scratch: an x86 OS kernel booted via Limine in Assembly and C, a zero-dependency Kubernetes security scanner with Attack Path DAGs, or a UDP Named Data Networking router.
+              </p>
+              <p>
+                I also care deeply about applying software to local culture and geography — which led to building a Unicode 16.0 Tigalari script &amp; Tulu translation engine and an interactive 3D map covering all 31 districts of Karnataka.
+              </p>
+            </div>
+            <aside class="facts-box">
+              <h3 class="mono">SPECIFICATION</h3>
+              <dl class="spec-list">
+                <div>
+                  <dt>Based In</dt>
+                  <dd>Bangalore, India</dd>
+                </div>
+                <div>
+                  <dt>Core Domain</dt>
+                  <dd>Data Engineering, ETL, Cloud Migration</dd>
+                </div>
+                <div>
+                  <dt>Independent Focus</dt>
+                  <dd>K8s Security, Microservices, OS Dev, NLP</dd>
+                </div>
+                <div>
+                  <dt>Education</dt>
+                  <dd>B.E. ECE, MITE Karnataka (2018&ndash;2022)</dd>
+                </div>
+                <div>
+                  <dt>Direct Contact</dt>
+                  <dd><a href="mailto:jayanthanayak28@gmail.com">jayanthanayak28@gmail.com</a></dd>
+                </div>
+                <div>
+                  <dt>Phone</dt>
+                  <dd><a href="tel:+919483412141">+91-9483412141</a></dd>
+                </div>
+              </dl>
+            </aside>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Note About Me Section -->
-    <section id="about" class="section container">
-      <div class="section-header">
-        <span class="section-tag">01 // A Note About Me</span>
-        <h2>Beyond the Resume</h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-note glass-card">
-          <div class="note-header">
-            <span class="mono-badge">note_about_me.md</span>
-            <span class="note-location">📍 Bangalore / Coastal Karnataka</span>
-          </div>
-          <p>
-            My engineering journey started in Electronics &amp; Communication Engineering and led me into nearly three years of enterprise data engineering at <strong>TietoEVRY</strong> (Healthcare &amp; Insurance), where I architected Snowflake data warehouses, tuned legacy SQL stored procedures, and automated Azure CI/CD pipelines.
-          </p>
-          <p>
-            Outside of my core data and ETL work, I love exploring how systems work at every layer of the stack. That curiosity has taken me from writing <strong>bare-metal x86 OS kernels</strong> in Assembly and C, to building a <strong>zero-dependency Kubernetes security scanner</strong> with Attack Path DAGs, to designing <strong>FastAPI + Redis + Kubernetes microservices</strong>, and even creating a <strong>Unicode 16.0 Tigalari script &amp; Tulu language engine</strong> to help preserve coastal Karnataka's linguistic heritage.
-          </p>
-          <p>
-            I believe the best engineers stay hands-on across boundaries — whether that means optimizing a 40% slower stored procedure, debugging a Linux/Limine bootloader, or shipping an interactive 3D map in TypeScript and WebGL.
-          </p>
-        </div>
-        <div class="about-highlights glass-card">
-          <h3>Quick Snapshot</h3>
-          <ul class="snapshot-list">
-            <li>
-              <span class="snap-key">Core Craft</span>
-              <span class="snap-val">Snowflake, Azure Data, SQL, Python, PySpark</span>
-            </li>
-            <li>
-              <span class="snap-key">Beyond Resume</span>
-              <span class="snap-val">Kubernetes, FastAPI, TypeScript, React, Terraform, x86 Assembly</span>
-            </li>
-            <li>
-              <span class="snap-key">Interests</span>
-              <span class="snap-val">Cloud Security (CNAPP), Distributed Systems, Cultural Tech (Tulu/Tigalari), OS Dev</span>
-            </li>
-            <li>
-              <span class="snap-key">Education</span>
-              <span class="snap-val">B.E. in ECE, MITE Karnataka (CGPA 8.9/10)</span>
-            </li>
-            <li>
-              <span class="snap-key">Email</span>
-              <span class="snap-val"><a href="mailto:jayanthanayak28@gmail.com">jayanthanayak28@gmail.com</a></span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Comprehensive Tech Stack Section -->
-    <section id="tech-stack" class="section container">
-      <div class="section-header">
-        <span class="section-tag">02 // Full Technical Arsenal</span>
-        <h2>Known Tech Stacks (Resume + Platform Projects)</h2>
-        <p class="section-desc">
-          Everything from my enterprise data engineering background <strong>plus</strong> all the technologies I build with across GitHub and local platform projects.
-        </p>
-      </div>
-
-      <div class="stack-legend">
-        <span class="legend-item"><span class="dot dot-beyond"></span> Beyond Resume (GitHub &amp; Platform Projects)</span>
-        <span class="legend-item"><span class="dot dot-resume"></span> Core Resume Stack</span>
-      </div>
-
-      <div class="stack-grid">
-        <!-- Category 1 -->
-        <div class="stack-card glass-card">
-          <div class="stack-card-head">
-            <h3>Frontend, Mobile &amp; 3D Web</h3>
-            <span class="badge badge-beyond">Beyond Resume</span>
-          </div>
-          <div class="pill-wrap">
-            <span class="tech-pill beyond">TypeScript</span>
-            <span class="tech-pill beyond">JavaScript (ES6+)</span>
-            <span class="tech-pill beyond">React 18</span>
-            <span class="tech-pill beyond">React Native</span>
-            <span class="tech-pill beyond">Expo</span>
-            <span class="tech-pill beyond">Tailwind CSS</span>
-            <span class="tech-pill beyond">Vite</span>
-            <span class="tech-pill beyond">HTML5 / CSS3</span>
-            <span class="tech-pill beyond">Google Maps 3D (Map3DElement)</span>
-            <span class="tech-pill beyond">Streamlit</span>
+    <!-- 02: Projects -->
+    <section id="projects" class="band wrap">
+      <div class="band-grid">
+        <div class="band-rail">
+          <span class="mono band-num">02</span>
+          <h2>Projects</h2>
+          <p class="mono muted">GITHUB, WORKSPACE &amp; ENTERPRISE</p>
+          <div class="filter-stack" role="tablist" aria-label="Filter projects">
+            <button class="tab-btn active" data-filter="all">All (10)</button>
+            <button class="tab-btn" data-filter="cloud-sec">Cloud &amp; K8s</button>
+            <button class="tab-btn" data-filter="web-ai">Web, 3D &amp; NLP</button>
+            <button class="tab-btn" data-filter="systems">OS &amp; Networking</button>
+            <button class="tab-btn" data-filter="data">Enterprise Data</button>
           </div>
         </div>
 
-        <!-- Category 2 -->
-        <div class="stack-card glass-card">
-          <div class="stack-card-head">
-            <h3>Backend, APIs &amp; Microservices</h3>
-            <span class="badge badge-beyond">Beyond Resume</span>
-          </div>
-          <div class="pill-wrap">
-            <span class="tech-pill beyond">FastAPI</span>
-            <span class="tech-pill beyond">Redis</span>
-            <span class="tech-pill beyond">PostgreSQL</span>
-            <span class="tech-pill beyond">Razorpay Payments API</span>
-            <span class="tech-pill beyond">Microservices Architecture</span>
-            <span class="tech-pill resume">Python</span>
-            <span class="tech-pill resume">MongoDB</span>
-            <span class="tech-pill resume">JSON / XML</span>
-          </div>
-        </div>
+        <div class="band-body">
+          <div class="project-list">
+            <article class="proj-row" data-category="cloud-sec">
+              <div class="proj-meta">
+                <span class="mono">GITHUB / PUBLIC</span>
+                <a class="mono proj-link" href="https://github.com/Jayantha1028/K8S_security_scanner" target="_blank" rel="noopener noreferrer">VIEW REPO &nearr;</a>
+              </div>
+              <div class="proj-main">
+                <h3>K8s Native Security Scanner</h3>
+                <p>Pure-Python CNAPP scanner &amp; Attack Path DAG engine with sub-millisecond AST scans, container layer SBOM extraction (CycloneDX/SPDX), CIS Kubernetes Benchmark v2.0, admission webhook, SARIF v2.1.0, and Prometheus OpenMetrics.</p>
+                <div class="proj-stack mono">Python &middot; Kubernetes &middot; Docker &middot; Terraform HCL &middot; SARIF &middot; SBOM</div>
+              </div>
+            </article>
 
-        <!-- Category 3 -->
-        <div class="stack-card glass-card">
-          <div class="stack-card-head">
-            <h3>DevOps, Containers &amp; Cloud-Native</h3>
-            <span class="badge badge-beyond">Beyond Resume</span>
-          </div>
-          <div class="pill-wrap">
-            <span class="tech-pill beyond">Kubernetes (K8s)</span>
-            <span class="tech-pill beyond">Docker &amp; Docker Compose</span>
-            <span class="tech-pill beyond">Terraform (HCL)</span>
-            <span class="tech-pill beyond">Helm / Go Templates</span>
-            <span class="tech-pill beyond">GitHub Actions CI/CD</span>
-            <span class="tech-pill beyond">Prometheus &amp; OpenMetrics</span>
-            <span class="tech-pill beyond">Admission Webhooks</span>
-            <span class="tech-pill resume">Azure DevOps &amp; Pipelines</span>
-            <span class="tech-pill resume">Git</span>
-          </div>
-        </div>
+            <article class="proj-row" data-category="web-ai">
+              <div class="proj-meta">
+                <span class="mono">GITHUB / PUBLIC</span>
+                <a class="proj-link mono" href="https://github.com/Jayantha1028/Tulu-translator" target="_blank" rel="noopener noreferrer">VIEW REPO &nearr;</a>
+              </div>
+              <div class="proj-main">
+                <h3>Tulu Translator &amp; Tigalari Script Engine</h3>
+                <p>Unicode 16.0 Tigalari script engine, 1,000-word lexicon, digitized 1886 Basel Mission Dictionary, OCR collector, and Tulu-NMT neural machine translation pipeline.</p>
+                <div class="proj-stack mono">Python &middot; JavaScript &middot; HTML/CSS &middot; Unicode 16.0 &middot; OCR &middot; NMT</div>
+              </div>
+            </article>
 
-        <!-- Category 4 -->
-        <div class="stack-card glass-card">
-          <div class="stack-card-head">
-            <h3>Security, Compliance &amp; SBOM</h3>
-            <span class="badge badge-beyond">Beyond Resume</span>
-          </div>
-          <div class="pill-wrap">
-            <span class="tech-pill beyond">CIS Kubernetes Benchmark</span>
-            <span class="tech-pill beyond">NSA/CISA Hardening</span>
-            <span class="tech-pill beyond">MITRE ATT&amp;CK</span>
-            <span class="tech-pill beyond">Attack Path DAG Analysis</span>
-            <span class="tech-pill beyond">SARIF v2.1.0</span>
-            <span class="tech-pill beyond">CycloneDX / SPDX SBOM</span>
-            <span class="tech-pill beyond">NIST SP 800-190</span>
-          </div>
-        </div>
+            <article class="proj-row" data-category="cloud-sec">
+              <div class="proj-meta">
+                <span class="mono">GITHUB / PUBLIC</span>
+                <a class="proj-link mono" href="https://github.com/Jayantha1028/Ecommerce-Microservices-site" target="_blank" rel="noopener noreferrer">VIEW REPO &nearr;</a>
+              </div>
+              <div class="proj-main">
+                <h3>High-Availability E-Commerce Microservices</h3>
+                <p>Distributed microservices platform built with FastAPI, Redis caching, PostgreSQL, Docker Compose, Kubernetes manifests, Go Templates, and live Razorpay payment integration.</p>
+                <div class="proj-stack mono">FastAPI &middot; Redis &middot; PostgreSQL &middot; Kubernetes &middot; Docker &middot; Razorpay</div>
+              </div>
+            </article>
 
-        <!-- Category 5 -->
-        <div class="stack-card glass-card">
-          <div class="stack-card-head">
-            <h3>Systems, OS Dev &amp; Networking</h3>
-            <span class="badge badge-beyond">Beyond Resume</span>
-          </div>
-          <div class="pill-wrap">
-            <span class="tech-pill beyond">x86 Assembly</span>
-            <span class="tech-pill beyond">OS Kernel Development</span>
-            <span class="tech-pill beyond">Limine Bootloader &amp; ISO</span>
-            <span class="tech-pill beyond">Linker Scripts (ld)</span>
-            <span class="tech-pill beyond">Make / Makefiles</span>
-            <span class="tech-pill beyond">Named Data Networking (NDN)</span>
-            <span class="tech-pill beyond">UDP Binary Protocols</span>
-            <span class="tech-pill beyond">Shell / Bash &amp; PowerShell</span>
-            <span class="tech-pill beyond">Scilab</span>
-            <span class="tech-pill resume">C</span>
-          </div>
-        </div>
+            <article class="proj-row" data-category="web-ai">
+              <div class="proj-meta">
+                <span class="mono">GITHUB / PUBLIC</span>
+                <a class="proj-link mono" href="https://github.com/Jayantha1028/3D_map" target="_blank" rel="noopener noreferrer">VIEW REPO &nearr;</a>
+              </div>
+              <div class="proj-main">
+                <h3>Karnataka in 3D</h3>
+                <p>Interactive 3D geospatial explorer across all 31 districts of Karnataka built on Google Maps 3D (<code>Map3DElement</code>) and Places API (New), featuring 375+ curated landmarks and guided 3D fly-and-orbit tours.</p>
+                <div class="proj-stack mono">JavaScript &middot; Google Maps 3D &middot; Places API &middot; CSS3</div>
+              </div>
+            </article>
 
-        <!-- Category 6 -->
-        <div class="stack-card glass-card">
-          <div class="stack-card-head">
-            <h3>Data Engineering, Cloud &amp; AI/NLP</h3>
-            <span class="badge badge-resume">Core + AI</span>
-          </div>
-          <div class="pill-wrap">
-            <span class="tech-pill resume">Snowflake</span>
-            <span class="tech-pill resume">SQL Server (SSMS) &amp; MySQL</span>
-            <span class="tech-pill resume">PySpark</span>
-            <span class="tech-pill resume">Azure Synapse &amp; Blob Storage</span>
-            <span class="tech-pill resume">Azure Functions &amp; Analytics</span>
-            <span class="tech-pill resume">Databricks</span>
-            <span class="tech-pill resume">AWS Glue &amp; S3</span>
-            <span class="tech-pill resume">Informatica Cloud &amp; SnapLogic</span>
-            <span class="tech-pill resume">Power BI</span>
-            <span class="tech-pill beyond">Neural Machine Translation (NMT)</span>
-            <span class="tech-pill beyond">OCR &amp; Unicode 16.0 Engines</span>
+            <article class="proj-row" data-category="web-ai">
+              <div class="proj-meta">
+                <span class="mono">GITHUB / PUBLIC</span>
+                <a class="proj-link mono" href="https://github.com/Jayantha1028/Interactive_sketch_board" target="_blank" rel="noopener noreferrer">VIEW REPO &nearr;</a>
+              </div>
+              <div class="proj-main">
+                <h3>DoodlePad &mdash; Sketch &amp; Speak Notepad</h3>
+                <p>Cross-platform interactive sketching and voice-enabled notepad built for mobile and web workflows.</p>
+                <div class="proj-stack mono">React Native &middot; TypeScript &middot; Expo</div>
+              </div>
+            </article>
+
+            <article class="proj-row" data-category="web-ai">
+              <div class="proj-meta">
+                <span class="mono">GITHUB / PUBLIC</span>
+                <a class="proj-link mono" href="https://github.com/Jayantha1028/personalized-intelligence-platform" target="_blank" rel="noopener noreferrer">VIEW REPO &nearr;</a>
+              </div>
+              <div class="proj-main">
+                <h3>Personalized Intelligence Platform</h3>
+                <p>Full-stack TypeScript and Python platform pairing structured web workflows with automated backend intelligence services.</p>
+                <div class="proj-stack mono">TypeScript &middot; Python &middot; Shell</div>
+              </div>
+            </article>
+
+            <article class="proj-row" data-category="systems">
+              <div class="proj-meta">
+                <span class="mono">PLATFORM / SYSTEMS</span>
+                <span class="mono muted">LOCAL BUILD</span>
+              </div>
+              <div class="proj-main">
+                <h3>NanoOS &amp; TinyOS (x86 Kernels)</h3>
+                <p>Custom bare-metal x86 operating system kernels and bootloaders featuring IDT interrupt handlers, keyboard drivers, an in-memory filesystem, shell, text editor, and Limine bootable ISO builds.</p>
+                <div class="proj-stack mono">x86 Assembly &middot; C &middot; Linker Scripts (ld) &middot; Limine &middot; Makefile</div>
+              </div>
+            </article>
+
+            <article class="proj-row" data-category="systems">
+              <div class="proj-meta">
+                <span class="mono">PLATFORM / NETWORKING</span>
+                <span class="mono muted">LOCAL BUILD</span>
+              </div>
+              <div class="proj-main">
+                <h3>Micro-NDN (Named Data Networking Engine)</h3>
+                <p>Zero-dependency Content-Centric Networking engine over UDP routing by data name instead of IP. Implements binary Interest/Data packets with SHA-256 validation, LRU Content Store, Pending Interest Table, and Longest-Prefix-Match FIB.</p>
+                <div class="proj-stack mono">Python &middot; UDP &middot; Binary Wire Protocol &middot; SHA-256</div>
+              </div>
+            </article>
+
+            <article class="proj-row" data-category="web-ai">
+              <div class="proj-meta">
+                <span class="mono">PLATFORM / WEB</span>
+                <span class="mono muted">LOCAL &amp; GITHUB</span>
+              </div>
+              <div class="proj-main">
+                <h3>VibeSpace &amp; MS Cloud/DevOps Labs</h3>
+                <p>Modern React + TypeScript + Vite + Tailwind CSS web applications alongside containerized Cloud/DevOps lab exercises.</p>
+                <div class="proj-stack mono">React 18 &middot; TypeScript &middot; Vite &middot; Tailwind CSS &middot; Docker</div>
+              </div>
+            </article>
+
+            <article class="proj-row" data-category="data">
+              <div class="proj-meta">
+                <span class="mono">TIETOEVRY / ENTERPRISE</span>
+                <span class="mono muted">2023 &ndash; 2025</span>
+              </div>
+              <div class="proj-main">
+                <h3>Enterprise Data Migration &amp; Validation Suite</h3>
+                <p>Architected Snowflake, Azure, and Databricks pipelines (+30% processing efficiency), optimized legacy stored procedures (-40% load time), built a Python Snowflake-to-Git deployment utility (-60% deploy time), and engineered a multi-format Data Validation Tool saving up to 95% manual effort.</p>
+                <div class="proj-stack mono">Snowflake &middot; Azure Synapse &middot; Databricks &middot; SQL Server &middot; Python &middot; Azure Pipelines</div>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="section container">
-      <div class="section-header">
-        <span class="section-tag">03 // Featured Work</span>
-        <h2>Current Projects Across Platforms</h2>
-        <p class="section-desc">
-          Filter by domain — spanning public GitHub repositories, local systems builds, and enterprise data engineering work.
-        </p>
-      </div>
-
-      <div class="filter-bar" role="tablist" aria-label="Filter projects">
-        <button class="filter-btn active" data-filter="all">All Projects</button>
-        <button class="filter-btn" data-filter="cloud-sec">Cloud, K8s &amp; Microservices</button>
-        <button class="filter-btn" data-filter="web-ai">Web, 3D &amp; Language AI</button>
-        <button class="filter-btn" data-filter="systems">OS &amp; Networking</button>
-        <button class="filter-btn" data-filter="data">Enterprise Data &amp; ETL</button>
-      </div>
-
-      <div class="projects-grid">
-        <!-- Project 1 -->
-        <article class="project-card glass-card" data-category="cloud-sec">
-          <div class="project-top">
-            <span class="project-source">GitHub &bull; Public</span>
-            <a href="https://github.com/Jayantha1028/K8S_security_scanner" target="_blank" rel="noopener noreferrer" class="repo-link">Repo ↗</a>
-          </div>
-          <h3>K8s Native Security Scanner</h3>
-          <p>
-            High-performance pure-Python CNAPP scanner &amp; Attack Path DAG engine. Zero external binaries, sub-millisecond AST scans, container layer SBOM extraction, CIS K8s Benchmark v2.0, admission webhook, and SARIF/CycloneDX/Prometheus outputs.
-          </p>
-          <div class="project-tags">
-            <span>Python</span><span>Kubernetes</span><span>Docker</span><span>Terraform IaC</span><span>SARIF / SBOM</span>
-          </div>
-        </article>
-
-        <!-- Project 2 -->
-        <article class="project-card glass-card" data-category="web-ai">
-          <div class="project-top">
-            <span class="project-source">GitHub &bull; Public</span>
-            <a href="https://github.com/Jayantha1028/Tulu-translator" target="_blank" rel="noopener noreferrer" class="repo-link">Repo ↗</a>
-          </div>
-          <h3>Tulu Translator &amp; Tigalari Script Engine</h3>
-          <p>
-            End-to-end cultural &amp; NLP platform featuring a Unicode 16.0 Tigalari script engine, 1,000-word lexicon, digitized 1886 Basel Mission Dictionary, OCR collector, and Tulu-NMT neural translation pipeline.
-          </p>
-          <div class="project-tags">
-            <span>Python</span><span>JavaScript</span><span>Unicode 16.0</span><span>OCR</span><span>NMT</span>
-          </div>
-        </article>
-
-        <!-- Project 3 -->
-        <article class="project-card glass-card" data-category="cloud-sec">
-          <div class="project-top">
-            <span class="project-source">GitHub &bull; Public</span>
-            <a href="https://github.com/Jayantha1028/Ecommerce-Microservices-site" target="_blank" rel="noopener noreferrer" class="repo-link">Repo ↗</a>
-          </div>
-          <h3>High-Availability E-Commerce Microservices</h3>
-          <p>
-            Distributed e-commerce platform built for resilience with FastAPI services, Redis caching, PostgreSQL persistence, Docker Compose orchestration, Kubernetes manifests, and live Razorpay payment integration.
-          </p>
-          <div class="project-tags">
-            <span>FastAPI</span><span>Redis</span><span>PostgreSQL</span><span>Kubernetes</span><span>Docker</span>
-          </div>
-        </article>
-
-        <!-- Project 4 -->
-        <article class="project-card glass-card" data-category="web-ai">
-          <div class="project-top">
-            <span class="project-source">GitHub &bull; Public</span>
-            <a href="https://github.com/Jayantha1028/3D_map" target="_blank" rel="noopener noreferrer" class="repo-link">Repo ↗</a>
-          </div>
-          <h3>Karnataka in 3D</h3>
-          <p>
-            Interactive 3D geospatial explorer covering all 31 districts of Karnataka using Google Maps 3D (<code>Map3DElement</code>) and Places API (New), with 375+ curated heritage landmarks and guided 3D fly-and-orbit tours.
-          </p>
-          <div class="project-tags">
-            <span>JavaScript</span><span>Google Maps 3D</span><span>Places API</span><span>HTML/CSS</span>
-          </div>
-        </article>
-
-        <!-- Project 5 -->
-        <article class="project-card glass-card" data-category="web-ai">
-          <div class="project-top">
-            <span class="project-source">GitHub &bull; Public</span>
-            <a href="https://github.com/Jayantha1028/Interactive_sketch_board" target="_blank" rel="noopener noreferrer" class="repo-link">Repo ↗</a>
-          </div>
-          <h3>DoodlePad — Sketch &amp; Speak Notepad</h3>
-          <p>
-            Cross-platform interactive sketching and voice-enabled notepad built with React Native, TypeScript, and Expo.
-          </p>
-          <div class="project-tags">
-            <span>React Native</span><span>TypeScript</span><span>Expo</span>
-          </div>
-        </article>
-
-        <!-- Project 6 -->
-        <article class="project-card glass-card" data-category="web-ai">
-          <div class="project-top">
-            <span class="project-source">GitHub &bull; Public</span>
-            <a href="https://github.com/Jayantha1028/personalized-intelligence-platform" target="_blank" rel="noopener noreferrer" class="repo-link">Repo ↗</a>
-          </div>
-          <h3>Personalized Intelligence Platform</h3>
-          <p>
-            Full-stack TypeScript and Python platform combining modern web interfaces with automated backend intelligence workflows.
-          </p>
-          <div class="project-tags">
-            <span>TypeScript</span><span>Python</span><span>Shell</span>
-          </div>
-        </article>
-
-        <!-- Project 7 -->
-        <article class="project-card glass-card" data-category="systems">
-          <div class="project-top">
-            <span class="project-source">Platform Workspace &bull; Systems</span>
-            <span class="repo-link muted">Local Build</span>
-          </div>
-          <h3>NanoOS &amp; TinyOS (Custom x86 Kernels)</h3>
-          <p>
-            Bare-metal x86 operating system kernels and bootloaders built from scratch — featuring custom IDT/interrupt handlers, keyboard drivers, an in-memory filesystem, shell, text editor, and Limine bootable ISO generation.
-          </p>
-          <div class="project-tags">
-            <span>x86 Assembly</span><span>C</span><span>Linker Scripts</span><span>Limine</span><span>Makefile</span>
-          </div>
-        </article>
-
-        <!-- Project 8 -->
-        <article class="project-card glass-card" data-category="systems">
-          <div class="project-top">
-            <span class="project-source">Platform Workspace &bull; Networking</span>
-            <span class="repo-link muted">Local Build</span>
-          </div>
-          <h3>Micro-NDN (Named Data Networking Engine)</h3>
-          <p>
-            Zero-dependency Content-Centric Networking engine over UDP that routes by data name rather than IP. Implements binary Interest/Data packets with SHA-256 validation, LRU Content Store, Pending Interest Table, and Longest-Prefix-Match FIB.
-          </p>
-          <div class="project-tags">
-            <span>Python</span><span>UDP</span><span>NDN Protocol</span><span>SHA-256</span>
-          </div>
-        </article>
-
-        <!-- Project 9 -->
-        <article class="project-card glass-card" data-category="web-ai">
-          <div class="project-top">
-            <span class="project-source">Platform Workspace &bull; Web App</span>
-            <span class="repo-link muted">Local Build</span>
-          </div>
-          <h3>VibeSpace &amp; MS Cloud/DevOps Labs</h3>
-          <p>
-            Modern React + TypeScript + Tailwind CSS + Vite web applications, alongside hands-on Cloud/DevOps lab exercises and containerized tooling.
-          </p>
-          <div class="project-tags">
-            <span>React</span><span>TypeScript</span><span>Vite</span><span>Tailwind CSS</span><span>Docker</span>
-          </div>
-        </article>
-
-        <!-- Project 10 -->
-        <article class="project-card glass-card" data-category="data">
-          <div class="project-top">
-            <span class="project-source">TietoEVRY &bull; Enterprise</span>
-            <span class="repo-link muted">2023 – 2025</span>
-          </div>
-          <h3>Enterprise Data Migration &amp; Validation Suite</h3>
-          <p>
-            Architected Snowflake, Azure, and Databricks pipelines (+30% efficiency), revamped legacy stored procedures (-40% load time), built a Python Snowflake-to-Git deployment utility (-60% deploy time), and engineered a multi-format Data Validation Tool saving up to 95% manual effort.
-          </p>
-          <div class="project-tags">
-            <span>Snowflake</span><span>Azure</span><span>Databricks</span><span>SQL Server</span><span>Python</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="section container">
-      <div class="section-header">
-        <span class="section-tag">04 // Career Timeline</span>
-        <h2>Experience &amp; Education</h2>
-      </div>
-      <div class="timeline">
-        <div class="timeline-item glass-card">
-          <div class="timeline-meta">
-            <span class="timeline-date">Oct 2023 – Aug 2025</span>
-            <span class="timeline-loc">Bangalore, India</span>
-          </div>
-          <h3>Associate Software Engineer — TietoEVRY</h3>
-          <p class="timeline-sub">Healthcare &amp; Insurance Business Unit</p>
-          <ul>
-            <li>Architected and validated Snowflake data storage solutions integrated with Azure services and Databricks, boosting processing efficiency by <strong>30%</strong>.</li>
-            <li>Revamped legacy SQL Server stored procedures, achieving a <strong>40%</strong> reduction in data load times.</li>
-            <li>Built a Python deployment utility to extract Snowflake code, enforce version control, and commit to Git — cutting deployment effort by <strong>60%</strong>.</li>
-            <li>Engineered an automated Data Validation Tool supporting XML, JSON, CSV, flat files, S3, Snowflake, SSMS, and Synapse — saving up to <strong>95%</strong> of manual validation time.</li>
-            <li>Orchestrated Azure Pipelines &amp; Azure DevOps CI/CD workflows under SAFe Agile methodology.</li>
-          </ul>
+    <!-- 03: Full Tech Stack Matrix -->
+    <section id="stacks" class="band wrap">
+      <div class="band-grid">
+        <div class="band-rail">
+          <span class="mono band-num">03</span>
+          <h2>Tech Stack Matrix</h2>
+          <p class="mono muted">RESUME + BEYOND RESUME</p>
         </div>
 
-        <div class="timeline-item glass-card">
-          <div class="timeline-meta">
-            <span class="timeline-date">Aug 2022 – Sep 2023</span>
-            <span class="timeline-loc">Bangalore, India</span>
-          </div>
-          <h3>Trainee Engineer — TietoEVRY</h3>
-          <p class="timeline-sub">Digital Innovation — R&amp;D Department</p>
-          <ul>
-            <li>Developed SQL validation suites across SQL Server, MySQL, Informatica Cloud, and Snowflake for source-to-target data migrations.</li>
-            <li>Built an initial ETL Validation Tool reducing validation time by <strong>60%</strong>.</li>
-            <li>Designed entity-relationship models for distributed databases and automated workflows with Python and MS Azure.</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item glass-card">
-          <div class="timeline-meta">
-            <span class="timeline-date">2018 – 2022</span>
-            <span class="timeline-loc">Karnataka, India</span>
-          </div>
-          <h3>B.E. in Electronics &amp; Communication Engineering</h3>
-          <p class="timeline-sub">Mangalore Institute of Technology &amp; Engineering (MITE) &bull; CGPA: 8.9 / 10</p>
+        <div class="band-body">
+          <table class="stack-table">
+            <thead>
+              <tr>
+                <th>Domain</th>
+                <th>Beyond Resume (GitHub &amp; Platform Builds)</th>
+                <th>Core Resume Stack</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="domain-cell">Frontend, Mobile &amp; 3D</td>
+                <td>TypeScript, JavaScript (ES6+), React 18, React Native, Expo, Tailwind CSS, Vite, HTML5, CSS3, Google Maps 3D (<code>Map3DElement</code>), Streamlit</td>
+                <td>Power BI</td>
+              </tr>
+              <tr>
+                <td class="domain-cell">Backend &amp; Microservices</td>
+                <td>FastAPI, Redis, PostgreSQL, Microservices Architecture, Razorpay Payments API</td>
+                <td>Python, MongoDB, JSON, XML</td>
+              </tr>
+              <tr>
+                <td class="domain-cell">Cloud-Native &amp; DevOps</td>
+                <td>Kubernetes (K8s), Docker, Docker Compose, Terraform (HCL), Helm / Go Templates, GitHub Actions, Prometheus, OpenMetrics, Admission Webhooks</td>
+                <td>Azure DevOps, Azure Pipelines, Git, SAFe Agile</td>
+              </tr>
+              <tr>
+                <td class="domain-cell">Security &amp; Compliance</td>
+                <td>CIS Kubernetes Benchmark v2.0, NSA/CISA Hardening, MITRE ATT&amp;CK, Attack Path DAGs, SARIF v2.1.0, CycloneDX &amp; SPDX SBOM, NIST SP 800-190</td>
+                <td>Data Validation &amp; Reconciliation</td>
+              </tr>
+              <tr>
+                <td class="domain-cell">Systems &amp; Low-Level</td>
+                <td>x86 Assembly, OS Kernel Development, Limine Bootloader, Linker Scripts (<code>ld</code>), Makefiles, Named Data Networking (NDN), UDP Binary Protocols, Shell/Bash, PowerShell, Scilab</td>
+                <td>C</td>
+              </tr>
+              <tr>
+                <td class="domain-cell">Data, Cloud &amp; AI/NLP</td>
+                <td>Neural Machine Translation (Tulu-NMT), OCR Pipelines, Unicode 16.0 Script Engines, Google Places API</td>
+                <td>Snowflake, SQL Server (SSMS), MySQL, PySpark, Azure (Blob, Synapse, Functions, Analytics), Databricks, AWS Glue, Informatica Cloud, SnapLogic</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- Certifications & Awards -->
-    <section id="certifications" class="section container">
-      <div class="section-header">
-        <span class="section-tag">05 // Recognition &amp; Credentials</span>
-        <h2>Certifications &amp; Awards</h2>
-      </div>
-      <div class="certs-grid">
-        <div class="cert-card glass-card">
-          <span class="cert-date">Mar 2025</span>
-          <h3>Microsoft Certified: Azure Data Fundamentals</h3>
-          <p>Official Microsoft certification covering core Azure data services, relational/non-relational stores, and analytics.</p>
+    <!-- 04: Experience & Education -->
+    <section id="experience" class="band wrap">
+      <div class="band-grid">
+        <div class="band-rail">
+          <span class="band-num">04</span>
+          <h2>Experience</h2>
+          <p class="mono muted">2018 &ndash; 2025</p>
         </div>
-        <div class="cert-card glass-card">
-          <span class="cert-date">Dec 2024</span>
-          <h3>Snowflake Badge</h3>
-          <p>Hands-on Snowflake cloud data platform architecture and engineering badge.</p>
-        </div>
-        <div class="cert-card glass-card">
-          <span class="cert-date">Sep 2024</span>
-          <h3>Power BI Workshop Certification</h3>
-          <p>Completed end-to-end Power BI analytics Proof of Concept.</p>
-        </div>
-        <div class="cert-card glass-card">
-          <span class="cert-date">Aug 2024</span>
-          <h3>Tech Utsav Award</h3>
-          <p>Recognized for delivering a successful Proof of Concept at Tech Utsav 2024.</p>
-        </div>
-        <div class="cert-card glass-card">
-          <span class="cert-date">Jul 2024</span>
-          <h3>Gen AI Fundamentals</h3>
-          <p>Completed Gen AI Fundamentals Program with a working Proof of Concept.</p>
-        </div>
-        <div class="cert-card glass-card">
-          <span class="cert-date">Jun 2024</span>
-          <h3>Team Kudos Award</h3>
-          <p>Awarded at TietoEVRY for significant engineering achievement and valuable team contribution.</p>
+
+        <div class="band-body">
+          <div class="exp-list">
+            <div class="exp-item">
+              <div class="exp-head">
+                <div>
+                  <h3>Associate Software Engineer &mdash; TietoEVRY</h3>
+                  <p class="muted">Healthcare &amp; Insurance Business Unit &middot; Bangalore, IN</p>
+                </div>
+                <span class="mono exp-date">OCT 2023 &ndash; AUG 2025</span>
+              </div>
+              <ul>
+                <li>Architected and validated Snowflake data storage solutions integrated with Azure services and Databricks, increasing data processing efficiency by 30%.</li>
+                <li>Revamped legacy SQL Server stored procedures for data replication, cutting load times by 40%.</li>
+                <li>Built a Python deployment utility retrieving code from Snowflake and committing versioned changes to Git, saving 60% of deployment time.</li>
+                <li>Engineered an automated Data Validation Tool (XML, JSON, CSV, flat files, S3 to Snowflake, SSMS, Synapse), saving up to 95% of manual validation time.</li>
+                <li>Orchestrated Azure Pipelines and Azure DevOps CI/CD workflows under SAFe Agile.</li>
+              </ul>
+            </div>
+
+            <div class="exp-item">
+              <div class="exp-head">
+                <div>
+                  <h3>Trainee Engineer &mdash; TietoEVRY</h3>
+                  <p class="muted">Digital Innovation (R&amp;D Department) &middot; Bangalore, IN</p>
+                </div>
+                <span class="mono exp-date">AUG 2022 &ndash; SEP 2023</span>
+              </div>
+              <ul>
+                <li>Executed SQL migration validation across SQL Server, MySQL, Informatica Cloud, and Snowflake.</li>
+                <li>Developed an ETL Validation Tool reducing validation time by 60%.</li>
+                <li>Created entity-relationship models for distributed databases and automated workflows with Python and MS Azure.</li>
+              </ul>
+            </div>
+
+            <div class="exp-item">
+              <div class="exp-head">
+                <div>
+                  <h3>B.E. in Electronics &amp; Communication Engineering</h3>
+                  <p class="muted">Mangalore Institute of Technology &amp; Engineering (MITE) &middot; Karnataka, IN</p>
+                </div>
+                <span class="mono exp-date">2018 &ndash; 2022 &middot; CGPA 8.9/10</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section container">
-      <div class="contact-box glass-card">
-        <span class="section-tag">06 // Get In Touch</span>
-        <h2>Let's Build Something Meaningful</h2>
-        <p>
-          Whether it's cloud data architecture, Kubernetes security, distributed microservices, or a curious systems problem — I'd love to connect.
-        </p>
-        <div class="contact-links">
-          <a href="mailto:jayanthanayak28@gmail.com" class="btn btn-primary">jayanthanayak28@gmail.com</a>
-          <a href="https://github.com/Jayantha1028" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">github.com/Jayantha1028</a>
-          <a href="tel:+919483412141" class="btn btn-ghost">+91-9483412141</a>
+    <!-- 05: Credentials -->
+    <section id="credentials" class="band wrap">
+      <div class="band-grid">
+        <div class="band-rail">
+          <span class="mono band-num">05</span>
+          <h2>Credentials</h2>
+          <p class="mono muted">CERTIFICATIONS &amp; AWARDS</p>
+        </div>
+
+        <div class="band-body">
+          <div class="cred-grid">
+            <div class="cred-item">
+              <span class="mono muted">MAR 2025</span>
+              <h3>Microsoft Certified: Azure Data Fundamentals</h3>
+              <p>Core Azure data services, relational/non-relational stores, and analytics.</p>
+            </div>
+            <div class="cred-item">
+              <span class="mono muted">DEC 2024</span>
+              <h3>Snowflake Badge</h3>
+              <p>Snowflake cloud data platform architecture and engineering.</p>
+            </div>
+            <div class="cred-item">
+              <span class="mono muted">SEP 2024</span>
+              <h3>Power BI Workshop Certification</h3>
+              <p>Completed end-to-end Power BI analytics Proof of Concept.</p>
+            </div>
+            <div class="cred-item">
+              <span class="mono muted">AUG 2024</span>
+              <h3>Tech Utsav Award</h3>
+              <p>Recognized for delivering a successful Proof of Concept at Tech Utsav 2024.</p>
+            </div>
+            <div class="cred-item">
+              <span class="mono muted">JUL 2024</span>
+              <h3>Gen AI Fundamentals</h3>
+              <p>Completed Gen AI Fundamentals Program with working Proof of Concept.</p>
+            </div>
+            <div class="cred-item">
+              <span class="mono muted">JUN 2024</span>
+              <h3>Team Kudos Award</h3>
+              <p>Recognized at TietoEVRY for significant achievement and contribution.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06: Contact -->
+    <section id="contact" class="band wrap">
+      <div class="band-grid">
+        <div class="band-rail">
+          <span class="mono band-num">06</span>
+          <h2>Contact</h2>
+        </div>
+        <div class="band-body contact-body">
+          <p class="lead">Open to Data Engineering, Cloud-Native Platform, and Backend/Systems roles.</p>
+          <div class="contact-row">
+            <a class="btn-solid" href="mailto:jayanthanayak28@gmail.com">jayanthanayak28@gmail.com</a>
+            <a class="btn-outline" href="https://github.com/Jayantha1028" target="_blank" rel="noopener noreferrer">GitHub @Jayantha1028</a>
+            <a class="btn-outline" href="tel:+919483412141">+91-9483412141</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer container">
-    <p>&copy; <span id="year"></span> Jayantha Nayak &bull; Hosted on GitHub Pages (<code>Jayantha1028.github.io</code>)</p>
+  <footer class="footer wrap">
+    <span class="mono">&copy; <span id="year"></span> JAYANTHA NAYAK</span>
+    <span class="mono muted">HOSTED ON GITHUB PAGES &middot; JAYANTHA1028.GITHUB.IO</span>
   </footer>
 
   <script src="script.js"></script>
