@@ -10,9 +10,9 @@ export default function ProjectsPage() {
 
   if (mode === "professional") {
     return (
-      <main className="min-h-screen bg-[#fafaf8] px-5 py-12 text-stone-900">
+      <main className="min-h-screen bg-[#faf9f6] px-5 py-12 text-stone-900">
         <div className="mx-auto max-w-5xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-stone-500">Work</p>
+          <p className="font-mono text-xs uppercase tracking-widest text-stone-500">Work</p>
           <h1 className="mt-2 font-serif text-4xl font-semibold text-stone-950">Projects</h1>
           <p className="mt-3 max-w-2xl text-stone-600">
             Selected engineering projects across Kubernetes ML security, low-resource NLP, and distributed microservices.
@@ -59,48 +59,48 @@ export default function ProjectsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#0c0d0e] px-4 py-12 text-zinc-100 sm:px-6">
+    <main className="dot-paper min-h-screen bg-[#ffffff] px-4 py-12 text-[#141316] sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <p className="font-mono text-xs text-lime-400">ls -la ~/projects</p>
-        <h1 className="mt-2 text-3xl font-bold text-white sm:text-4xl">Selected Engineering Systems</h1>
-        <p className="mt-2 max-w-2xl text-sm text-zinc-400">
-          Three deep-dive systems built outside enterprise ETL: Kubernetes ML security, Tulu/Tigalari NLP, and FastAPI microservices.
+        <span className="font-hand text-2xl font-bold text-[#6b4fd8]">selected engineering systems</span>
+        <h1 className="mt-1 font-display text-4xl font-bold tracking-tight sm:text-5xl">Projects</h1>
+        <p className="mt-3 max-w-2xl text-base text-[#4a484f]">
+          Three systems built outside enterprise ETL: Kubernetes ML security, Tulu/Tigalari NLP, and FastAPI microservices.
         </p>
 
         <div className="mt-10 space-y-6">
           {portfolioData.projects.map((proj, idx) => (
             <article
               key={proj.slug}
-              className="border-2 border-zinc-800 bg-[#111315] p-6 transition-colors hover:border-lime-400"
+              className="sketch-box border-[1.5px] border-[#141316] bg-[#f6f5f2] p-6 transition-transform hover:-translate-y-0.5 sm:p-7"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <span className="font-mono text-xs text-amber-300">0{idx + 1} // {proj.code}</span>
-                  <h2 className="mt-1 text-2xl font-bold text-white">{proj.name}</h2>
+                  <span className="font-mono text-xs text-[#6b4fd8]">0{idx + 1} // {proj.code}</span>
+                  <h2 className="mt-1 font-display text-2xl font-bold">{proj.name}</h2>
                 </div>
-                <div className="flex items-center gap-3 font-mono text-xs">
+                <div className="flex items-center gap-2.5 font-mono text-xs">
                   {proj.githubUrl && (
                     <a
                       href={proj.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 border border-zinc-700 px-3 py-1.5 text-zinc-300 hover:border-lime-400 hover:text-lime-300"
+                      className="sketch-pill inline-flex items-center gap-1 border border-[#141316]/25 bg-white px-3 py-1.5 hover:border-[#6b4fd8] hover:text-[#6b4fd8]"
                     >
                       GitHub <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   )}
                   <Link
                     href={`/projects/${proj.slug}/`}
-                    className="border border-lime-400 bg-lime-400 px-3 py-1.5 font-bold text-zinc-950"
+                    className="sketch-pill bg-[#141316] px-3.5 py-1.5 font-medium text-white hover:bg-[#6b4fd8]"
                   >
-                    Open Spec &rarr;
+                    Case Study &rarr;
                   </Link>
                 </div>
               </div>
-              <p className="mt-3 max-w-3xl text-sm text-zinc-300">{proj.shortDescription}</p>
-              <div className="mt-4 flex flex-wrap gap-2 font-mono text-[11px] text-zinc-400">
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#4a484f]">{proj.shortDescription}</p>
+              <div className="mt-4 flex flex-wrap gap-2 font-mono text-[11px] text-[#4a484f]">
                 {proj.techStack.map((t) => (
-                  <span key={t} className="border border-zinc-800 bg-zinc-900 px-2 py-0.5">
+                  <span key={t} className="rounded-md border border-[#141316]/12 bg-white px-2 py-0.5">
                     {t}
                   </span>
                 ))}

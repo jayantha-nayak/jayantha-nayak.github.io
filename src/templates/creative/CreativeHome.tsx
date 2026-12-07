@@ -2,19 +2,26 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Terminal, Download, FileText } from "lucide-react";
+import { ArrowUpRight, Download, FileText, Terminal } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+
+const tuluSamples = [
+  { word: "Tulu", script: "ತುಳು / Tigalari", meaning: "Dravidian language of coastal Karnataka & Kasaragod" },
+  { word: "Namaskara", script: "ನಮಸ್ಕಾರ", meaning: "Traditional greeting in the 1,000-word lexicon" },
+  { word: "Basel 1886", script: "OCR Corpus", meaning: "Digitized historical dictionary entries for Tulu-NMT" },
+];
 
 export function CreativeHome() {
   const [skillFilter, setSkillFilter] = useState<"all" | "beyond" | "resume">("all");
+  const [activeSample, setActiveSample] = useState(0);
   const [termInput, setTermInput] = useState("");
   const [termHistory, setTermHistory] = useState<{ cmd: string; out: string }[]>([
     {
       cmd: "whoami",
-      out: "Jayantha Nayak — ETL & Data Engineer @ TietoEVRY (2022-2025) | K8s Security, NLP & Microservices Builder",
+      out: "jayantha.nayak — ETL & Data Engineer (Snowflake, Azure, Databricks) + systems builder",
     },
     {
-      cmd: "ls ./featured-work",
+      cmd: "ls ./selected-work",
       out: "k8s_security_assessment/   tulu-model/   ecommerce_microservices/",
     },
   ]);
@@ -31,226 +38,321 @@ export function CreativeHome() {
     }
 
     const responses: Record<string, string> = {
-      help: "Commands: help, whoami, stack, projects, contact, clear",
-      whoami:
-        "Jayantha Nayak (Bangalore, IN) — ~3 yrs Snowflake/Azure/Databricks/SQL + independent systems builder.",
-      stack:
-        "Beyond Resume: Kubernetes, FastAPI, Redis, PostgreSQL, TypeScript, React, Terraform, x86 Assembly, NMT, OCR, Unicode 16.0.",
-      projects:
-        "1. k8s_security_assessment  2. tulu-model  3. ecommerce_microservices (click any below for full case study)",
-      contact: `Email: ${portfolioData.personal.email} | GitHub: ${portfolioData.personal.github}`,
+      help: "help | whoami | stack | projects | contact | clear",
+      whoami: "Jayantha Nayak (BLR, IN) — ~3 yrs TietoEVRY + K8s ML Security, Tulu NLP & Microservices",
+      stack: "Beyond Resume: Kubernetes, FastAPI, Redis, PostgreSQL, TypeScript, React, Terraform, x86 Assembly, NMT, OCR",
+      projects: "k8s_security_assessment | tulu-model | ecommerce_microservices",
+      contact: `${portfolioData.personal.email} | ${portfolioData.personal.github}`,
     };
 
     setTermHistory((prev) => [
       ...prev,
-      {
-        cmd,
-        out: responses[cmd] ?? `zsh: command not found: ${cmd}. Try 'help'.`,
-      },
+      { cmd, out: responses[cmd] ?? `command not found: ${cmd} (try 'help')` },
     ]);
     setTermInput("");
   };
 
-  const [leadProject, ...otherProjects] = portfolioData.projects;
+  const [leadProject, tuluProject, ecomProject] = portfolioData.projects;
 
   return (
-    <div className="min-h-screen bg-[#0c0d0e] text-zinc-100 selection:bg-lime-400 selection:text-zinc-950">
-      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
-        {/* HERO: Terminal Workspace Intro (5-second clarity) */}
-        <section className="grid gap-8 border-b-2 border-zinc-800 pb-12 lg:grid-cols-12 lg:items-start">
+    <div className="dot-paper min-h-screen bg-[#ffffff] text-[#141316] selection:bg-[#efebfc] selection:text-[#6b4fd8]">
+      <main id="top" className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 lg:pt-14">
+        {/* HERO: Sketchbook Display Typography + Embedded Dark Terminal */}
+        <section className="grid gap-10 border-b border-[#e8e6e2] pb-14 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
-            <div className="mb-4 inline-flex items-center gap-2 border border-lime-400/50 bg-lime-400/10 px-2.5 py-1 font-mono text-xs text-lime-300">
-              <span>$ ./intro.sh</span>
-              <span className="text-zinc-500">//</span>
-              <span>{portfolioData.personal.location}</span>
+            <div className="mb-4 flex flex-wrap items-center gap-3">
+              <span className="sketch-pill inline-flex items-center gap-2 border border-[#141316]/20 bg-[#f6f5f2] px-3 py-1 font-mono text-xs text-[#4a484f]">
+                <span className="h-2 w-2 rounded-full bg-[#1f8a52]" />
+                {portfolioData.personal.location}
+              </span>
+              <span className="font-hand text-xl font-bold text-[#6b4fd8] -rotate-2">
+                &larr; data by day, systems &amp; ML by night
+              </span>
             </div>
 
-            <pre
-              className="mb-4 hidden overflow-x-auto font-mono text-[11px] leading-tight text-zinc-500 sm:block"
-              aria-hidden="true"
-            >
-{`   _                         _   _
-  | | __ _ _   _  __ _ _ __ | |_| |__   __ _   _ __   __ _ _   _  __ _| | __
-  | |/ _\` | | | |/ _\` | '_ \\| __| '_ \\ / _\` | | '_ \\ / _\` | | | |/ _\` | |/ /
- _/ | (_| | |_| | (_| | | | | |_| | | | (_| | | | | | (_| | |_| | (_| |   <
-|__/ \\__,_|\\__, |\\__,_|_| |_|\\__|_| |_|\\__,_| |_| |_|\\__,_|\\__, |\\__,_|_|\\_\\`}
-            </pre>
-
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
-              ETL &amp; Data Engineer who builds{" "}
-              <span className="bg-lime-400 px-1.5 text-zinc-950">K8s security</span>,{" "}
-              <span className="underline decoration-lime-400 underline-offset-4">Tulu NLP</span> &amp;{" "}
-              <span className="underline decoration-amber-400 underline-offset-4">microservices</span>.
+            <h1 className="font-display text-4xl font-bold leading-[1.04] tracking-tight text-[#141316] sm:text-6xl">
+              Jayantha Nayak
+              <span className="block font-hand text-3xl font-bold text-[#6b4fd8] sm:text-4xl">
+                pipelines, k8s security &amp; regional NLP.
+              </span>
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-300">
-              Nearly 3 years shipping Snowflake, Azure, and Databricks pipelines at TietoEVRY &mdash; paired with hands-on engineering across Kubernetes ML security, Unicode 16.0 script engines, and FastAPI distributed systems.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4a484f] sm:text-lg">
+              Nearly 3 years architecting Snowflake, Azure, and Databricks workflows at TietoEVRY &mdash; paired with hands-on engineering in Kubernetes ML security, Unicode 16.0 Tulu translation, and FastAPI microservices.
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3 font-mono text-xs">
+            {/* Handcrafted Tactile Buttons */}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href="/projects/"
-                className="border-2 border-lime-400 bg-lime-400 px-4 py-2.5 font-bold text-zinc-950 transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+                className="sketch-pill inline-flex min-h-[44px] items-center gap-2.5 bg-[#141316] px-5 font-medium text-white shadow-[0_12px_24px_-14px_rgba(20,19,22,0.7)] transition-transform hover:-translate-y-0.5"
               >
-                cd ./projects &rarr;
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <path d="M4 17l6-6-6-6M12 19h8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span>Explore 3 Projects</span>
               </Link>
+
               <Link
                 href="/resume/"
-                className="inline-flex items-center gap-2 border-2 border-zinc-700 bg-zinc-900 px-4 py-2.5 text-zinc-200 transition-colors hover:border-lime-400 hover:text-lime-300"
+                className="sketch-pill inline-flex min-h-[44px] items-center gap-2 bg-[#6b4fd8] px-5 font-medium text-white shadow-[0_12px_24px_-14px_rgba(107,79,216,0.7)] transition-transform hover:-translate-y-0.5"
               >
-                <FileText className="h-3.5 w-3.5" />
-                <span>View / Download Resume</span>
+                <FileText className="h-4 w-4" />
+                <span>View Resume</span>
               </Link>
+
+              <Link
+                href="/resume/?print=1"
+                className="sketch-pill inline-flex min-h-[44px] items-center gap-2 border border-[#141316] bg-white px-4 font-medium text-[#141316] transition-transform hover:-translate-y-0.5"
+              >
+                <Download className="h-4 w-4" />
+                <span>Download PDF</span>
+              </Link>
+
               <a
                 href={portfolioData.personal.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 border-2 border-zinc-800 px-4 py-2.5 text-zinc-400 transition-colors hover:border-zinc-500 hover:text-white"
+                className="inline-flex items-center gap-1 px-2 py-2 font-mono text-xs text-[#4a484f] underline decoration-[#6b4fd8]/50 underline-offset-4 hover:text-[#6b4fd8]"
               >
-                <span>GitHub @{portfolioData.personal.handle}</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                @{portfolioData.personal.handle} <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>
 
-          {/* Interactive Shell Panel */}
-          <div className="border-2 border-zinc-700 bg-[#111315] font-mono text-xs shadow-[6px_6px_0_#27272a] lg:col-span-5">
-            <div className="flex items-center justify-between border-b border-zinc-800 bg-zinc-900 px-3 py-2 text-zinc-400">
-              <span className="flex items-center gap-1.5">
-                <Terminal className="h-3.5 w-3.5 text-lime-400" />
-                jayantha@blr: ~
+          {/* Embedded CRT / Dark Lab Screen inside Light Sketchbook */}
+          <div className="lg:col-span-5">
+            <div className="relative">
+              <span className="font-hand absolute -top-7 right-3 hidden text-lg font-bold text-[#6b4fd8] rotate-2 sm:block">
+                try typing &ldquo;stack&rdquo; &darr;
               </span>
-              <span className="text-[11px] text-zinc-500">try: help | stack | contact</span>
-            </div>
-            <div className="h-52 space-y-2 overflow-y-auto p-3.5">
-              {termHistory.map((item, idx) => (
-                <div key={idx}>
-                  <div className="text-lime-400">
-                    <span className="mr-1.5 text-zinc-500">$</span>
-                    {item.cmd}
-                  </div>
-                  <div className="mt-0.5 text-zinc-300">{item.out}</div>
+              <div className="sketch-box overflow-hidden border-2 border-[#141316] bg-[#141316] text-[#e9e8e4] shadow-[0_20px_40px_-22px_rgba(20,19,22,0.55)]">
+                <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 font-mono text-[11px] text-[#8e8c95]">
+                  <span className="flex items-center gap-2 text-[#e9e8e4]">
+                    <Terminal className="h-3.5 w-3.5 text-[#b8a8f5]" />
+                    lab-console.sh
+                  </span>
+                  <span className="text-[#6ee7a0]">● interactive</span>
                 </div>
-              ))}
+                <div className="h-56 space-y-2.5 overflow-y-auto p-4 font-mono text-xs leading-relaxed">
+                  {termHistory.map((item, idx) => (
+                    <div key={idx}>
+                      <div className="text-[#b8a8f5]">
+                        <span className="mr-1.5 text-[#8e8c95]">&gt;</span>
+                        {item.cmd}
+                      </div>
+                      <div className="mt-0.5 text-[#e9e8e4]/90">{item.out}</div>
+                    </div>
+                  ))}
+                </div>
+                <form
+                  onSubmit={handleTermSubmit}
+                  className="flex items-center border-t border-white/10 bg-[#0b0a0d] px-4 py-2.5 font-mono text-xs"
+                >
+                  <span className="mr-2 text-[#6ee7a0]">$</span>
+                  <input
+                    type="text"
+                    value={termInput}
+                    onChange={(e) => setTermInput(e.target.value)}
+                    placeholder="help | whoami | stack | contact"
+                    aria-label="Interactive developer shell"
+                    className="w-full bg-transparent text-white placeholder-[#8e8c95] outline-none"
+                  />
+                </form>
+              </div>
             </div>
-            <form onSubmit={handleTermSubmit} className="flex items-center border-t border-zinc-800 bg-zinc-950 px-3 py-2.5">
-              <span className="mr-2 text-lime-400">$</span>
-              <input
-                type="text"
-                value={termInput}
-                onChange={(e) => setTermInput(e.target.value)}
-                placeholder="type command..."
-                aria-label="Interactive portfolio terminal"
-                className="w-full bg-transparent text-zinc-100 placeholder-zinc-600 outline-none"
-              />
-            </form>
           </div>
         </section>
 
-        {/* WORK: Asymmetric Project Showcase (Content Hierarchy #1) */}
-        <section id="work" className="border-b-2 border-zinc-800 py-12">
+        {/* SECTION 1: SELECTED WORK (Asymmetric Architecture + Interactive Previews) */}
+        <section id="work" className="border-b border-[#e8e6e2] py-14">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs text-lime-400">01 // SELECTED_SYSTEMS</p>
-              <h2 className="mt-1 text-2xl font-bold text-white sm:text-3xl">Featured Engineering Work</h2>
+              <span className="font-hand text-xl font-bold text-[#6b4fd8]">01. things I&apos;ve built</span>
+              <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Selected Systems</h2>
             </div>
-            <Link href="/projects/" className="font-mono text-xs text-zinc-400 underline underline-offset-4 hover:text-lime-300">
-              View all project specs &rarr;
+            <Link
+              href="/projects/"
+              className="font-mono text-xs text-[#4a484f] underline decoration-[#141316]/30 underline-offset-4 hover:text-[#6b4fd8]"
+            >
+              Read full case studies &rarr;
             </Link>
           </div>
 
-          {/* Lead Flagship Project: Full-Width Architectural Feature */}
-          <article className="mb-6 border-2 border-zinc-700 bg-[#121417] p-6 transition-colors hover:border-lime-400">
+          {/* Lead Flagship: K8s Security Assessment */}
+          <article className="sketch-box mb-8 border-[1.5px] border-[#141316] bg-[#f6f5f2] p-6 shadow-[0_14px_30px_-22px_rgba(20,19,22,0.4)] sm:p-8">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <span className="font-mono text-xs text-lime-400">FLAGSHIP // {leadProject.code}</span>
-                <h3 className="mt-1 text-2xl font-bold text-white">{leadProject.name}</h3>
+                <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+                  <span className="rounded-md bg-[#efebfc] px-2 py-0.5 font-medium text-[#6b4fd8]">
+                    FLAGSHIP // {leadProject.code}
+                  </span>
+                  <span className="text-[#1f8a52]">● 649 tests passing</span>
+                </div>
+                <h3 className="mt-2 font-display text-2xl font-bold sm:text-3xl">{leadProject.name}</h3>
               </div>
-              <div className="flex items-center gap-3 font-mono text-xs">
-                <span className="border border-lime-400/50 bg-lime-400/10 px-2.5 py-1 text-lime-300">
-                  649+ TESTS PASSING
-                </span>
+
+              <div className="flex flex-wrap gap-2 font-mono text-xs">
+                {leadProject.githubUrl && (
+                  <a
+                    href={leadProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sketch-pill inline-flex items-center gap-1 border border-[#141316]/25 bg-white px-3 py-1.5 hover:border-[#6b4fd8] hover:text-[#6b4fd8]"
+                  >
+                    Repo <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
                 <Link
                   href={`/projects/${leadProject.slug}/`}
-                  className="border border-zinc-600 bg-zinc-900 px-3 py-1 text-white hover:border-lime-400 hover:text-lime-300"
+                  className="sketch-pill inline-flex items-center gap-1 bg-[#141316] px-3.5 py-1.5 text-white hover:bg-[#6b4fd8]"
                 >
-                  Read Case Study &rarr;
+                  Inspect Architecture &rarr;
                 </Link>
               </div>
             </div>
 
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-300">
-              {leadProject.shortDescription}
-            </p>
+            <p className="mt-3 max-w-3xl text-base text-[#4a484f]">{leadProject.shortDescription}</p>
 
-            <div className="mt-5 grid gap-3 font-mono text-xs md:grid-cols-3">
-              {leadProject.architecture.map((layer, i) => (
-                <div key={i} className="border border-zinc-800 bg-zinc-950/70 p-3 text-zinc-300">
-                  {layer}
+            {/* 3-Plane Interactive Blueprint Strip */}
+            <div className="mt-6 grid gap-3 font-mono text-xs md:grid-cols-3">
+              {leadProject.architecture.map((plane, idx) => (
+                <div
+                  key={idx}
+                  className="sketch-pill border border-[#141316]/15 bg-white p-3.5 text-[#141316]"
+                >
+                  <span className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-[#6b4fd8]">
+                    Plane 0{idx + 1}
+                  </span>
+                  <span className="leading-relaxed text-[#4a484f]">{plane}</span>
                 </div>
               ))}
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-2 font-mono text-[11px] text-zinc-400">
+            <div className="mt-5 flex flex-wrap gap-2 font-mono text-[11px] text-[#4a484f]">
               {leadProject.techStack.map((t) => (
-                <span key={t} className="border border-zinc-800 bg-zinc-900 px-2 py-0.5">
+                <span key={t} className="rounded-md border border-[#141316]/12 bg-white px-2 py-0.5">
                   {t}
                 </span>
               ))}
             </div>
           </article>
 
-          {/* Secondary Asymmetric 2-Column Projects */}
-          <div className="grid gap-6 md:grid-cols-2">
-            {otherProjects.map((proj, index) => (
-              <article
-                key={proj.slug}
-                className="flex flex-col justify-between border-2 border-zinc-800 bg-[#111315] p-6 transition-colors hover:border-lime-400"
-              >
-                <div>
-                  <div className="flex items-center justify-between font-mono text-xs">
-                    <span className="text-amber-300">0{index + 2} // {proj.code}</span>
-                    {proj.githubUrl && (
-                      <a
-                        href={proj.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-zinc-400 hover:text-lime-300"
-                      >
-                        Repo <ArrowUpRight className="h-3 w-3" />
-                      </a>
-                    )}
-                  </div>
-                  <h3 className="mt-2 text-xl font-bold text-white">{proj.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{proj.shortDescription}</p>
+          {/* Two Distinct Asymmetric Cards Below */}
+          <div className="grid gap-6 lg:grid-cols-12">
+            {/* Tulu Model with Interactive Script/Lexicon Explorer */}
+            <article className="sketch-box flex flex-col justify-between border-[1.5px] border-[#141316] bg-white p-6 lg:col-span-7">
+              <div>
+                <div className="flex items-center justify-between font-mono text-xs">
+                  <span className="text-[#6b4fd8]">02 // {tuluProject.code}</span>
+                  {tuluProject.githubUrl && (
+                    <a
+                      href={tuluProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[#4a484f] hover:text-[#6b4fd8]"
+                    >
+                      GitHub <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
                 </div>
+                <h3 className="mt-2 font-display text-2xl font-bold">{tuluProject.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#4a484f]">{tuluProject.shortDescription}</p>
 
-                <div className="mt-5 border-t border-zinc-800 pt-4">
-                  <div className="mb-3 flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-400">
-                    {proj.techStack.slice(0, 6).map((t) => (
-                      <span key={t} className="border border-zinc-800 px-2 py-0.5">
-                        {t}
-                      </span>
-                    ))}
+                {/* Interactive Lexicon/Script Sampler */}
+                <div className="sketch-pill mt-4 border border-[#141316]/15 bg-[#f6f5f2] p-3.5">
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-hand text-base font-bold text-[#6b4fd8]">
+                      interactive lexicon preview
+                    </span>
+                    <div className="flex gap-1.5 font-mono text-[11px]">
+                      {tuluSamples.map((s, i) => (
+                        <button
+                          key={s.word}
+                          type="button"
+                          onClick={() => setActiveSample(i)}
+                          className={`rounded-md px-2 py-0.5 transition-colors ${
+                            activeSample === i
+                              ? "bg-[#141316] text-white"
+                              : "border border-[#141316]/15 bg-white text-[#4a484f]"
+                          }`}
+                        >
+                          {s.word}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                  <Link
-                    href={`/projects/${proj.slug}/`}
-                    className="font-mono text-xs text-lime-300 underline underline-offset-4 hover:text-lime-200"
-                  >
-                    Inspect architecture &amp; decisions &rarr;
-                  </Link>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 font-mono text-xs">
+                    <span className="font-semibold text-[#141316]">{tuluSamples[activeSample].script}</span>
+                    <span className="text-[#4a484f]">{tuluSamples[activeSample].meaning}</span>
+                  </div>
                 </div>
-              </article>
-            ))}
+              </div>
+
+              <div className="mt-5 flex items-center justify-between border-t border-[#e8e6e2] pt-4">
+                <span className="font-mono text-[11px] text-[#8e8c95]">
+                  Python &middot; JS &middot; Unicode 16.0 &middot; OCR &middot; NMT
+                </span>
+                <Link
+                  href={`/projects/${tuluProject.slug}/`}
+                  className="font-mono text-xs font-medium text-[#6b4fd8] underline underline-offset-4"
+                >
+                  Case study &rarr;
+                </Link>
+              </div>
+            </article>
+
+            {/* Ecommerce Microservices */}
+            <article className="sketch-box flex flex-col justify-between border-[1.5px] border-[#141316] bg-[#efebfc]/45 p-6 lg:col-span-5">
+              <div>
+                <div className="flex items-center justify-between font-mono text-xs">
+                  <span className="text-[#1f8a52]">03 // {ecomProject.code}</span>
+                  {ecomProject.githubUrl && (
+                    <a
+                      href={ecomProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[#4a484f] hover:text-[#6b4fd8]"
+                    >
+                      GitHub <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </div>
+                <h3 className="mt-2 font-display text-2xl font-bold">{ecomProject.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#4a484f]">{ecomProject.shortDescription}</p>
+
+                <div className="mt-4 space-y-2 font-mono text-xs">
+                  <div className="rounded-lg border border-[#141316]/12 bg-white px-3 py-2">
+                    FastAPI Services &harr; Redis Cache
+                  </div>
+                  <div className="rounded-lg border border-[#141316]/12 bg-white px-3 py-2">
+                    PostgreSQL &bull; Docker Compose &bull; K8s
+                  </div>
+                  <div className="rounded-lg border border-[#141316]/12 bg-white px-3 py-2">
+                    Razorpay Live Checkout Flow
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-5 flex items-center justify-between border-t border-[#141316]/10 pt-4">
+                <span className="font-mono text-[11px] text-[#4a484f]">FastAPI &middot; K8s &middot; Redis</span>
+                <Link
+                  href={`/projects/${ecomProject.slug}/`}
+                  className="font-mono text-xs font-medium text-[#141316] underline underline-offset-4 hover:text-[#6b4fd8]"
+                >
+                  Case study &rarr;
+                </Link>
+              </div>
+            </article>
           </div>
         </section>
 
-        {/* SKILLS: Grouped Developer Matrix (No Progress Bars) */}
-        <section id="skills" className="border-b-2 border-zinc-800 py-12">
+        {/* SECTION 2: SKILLS MATRIX */}
+        <section id="skills" className="border-b border-[#e8e6e2] py-14">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs text-lime-400">02 // TECHNICAL_STACK</p>
-              <h2 className="mt-1 text-2xl font-bold text-white sm:text-3xl">Skills &amp; Technologies</h2>
+              <span className="font-hand text-xl font-bold text-[#6b4fd8]">02. tools in the drawer</span>
+              <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Technical Stack</h2>
             </div>
 
             <div className="flex flex-wrap gap-2 font-mono text-xs">
@@ -259,10 +361,10 @@ export function CreativeHome() {
                   key={f}
                   type="button"
                   onClick={() => setSkillFilter(f)}
-                  className={`border px-3 py-1.5 transition-colors ${
+                  className={`sketch-pill px-3.5 py-1.5 transition-colors ${
                     skillFilter === f
-                      ? "border-lime-400 bg-lime-400 font-bold text-zinc-950"
-                      : "border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500"
+                      ? "bg-[#141316] text-white"
+                      : "border border-[#141316]/20 bg-white text-[#4a484f] hover:border-[#6b4fd8]"
                   }`}
                 >
                   {f === "all" ? "All Stacks" : f === "beyond" ? "Beyond Resume" : "Core Resume"}
@@ -271,25 +373,23 @@ export function CreativeHome() {
             </div>
           </div>
 
-          <div className="divide-y divide-zinc-800 border-2 border-zinc-800 bg-[#111315]">
+          <div className="sketch-box divide-y divide-[#e8e6e2] border-[1.5px] border-[#141316] bg-white">
             {portfolioData.skills.map((group) => {
-              const filteredItems = group.items.filter((i) =>
-                skillFilter === "all" ? true : i.source === skillFilter
-              );
-              if (filteredItems.length === 0) return null;
+              const filtered = group.items.filter((i) => (skillFilter === "all" ? true : i.source === skillFilter));
+              if (filtered.length === 0) return null;
               return (
-                <div key={group.category} className="grid gap-3 p-4 sm:grid-cols-12 sm:items-baseline">
-                  <div className="font-mono text-xs font-semibold text-zinc-400 sm:col-span-3">
+                <div key={group.category} className="grid gap-3 p-5 sm:grid-cols-12 sm:items-baseline">
+                  <div className="font-mono text-xs font-semibold text-[#4a484f] sm:col-span-3">
                     {group.category}
                   </div>
                   <div className="flex flex-wrap gap-2 sm:col-span-9">
-                    {filteredItems.map((item) => (
+                    {filtered.map((item) => (
                       <span
                         key={item.name}
-                        className={`border px-2.5 py-1 font-mono text-xs ${
+                        className={`rounded-lg border px-2.5 py-1 font-mono text-xs ${
                           item.source === "beyond"
-                            ? "border-amber-400/40 bg-amber-400/5 text-amber-200"
-                            : "border-zinc-700 bg-zinc-900 text-zinc-200"
+                            ? "border-[#6b4fd8]/35 bg-[#efebfc]/70 text-[#141316]"
+                            : "border-[#141316]/15 bg-[#f6f5f2] text-[#141316]"
                         }`}
                       >
                         {item.name}
@@ -302,25 +402,27 @@ export function CreativeHome() {
           </div>
         </section>
 
-        {/* EXPERIENCE & JOURNEY */}
-        <section id="journey" className="border-b-2 border-zinc-800 py-12">
-          <p className="font-mono text-xs text-lime-400">03 // EXPERIENCE_AND_MILESTONES</p>
-          <h2 className="mt-1 mb-7 text-2xl font-bold text-white sm:text-3xl">Journey</h2>
+        {/* SECTION 3: JOURNEY */}
+        <section id="journey" className="border-b border-[#e8e6e2] py-14">
+          <span className="font-hand text-xl font-bold text-[#6b4fd8]">03. timeline</span>
+          <h2 className="mb-8 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            Experience &amp; Milestones
+          </h2>
 
-          <div className="space-y-6 border-l-2 border-zinc-800 pl-6">
+          <div className="space-y-8 border-l-2 border-[#141316]/20 pl-6">
             {portfolioData.experience.map((exp) => (
               <div key={exp.role} className="relative">
-                <span className="absolute -left-[31px] top-1.5 h-3 w-3 border-2 border-lime-400 bg-[#0c0d0e]" />
+                <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-[#6b4fd8] bg-white" />
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-lg font-bold text-white">
+                  <h3 className="font-display text-xl font-bold">
                     {exp.role} &mdash; {exp.company}
                   </h3>
-                  <span className="font-mono text-xs text-lime-400">{exp.period}</span>
+                  <span className="font-mono text-xs font-medium text-[#6b4fd8]">{exp.period}</span>
                 </div>
-                <p className="font-mono text-xs text-zinc-500">
+                <p className="font-mono text-xs text-[#8e8c95]">
                   {exp.unit} &bull; {exp.location}
                 </p>
-                <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm text-zinc-300">
+                <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm text-[#4a484f]">
                   {exp.highlights.map((h, i) => (
                     <li key={i}>{h}</li>
                   ))}
@@ -329,52 +431,52 @@ export function CreativeHome() {
             ))}
 
             <div className="relative">
-              <span className="absolute -left-[31px] top-1.5 h-3 w-3 border-2 border-zinc-500 bg-[#0c0d0e]" />
+              <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-[#141316] bg-white" />
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-lg font-bold text-white">{portfolioData.education.degree}</h3>
-                <span className="font-mono text-xs text-zinc-400">
+                <h3 className="font-display text-xl font-bold">{portfolioData.education.degree}</h3>
+                <span className="font-mono text-xs text-[#4a484f]">
                   {portfolioData.education.period} &bull; CGPA {portfolioData.education.cgpa}
                 </span>
               </div>
-              <p className="font-mono text-xs text-zinc-500">
+              <p className="font-mono text-xs text-[#8e8c95]">
                 {portfolioData.education.institution} &bull; {portfolioData.education.location}
               </p>
             </div>
           </div>
         </section>
 
-        {/* PERSONALITY: Note About Me + Resume + Contact */}
-        <section className="grid gap-8 py-12 lg:grid-cols-12">
+        {/* SECTION 4: NOTE ABOUT ME + CONTACT */}
+        <section id="about-note" className="grid gap-8 pt-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs text-lime-400">04 // A_NOTE_ABOUT_ME</p>
-            <h2 className="mt-1 mb-4 text-2xl font-bold text-white">Beyond the PDF</h2>
-            <div className="space-y-3 text-sm leading-relaxed text-zinc-300">
+            <span className="font-hand text-xl font-bold text-[#6b4fd8]">04. a note about me</span>
+            <h2 className="mt-1 mb-4 font-display text-3xl font-bold">Beyond the PDF</h2>
+            <div className="space-y-3.5 text-base leading-relaxed text-[#4a484f]">
               {portfolioData.about.creative.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
           </div>
 
-          <div className="flex flex-col justify-between border-2 border-zinc-800 bg-[#111315] p-6 lg:col-span-5">
+          <div className="sketch-box flex flex-col justify-between border-[1.5px] border-[#141316] bg-[#f6f5f2] p-6 lg:col-span-5">
             <div>
-              <p className="font-mono text-xs text-lime-400">05 // RESUME_AND_CONTACT</p>
-              <h3 className="mt-1 text-xl font-bold text-white">Get in touch</h3>
-              <p className="mt-2 text-sm text-zinc-400">{portfolioData.personal.availability}</p>
+              <span className="font-hand text-xl font-bold text-[#6b4fd8]">say hello</span>
+              <h3 className="mt-1 font-display text-2xl font-bold">Get in touch</h3>
+              <p className="mt-2 text-sm text-[#4a484f]">{portfolioData.personal.availability}</p>
 
               <div className="mt-5 space-y-2 font-mono text-xs">
                 <div>
-                  <span className="text-zinc-500">email: </span>
-                  <a href={`mailto:${portfolioData.personal.email}`} className="text-lime-300 hover:underline">
+                  <span className="text-[#8e8c95]">email: </span>
+                  <a href={`mailto:${portfolioData.personal.email}`} className="font-medium text-[#6b4fd8] underline">
                     {portfolioData.personal.email}
                   </a>
                 </div>
                 <div>
-                  <span className="text-zinc-500">github: </span>
+                  <span className="text-[#8e8c95]">github: </span>
                   <a
                     href={portfolioData.personal.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-zinc-200 hover:text-lime-300"
+                    className="font-medium text-[#141316] underline"
                   >
                     {portfolioData.personal.github}
                   </a>
@@ -382,20 +484,20 @@ export function CreativeHome() {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-3 font-mono text-xs">
+            <div className="mt-6 flex flex-wrap gap-2.5 text-xs font-medium">
               <Link
                 href="/resume/"
-                className="inline-flex items-center gap-1.5 border-2 border-lime-400 bg-lime-400 px-3.5 py-2 font-bold text-zinc-950"
+                className="sketch-pill inline-flex items-center gap-1.5 bg-[#141316] px-4 py-2.5 text-white"
               >
                 <FileText className="h-3.5 w-3.5" />
                 View Resume
               </Link>
               <Link
                 href="/resume/?print=1"
-                className="inline-flex items-center gap-1.5 border-2 border-zinc-700 px-3.5 py-2 text-zinc-200 hover:border-lime-400"
+                className="sketch-pill inline-flex items-center gap-1.5 border border-[#141316] bg-white px-4 py-2.5 text-[#141316]"
               >
                 <Download className="h-3.5 w-3.5" />
-                Download Resume
+                Download PDF
               </Link>
             </div>
           </div>

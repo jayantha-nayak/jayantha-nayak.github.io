@@ -6,21 +6,32 @@ import { portfolioData } from "@/data/portfolio";
 
 export function ProfessionalHome() {
   return (
-    <div className="min-h-screen bg-[#fafaf8] text-stone-900 selection:bg-stone-900 selection:text-white">
+    <div className="min-h-screen bg-[#faf9f6] text-stone-900 selection:bg-stone-900 selection:text-white">
       <main className="mx-auto max-w-5xl px-5 py-12 sm:py-16">
-        {/* Clean Editorial Header */}
-        <section className="border-b border-stone-300 pb-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-stone-500">
-            {portfolioData.personal.location} &bull; {portfolioData.personal.title}
-          </p>
-          <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-stone-950 sm:text-5xl">
-            {portfolioData.personal.name}
-          </h1>
-          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-stone-600">
-            {portfolioData.about.professional}
-          </p>
+        {/* Editorial Monograph Header */}
+        <section className="border-b border-stone-300 pb-12">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <p className="font-mono text-xs uppercase tracking-widest text-stone-500">
+                {portfolioData.personal.location} &bull; {portfolioData.personal.title}
+              </p>
+              <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-stone-950 sm:text-6xl">
+                {portfolioData.personal.name}
+              </h1>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-stone-600">
+                {portfolioData.about.professional}
+              </p>
+            </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3 text-sm font-medium">
+            <div className="border-l border-stone-300 pl-5 text-sm text-stone-600 lg:col-span-4">
+              <p className="font-mono text-xs uppercase tracking-wider text-stone-400">Current Focus</p>
+              <p className="mt-1 font-medium text-stone-900">
+                Data Engineering (Snowflake, Azure, Databricks), Kubernetes Security &amp; Distributed Backends
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3 text-sm font-medium">
             <Link
               href="/resume/"
               className="inline-flex items-center gap-2 bg-stone-900 px-4 py-2.5 text-white transition-colors hover:bg-stone-800"
@@ -47,8 +58,28 @@ export function ProfessionalHome() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 px-2 py-2 text-stone-700 underline underline-offset-4 hover:text-stone-950"
             >
-              GitHub <ArrowUpRight className="h-3.5 w-3.5" />
+              github.com/{portfolioData.personal.handle} <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
+          </div>
+
+          {/* Verified Impact Strip */}
+          <div className="mt-10 grid grid-cols-2 border-y border-stone-300 sm:grid-cols-4">
+            <div className="border-r border-stone-200 py-4 pr-4">
+              <span className="font-serif text-2xl font-semibold text-stone-950">~3 yrs</span>
+              <p className="mt-0.5 text-xs text-stone-500">Enterprise Data &amp; ETL</p>
+            </div>
+            <div className="border-r border-stone-200 px-4 py-4">
+              <span className="font-serif text-2xl font-semibold text-stone-950">95%</span>
+              <p className="mt-0.5 text-xs text-stone-500">Manual validation time saved</p>
+            </div>
+            <div className="border-r border-stone-200 px-4 py-4">
+              <span className="font-serif text-2xl font-semibold text-stone-950">40%</span>
+              <p className="mt-0.5 text-xs text-stone-500">Stored procedure load reduction</p>
+            </div>
+            <div className="py-4 pl-4">
+              <span className="font-serif text-2xl font-semibold text-stone-950">8.9 / 10</span>
+              <p className="mt-0.5 text-xs text-stone-500">B.E. ECE (MITE Karnataka)</p>
+            </div>
           </div>
         </section>
 
@@ -63,7 +94,7 @@ export function ProfessionalHome() {
 
           <div className="divide-y divide-stone-200 border-t border-stone-200">
             {portfolioData.projects.map((proj) => (
-              <article key={proj.slug} className="grid gap-4 py-7 md:grid-cols-12">
+              <article key={proj.slug} className="grid gap-5 py-8 md:grid-cols-12">
                 <div className="md:col-span-4">
                   <p className="font-mono text-xs uppercase tracking-wider text-stone-500">{proj.code}</p>
                   <h3 className="mt-1 text-lg font-semibold text-stone-950">{proj.name}</h3>
@@ -94,9 +125,7 @@ export function ProfessionalHome() {
                       <li key={i}>{h}</li>
                     ))}
                   </ul>
-                  <p className="mt-3 font-mono text-xs text-stone-500">
-                    {proj.techStack.join(" · ")}
-                  </p>
+                  <p className="mt-3 font-mono text-xs text-stone-500">{proj.techStack.join(" · ")}</p>
                 </div>
               </article>
             ))}

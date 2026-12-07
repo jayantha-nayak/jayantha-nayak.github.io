@@ -10,7 +10,7 @@ export function ProjectDetailView({ project }: { project: ProjectItem }) {
 
   if (mode === "professional") {
     return (
-      <main className="min-h-screen bg-[#fafaf8] px-5 py-12 text-stone-900">
+      <main className="min-h-screen bg-[#faf9f6] px-5 py-12 text-stone-900">
         <div className="mx-auto max-w-4xl">
           <Link href="/projects/" className="inline-flex items-center gap-1.5 text-sm text-stone-600 hover:text-stone-950">
             <ArrowLeft className="h-4 w-4" /> Back to Projects
@@ -69,68 +69,68 @@ export function ProjectDetailView({ project }: { project: ProjectItem }) {
   }
 
   return (
-    <main className="min-h-screen bg-[#0c0d0e] px-4 py-12 text-zinc-100 sm:px-6">
+    <main className="dot-paper min-h-screen bg-[#ffffff] px-4 py-12 text-[#141316] sm:px-6">
       <div className="mx-auto max-w-4xl">
-        <Link href="/projects/" className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-400 hover:text-lime-300">
-          <ArrowLeft className="h-3.5 w-3.5" /> cd ../projects
+        <Link href="/projects/" className="inline-flex items-center gap-1.5 font-mono text-xs text-[#4a484f] hover:text-[#6b4fd8]">
+          <ArrowLeft className="h-3.5 w-3.5" /> back to projects
         </Link>
 
-        <div className="mt-6 border-2 border-zinc-800 bg-[#111315] p-6 sm:p-8">
+        <div className="sketch-box mt-6 border-[1.5px] border-[#141316] bg-[#f6f5f2] p-6 sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <span className="font-mono text-xs text-lime-400">PROJECT_SPEC // {project.code}</span>
-              <h1 className="mt-1 text-3xl font-bold text-white">{project.name}</h1>
+              <span className="font-mono text-xs text-[#6b4fd8]">SPEC // {project.code}</span>
+              <h1 className="mt-1 font-display text-3xl font-bold">{project.name}</h1>
             </div>
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 border-2 border-lime-400 bg-lime-400 px-3.5 py-1.5 font-mono text-xs font-bold text-zinc-950"
+                className="sketch-pill inline-flex items-center gap-1.5 bg-[#6b4fd8] px-3.5 py-2 font-mono text-xs font-medium text-white"
               >
                 GitHub <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             )}
           </div>
 
-          <p className="mt-4 text-sm leading-relaxed text-zinc-300">{project.shortDescription}</p>
+          <p className="mt-4 text-base leading-relaxed text-[#4a484f]">{project.shortDescription}</p>
 
-          <div className="mt-8 grid gap-6 border-t border-zinc-800 pt-6 md:grid-cols-2">
-            <div>
-              <h2 className="font-mono text-xs text-amber-300">01 // PROBLEM</h2>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-300">{project.problem}</p>
+          <div className="mt-8 grid gap-6 border-t border-[#e8e6e2] pt-6 md:grid-cols-2">
+            <div className="sketch-pill border border-[#141316]/12 bg-white p-4">
+              <h2 className="font-mono text-xs font-semibold text-[#6b4fd8]">01 // PROBLEM</h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#4a484f]">{project.problem}</p>
             </div>
-            <div>
-              <h2 className="font-mono text-xs text-lime-400">02 // SOLUTION</h2>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-300">{project.solution}</p>
+            <div className="sketch-pill border border-[#141316]/12 bg-white p-4">
+              <h2 className="font-mono text-xs font-semibold text-[#1f8a52]">02 // SOLUTION</h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#4a484f]">{project.solution}</p>
             </div>
           </div>
 
-          <div className="mt-8 border-t border-zinc-800 pt-6">
-            <h2 className="font-mono text-xs text-lime-400">03 // ARCHITECTURE_LAYERS</h2>
+          <div className="mt-8 border-t border-[#e8e6e2] pt-6">
+            <h2 className="font-mono text-xs font-semibold text-[#6b4fd8]">03 // ARCHITECTURE</h2>
             <div className="mt-3 space-y-2 font-mono text-xs">
               {project.architecture.map((layer, i) => (
-                <div key={i} className="border border-zinc-800 bg-zinc-950 p-3 text-zinc-300">
+                <div key={i} className="rounded-lg border border-[#141316]/12 bg-white p-3.5 text-[#4a484f]">
                   {layer}
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="mt-8 border-t border-zinc-800 pt-6">
-            <h2 className="font-mono text-xs text-lime-400">04 // ENGINEERING_DECISIONS</h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-zinc-300">
+          <div className="mt-8 border-t border-[#e8e6e2] pt-6">
+            <h2 className="font-mono text-xs font-semibold text-[#6b4fd8]">04 // ENGINEERING DECISIONS</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-[#4a484f]">
               {project.engineeringDecisions.map((d, i) => (
                 <li key={i}>{d}</li>
               ))}
             </ul>
           </div>
 
-          <div className="mt-8 border-t border-zinc-800 pt-6">
-            <h2 className="font-mono text-xs text-zinc-400">05 // STACK</h2>
+          <div className="mt-8 border-t border-[#e8e6e2] pt-6">
+            <h2 className="font-mono text-xs text-[#8e8c95]">05 // TECH STACK</h2>
             <div className="mt-3 flex flex-wrap gap-2 font-mono text-xs">
               {project.techStack.map((t) => (
-                <span key={t} className="border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-zinc-200">
+                <span key={t} className="rounded-md border border-[#141316]/15 bg-white px-2.5 py-1">
                   {t}
                 </span>
               ))}

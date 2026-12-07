@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-hand: var(--font-hand);
+  --font-serif: var(--font-serif);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -17,6 +25,24 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+.sketch-box {
+  border-radius: 16px 12px 17px 11px;
+}
+
+.sketch-pill {
+  border-radius: 11px 9px 12px 8px;
+}
+
+.dot-paper {
+  background-image: radial-gradient(rgba(20, 19, 22, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.dot-paper-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
 @media print {

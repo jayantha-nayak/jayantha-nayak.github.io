@@ -17,22 +17,22 @@ export function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-24 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#141316]/45 px-4 pt-24 backdrop-blur-xs"
       onClick={() => setPaletteOpen(false)}
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
     >
       <div
-        className="w-full max-w-lg border-2 border-lime-400 bg-[#0d0f10] p-4 font-mono text-sm text-zinc-100 shadow-[6px_6px_0_#a3e635]"
+        className="sketch-box w-full max-w-lg border-2 border-[#141316] bg-white p-5 font-mono text-sm text-[#141316] shadow-[0_24px_48px_-18px_rgba(20,19,22,0.45)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-3 flex items-center justify-between border-b border-zinc-800 pb-2 text-xs text-zinc-400">
-          <span>COMMAND_PALETTE // NAVIGATE OR SWITCH MODE</span>
+        <div className="mb-3 flex items-center justify-between border-b border-[#e8e6e2] pb-2.5 text-xs text-[#8e8c95]">
+          <span>COMMAND PALETTE // NAVIGATE</span>
           <button
             type="button"
             onClick={() => setPaletteOpen(false)}
-            className="border border-zinc-700 px-1.5 py-0.5 text-zinc-300 hover:border-lime-400"
+            className="rounded border border-[#141316]/20 px-1.5 py-0.5 text-[#141316] hover:border-[#6b4fd8]"
           >
             ESC
           </button>
@@ -42,56 +42,56 @@ export function CommandPalette() {
           <button
             type="button"
             onClick={() => go("/")}
-            className="flex w-full items-center justify-between border border-zinc-800 bg-zinc-900/70 px-3 py-2 text-left hover:border-lime-400 hover:text-lime-300"
+            className="flex w-full items-center justify-between rounded-lg border border-[#e8e6e2] bg-[#f6f5f2] px-3 py-2 text-left hover:border-[#6b4fd8] hover:text-[#6b4fd8]"
           >
             <span>cd ~/home</span>
-            <span className="text-xs text-zinc-500">/</span>
+            <span className="text-xs text-[#8e8c95]">/</span>
           </button>
           <button
             type="button"
             onClick={() => go("/projects/")}
-            className="flex w-full items-center justify-between border border-zinc-800 bg-zinc-900/70 px-3 py-2 text-left hover:border-lime-400 hover:text-lime-300"
+            className="flex w-full items-center justify-between rounded-lg border border-[#e8e6e2] bg-[#f6f5f2] px-3 py-2 text-left hover:border-[#6b4fd8] hover:text-[#6b4fd8]"
           >
             <span>ls ~/projects (3 featured)</span>
-            <span className="text-xs text-zinc-500">/projects</span>
+            <span className="text-xs text-[#8e8c95]">/projects</span>
           </button>
           {portfolioData.projects.map((p) => (
             <button
               key={p.slug}
               type="button"
               onClick={() => go(`/projects/${p.slug}/`)}
-              className="flex w-full items-center justify-between border border-zinc-800 bg-zinc-900/40 px-3 py-1.5 text-left text-xs hover:border-lime-400 hover:text-lime-300"
+              className="flex w-full items-center justify-between rounded-lg border border-[#e8e6e2] bg-white px-3 py-1.5 text-left text-xs hover:border-[#6b4fd8] hover:text-[#6b4fd8]"
             >
               <span>open {p.code}</span>
-              <span className="text-zinc-500">/projects/{p.slug}</span>
+              <span className="text-[#8e8c95]">/projects/{p.slug}</span>
             </button>
           ))}
           <button
             type="button"
             onClick={() => go("/about/")}
-            className="flex w-full items-center justify-between border border-zinc-800 bg-zinc-900/70 px-3 py-2 text-left hover:border-lime-400 hover:text-lime-300"
+            className="flex w-full items-center justify-between rounded-lg border border-[#e8e6e2] bg-[#f6f5f2] px-3 py-2 text-left hover:border-[#6b4fd8] hover:text-[#6b4fd8]"
           >
             <span>cat ~/about.md</span>
-            <span className="text-xs text-zinc-500">/about</span>
+            <span className="text-xs text-[#8e8c95]">/about</span>
           </button>
           <button
             type="button"
             onClick={() => go("/resume/")}
-            className="flex w-full items-center justify-between border border-zinc-800 bg-zinc-900/70 px-3 py-2 text-left hover:border-lime-400 hover:text-lime-300"
+            className="flex w-full items-center justify-between rounded-lg border border-[#e8e6e2] bg-[#f6f5f2] px-3 py-2 text-left hover:border-[#6b4fd8] hover:text-[#6b4fd8]"
           >
             <span>open ~/resume.pdf</span>
-            <span className="text-xs text-zinc-500">/resume</span>
+            <span className="text-xs text-[#8e8c95]">/resume</span>
           </button>
         </div>
 
-        <div className="mt-3 flex gap-2 border-t border-zinc-800 pt-3 text-xs">
+        <div className="mt-4 flex gap-2 border-t border-[#e8e6e2] pt-3 text-xs">
           <button
             type="button"
             onClick={() => {
               setMode("creative");
               setPaletteOpen(false);
             }}
-            className="flex-1 border border-lime-400 bg-lime-400/10 py-1.5 text-lime-300 hover:bg-lime-400 hover:text-zinc-950"
+            className="flex-1 rounded-lg bg-[#6b4fd8] py-2 font-medium text-white"
           >
             Mode: Creative
           </button>
@@ -101,7 +101,7 @@ export function CommandPalette() {
               setMode("professional");
               setPaletteOpen(false);
             }}
-            className="flex-1 border border-zinc-700 py-1.5 text-zinc-300 hover:border-zinc-400"
+            className="flex-1 rounded-lg border border-[#141316]/25 py-2 text-[#141316] hover:bg-[#f6f5f2]"
           >
             Mode: Professional
           </button>
