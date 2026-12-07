@@ -1,8 +1,10 @@
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Profile Theme Switcher
+// Profile Theme & Template Switchers
 const themeSelect = document.getElementById("theme-select");
+const templateSelect = document.getElementById("template-select");
 const validThemes = ["workbench", "swiss", "terminal", "blueprint"];
+const validTemplates = ["bento", "scroll", "split", "compact"];
 
 function applyTheme(theme) {
   const chosen = validThemes.includes(theme) ? theme : "workbench";
@@ -11,10 +13,22 @@ function applyTheme(theme) {
   localStorage.setItem("jn-profile-theme", chosen);
 }
 
+function applyTemplate(template) {
+  const chosen = validTemplates.includes(template) ? template : "bento";
+  document.documentElement.setAttribute("data-template", chosen);
+  templateSelect.value = chosen;
+  localStorage.setItem("jn-profile-template", chosen);
+}
+
 applyTheme(localStorage.getItem("jn-profile-theme") || "workbench");
+applyTemplate(localStorage.getItem("jn-profile-template") || "bento");
 
 themeSelect.addEventListener("change", (e) => {
   applyTheme(e.target.value);
+});
+
+templateSelect.addEventListener("change", (e) => {
+  applyTemplate(e.target.value);
 });
 
 const viewTabs = document.querySelectorAll(".view-tab");
@@ -30,6 +44,12 @@ function switchView(viewName) {
   viewPanels.forEach((panel) => {
     panel.classList.toggle("active", panel.id === `view-${viewName}`);
   });
+
+  const currentTemplate = document.documentElement.getAttribute("data-template");
+  if (currentTemplate && currentTemplate !== "bento") {
+    const target = document.getElementById(`view-${viewName}`);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 }
 
 viewTabs.forEach((tab) => {
@@ -144,6 +164,13 @@ document.querySelectorAll("[data-cmd-view]").forEach((btn) => {
 document.querySelectorAll("[data-cmd-theme]").forEach((btn) => {
   btn.addEventListener("click", () => {
     applyTheme(btn.getAttribute("data-cmd-theme"));
+    cliModal.hidden = true;
+  });
+});
+
+document.querySelectorAll("[data-cmd-template]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    applyTemplate(btn.getAttribute("data-cmd-template"));
     cliModal.hidden = true;
   });
 });
