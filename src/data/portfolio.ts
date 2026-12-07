@@ -42,13 +42,13 @@ export interface CertificationItem {
 export const portfolioData = {
   personal: {
     name: "Jayantha Nayak",
-    handle: "Jayantha1028",
+    handle: "jayantha-nayak",
     title: "ETL & Data Engineer",
     secondaryTitle: "Cloud-Native Security & Distributed Systems Builder",
     location: "Bangalore, India",
     email: "jayanthanayak28@gmail.com",
     phone: "+91-9483412141",
-    github: "https://github.com/Jayantha1028",
+    github: "https://github.com/jayantha-nayak",
     availability: "Open to Data Engineering, Cloud-Native & Backend/Platform roles",
   },
   about: {
@@ -99,7 +99,8 @@ export const portfolioData = {
         "349+ indexed CVEs in embedded SQLite database",
         "Helm Chart v2.0.0 & CI security gate integration",
       ],
-      visibility: "private",
+      githubUrl: "https://github.com/jayantha-nayak/K8S_security_assessment",
+      visibility: "public",
       featured: true,
     },
     {
@@ -176,7 +177,7 @@ export const portfolioData = {
         "Docker Compose & Kubernetes deployment manifests",
         "Razorpay payment integration",
       ],
-      githubUrl: "https://github.com/Jayantha1028/Ecommerce-Microservices-site",
+      githubUrl: "https://github.com/jayantha-nayak/ECommerce-Microservices-Docker-Site",
       visibility: "public",
       featured: true,
     },
@@ -224,6 +225,7 @@ export const portfolioData = {
         { name: "Docker & Docker Compose", source: "beyond" },
         { name: "Helm / Go Templates", source: "beyond" },
         { name: "Terraform (HCL)", source: "beyond" },
+        { name: "Jenkins", source: "beyond" },
         { name: "GitHub Actions CI/CD", source: "beyond" },
         { name: "Prometheus / OpenMetrics", source: "beyond" },
       ],
