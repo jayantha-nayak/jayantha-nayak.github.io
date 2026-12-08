@@ -230,27 +230,27 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
 
   const containerClass =
     variant === "professional"
-      ? "border border-stone-300 bg-white p-5 text-stone-900"
+      ? "border border-stone-300 bg-white p-4 text-stone-900"
       : variant === "matrix"
-        ? "border border-[#00ff41]/45 bg-black/85 p-5 text-[#bbf7d0]"
+        ? "border border-[#00ff41]/45 bg-black/85 p-4 text-[#bbf7d0]"
         : variant === "space"
-          ? "rounded-2xl border border-indigo-400/30 bg-[#080b1f]/85 p-5 text-slate-200 backdrop-blur-md"
+          ? "rounded-2xl border border-indigo-400/30 bg-[#080b1f]/85 p-4 text-slate-200 backdrop-blur-md"
           : variant === "nature"
-            ? "rounded-3xl border border-[#2f6f44]/25 bg-white/90 p-5 text-[#173324]"
+            ? "rounded-3xl border border-[#2f6f44]/25 bg-white/90 p-4 text-[#173324]"
             : variant === "brutalist"
-              ? "border-2 border-[#111111] bg-white p-5 text-[#111111] shadow-[6px_6px_0_#111111]"
+              ? "border-2 border-[#111111] bg-white p-4 text-[#111111] shadow-[5px_5px_0_#111111]"
               : variant === "terminal"
-                ? "border border-[#30363d] bg-[#0d1117] p-5 text-[#c9d1d9]"
+                ? "border border-[#30363d] bg-[#0d1117] p-4 text-[#c9d1d9]"
                 : variant === "retro"
-                  ? "border-2 border-b-[#fff] border-l-[#808080] border-r-[#fff] border-t-[#808080] bg-white p-4 text-black"
-                  : "sketch-box border-[1.5px] border-[#141316] bg-[#f6f5f2] p-5 text-[#141316]";
+                  ? "border-2 border-b-[#fff] border-l-[#808080] border-r-[#fff] border-t-[#808080] bg-white p-3.5 text-black"
+                  : "sketch-box border-[1.5px] border-[#141316] bg-[#f6f5f2] p-4 text-[#141316]";
 
   return (
     <div className={containerClass}>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="font-mono text-xs opacity-75">GOOGLE MAPS &bull; PLACES VISITED ({allPlaces.length})</p>
-          <h3 className="text-lg font-bold">Travel Map</h3>
+          <p className="font-mono text-[11px] opacity-75">GOOGLE MAPS &bull; PLACES VISITED ({allPlaces.length})</p>
+          <h3 className="text-base font-bold">Travel Map</h3>
         </div>
         <div className="flex flex-wrap gap-2 font-mono text-xs">
           <button
@@ -321,12 +321,12 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+      <div className="grid gap-4 lg:grid-cols-12 lg:items-start">
         {/* Real Google Maps Embed / Multi-Pin JS Map */}
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-6">
           <div className="overflow-hidden border border-current/20 bg-black/5">
             {apiKey && jsMapReady ? (
-              <div ref={gmapContainerRef} className="h-[340px] w-full sm:h-[380px]" />
+              <div ref={gmapContainerRef} className="h-[200px] w-full sm:h-[220px]" />
             ) : (
               <>
                 {apiKey && <div ref={gmapContainerRef} className="hidden" />}
@@ -335,14 +335,14 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
                   src={googleEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="h-[340px] w-full border-0 sm:h-[380px]"
+                  className="h-[200px] w-full border-0 sm:h-[220px]"
                 />
               </>
             )}
           </div>
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] opacity-75">
+          <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] opacity-75">
             <span>
-              Pinned: {selectedPlace.name}, {selectedPlace.state}
+              {selectedPlace.name}, {selectedPlace.state}
             </span>
             <a href={googleOpenUrl} target="_blank" rel="noopener noreferrer" className="underline">
               Open in Google Maps &nearr;
@@ -351,7 +351,7 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
         </div>
 
         {/* Place Selector & Add Place Form */}
-        <div className="space-y-4 lg:col-span-5">
+        <div className="space-y-3 lg:col-span-6">
           {showAdd ? (
             <form onSubmit={handleAddPlace} className="space-y-3 border border-current/20 p-4 text-xs">
               <p className="font-mono font-bold">ADD A VISITED PLACE</p>
