@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { MapPin, Plus, Trash2, Copy, Check } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { MapPin, Plus, Trash2, Copy, Check, Globe, KeyRound } from "lucide-react";
 import { portfolioData, type TemplateMode } from "@/data/portfolio";
 
 export interface VisitedPlace {
@@ -27,53 +27,50 @@ const PRESET_CITIES: Omit<VisitedPlace, "custom">[] = [
   { name: "Kolkata", state: "West Bengal", lat: 22.5726, lng: 88.3639 },
 ];
 
-const INDIA_OUTLINE_COORDS: [number, number][] = [
-  [35.5, 74.5], [37.0, 74.8], [35.5, 77.8], [34.0, 79.0], [32.5, 78.6],
-  [31.0, 79.0], [30.0, 80.8], [28.5, 81.2], [27.5, 84.5], [26.7, 88.2],
-  [27.8, 88.8], [27.2, 89.2], [27.0, 92.0], [28.2, 94.5], [29.2, 96.5],
-  [27.8, 97.3], [26.5, 95.5], [24.5, 94.5], [22.0, 93.0], [24.5, 92.3],
-  [25.2, 90.0], [26.0, 89.8], [24.0, 88.6], [21.7, 88.2], [20.5, 86.8],
-  [19.0, 84.8], [17.5, 83.2], [15.5, 80.2], [13.0, 80.3], [10.3, 79.8],
-  [8.1, 77.5], [9.5, 76.3], [11.8, 75.3], [13.3, 74.7], [15.4, 73.8],
-  [19.0, 72.8], [21.0, 72.6], [20.8, 70.4], [22.3, 69.0], [23.5, 68.5],
-  [24.5, 71.0], [26.8, 70.0], [29.5, 73.8], [32.5, 74.5], [34.5, 73.8],
-];
-
-function project(lat: number, lng: number) {
-  const x = 20 + ((lng - 68) / 29.5) * 360;
-  const y = 20 + ((37 - lat) / 30.5) * 400;
-  return { x, y };
-}
-
-function unproject(x: number, y: number) {
-  const lng = 68 + ((x - 20) / 360) * 29.5;
-  const lat = 37 - ((y - 20) / 400) * 30.5;
-  return {
-    lat: Number(lat.toFixed(4)),
-    lng: Number(lng.toFixed(4)),
-  };
+declare global {
+  interface Window {
+    google?: {
+      maps: {
+        Map: new (el: HTMLElement, opts: Record<string, unknown>) => unknown;
+        Marker: new (opts: Record<string, unknown>) => {
+          addListener: (ev: string, cb: () => void) => void;
+        };
+        LatLngBounds: new () => {
+          extend: (pos: { lat: number; lng: number }) => void;
+        };
+      };
+    };
+  }
 }
 
 export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) {
   const [customPlaces, setCustomPlaces] = useState<VisitedPlace[]>([]);
   const [selectedName, setSelectedName] = useState<string>("Jaipur");
+  const [mapType, setMapType] = useState<"m" | "k">("m"); // m = roadmap, k = satellite
   const [showAdd, setShowAdd] = useState(false);
+  const [showKeyBox, setShowKeyBox] = useState(false);
+  const [apiKey, setApiKey] = useState<string>(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "");
+  const [keyDraft, setKeyDraft] = useState("");
   const [nameInput, setNameInput] = useState("");
   const [stateInput, setStateInput] = useState("");
   const [noteInput, setNoteInput] = useState("");
-  const [latInput, setLatInput] = useState("19.0760");
-  const [lngInput, setLngInput] = useState("72.8777");
+  const [lookingUp, setLookingUp] = useState(false);
+  const [addError, setAddError] = useState("");
   const [copied, setCopied] = useState(false);
+  const gmapContainerRef = useRef<HTMLDivElement | null>(null);
+  const [jsMapReady, setJsMapReady] = useState(false);
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("jn-custom-places");
-      if (saved) {
-        const parsed = JSON.parse(saved) as VisitedPlace[];
+      const savedPlaces = localStorage.getItem("jn-custom-places");
+      if (savedPlaces) {
+        const parsed = JSON.parse(savedPlaces) as VisitedPlace[];
         if (Array.isArray(parsed)) setCustomPlaces(parsed);
       }
+      const savedKey = localStorage.getItem("jn-gmaps-key");
+      if (savedKey) setApiKey(savedKey);
     } catch {
-      // ignore invalid storage
+      // ignore storage errors
     }
   }, []);
 
@@ -88,56 +85,118 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
   const selectedPlace =
     allPlaces.find((p) => p.name === selectedName) ?? allPlaces[0];
 
-  const indiaPath = useMemo(() => {
-    return (
-      INDIA_OUTLINE_COORDS.map(([lat, lng], i) => {
-        const { x, y } = project(lat, lng);
-        return `${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`;
-      }).join(" ") + " Z"
-    );
-  }, []);
+  // Optional multi-pin Google Maps JS API when user provides an API key
+  useEffect(() => {
+    if (!apiKey || !gmapContainerRef.current) {
+      setJsMapReady(false);
+      return;
+    }
 
-  const isDark = variant === "matrix" || variant === "space" || variant === "terminal";
+    const initMap = () => {
+      if (!window.google?.maps || !gmapContainerRef.current) return;
+      const map = new window.google.maps.Map(gmapContainerRef.current, {
+        center: { lat: selectedPlace.lat, lng: selectedPlace.lng },
+        zoom: 5,
+        mapTypeId: mapType === "k" ? "hybrid" : "roadmap",
+      });
+      const bounds = new window.google.maps.LatLngBounds();
+      allPlaces.forEach((p) => {
+        const pos = { lat: p.lat, lng: p.lng };
+        bounds.extend(pos);
+        const marker = new window.google!.maps.Marker({
+          position: pos,
+          map,
+          title: `${p.name}, ${p.state}${p.note ? ` — ${p.note}` : ""}`,
+        });
+        marker.addListener("click", () => setSelectedName(p.name));
+      });
+      setJsMapReady(true);
+    };
+
+    if (window.google?.maps) {
+      initMap();
+      return;
+    }
+
+    const existing = document.getElementById("jn-gmaps-sdk");
+    if (!existing) {
+      const script = document.createElement("script");
+      script.id = "jn-gmaps-sdk";
+      script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}`;
+      script.async = true;
+      script.onload = initMap;
+      document.head.appendChild(script);
+    }
+  }, [apiKey, allPlaces, mapType, selectedPlace.lat, selectedPlace.lng]);
 
   const saveCustom = (next: VisitedPlace[]) => {
     setCustomPlaces(next);
     localStorage.setItem("jn-custom-places", JSON.stringify(next));
   };
 
-  const handleAddPlace = (e: React.FormEvent) => {
+  const handleAddPlace = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanName = nameInput.trim();
-    const lat = parseFloat(latInput);
-    const lng = parseFloat(lngInput);
-    if (!cleanName || Number.isNaN(lat) || Number.isNaN(lng)) return;
+    if (!cleanName) return;
+    setAddError("");
+    setLookingUp(true);
 
-    const newPlace: VisitedPlace = {
-      name: cleanName,
-      state: stateInput.trim() || "India",
-      lat,
-      lng,
-      note: noteInput.trim() || "Visited",
-      custom: true,
-    };
+    try {
+      const preset = PRESET_CITIES.find(
+        (c) => c.name.toLowerCase() === cleanName.toLowerCase()
+      );
+      let lat = preset?.lat;
+      let lng = preset?.lng;
+      let resolvedState = stateInput.trim() || preset?.state || "";
 
-    const next = [...customPlaces.filter((p) => p.name.toLowerCase() !== cleanName.toLowerCase()), newPlace];
-    saveCustom(next);
-    setSelectedName(cleanName);
-    setNameInput("");
-    setStateInput("");
-    setNoteInput("");
-    setShowAdd(false);
-  };
+      if (lat === undefined || lng === undefined) {
+        const query = resolvedState ? `${cleanName}, ${resolvedState}` : cleanName;
+        const res = await fetch(
+          `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`
+        );
+        if (res.ok) {
+          const data = (await res.json()) as { lat: string; lon: string; display_name?: string }[];
+          if (data.length > 0) {
+            lat = parseFloat(data[0].lat);
+            lng = parseFloat(data[0].lon);
+            if (!resolvedState && data[0].display_name) {
+              const parts = data[0].display_name.split(",").map((s) => s.trim());
+              resolvedState = parts[parts.length - 2] || parts[parts.length - 1] || "Visited";
+            }
+          }
+        }
+      }
 
-  const handleMapClick = (e: React.MouseEvent<SVGSVGElement>) => {
-    if (!showAdd) return;
-    const svg = e.currentTarget;
-    const rect = svg.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 400;
-    const y = ((e.clientY - rect.top) / rect.height) * 440;
-    const coords = unproject(x, y);
-    setLatInput(String(coords.lat));
-    setLngInput(String(coords.lng));
+      if (lat === undefined || lng === undefined || Number.isNaN(lat) || Number.isNaN(lng)) {
+        setAddError("Could not find coordinates for that place. Try including the state or country.");
+        setLookingUp(false);
+        return;
+      }
+
+      const newPlace: VisitedPlace = {
+        name: cleanName,
+        state: resolvedState || "India",
+        lat,
+        lng,
+        note: noteInput.trim() || "Visited",
+        custom: true,
+      };
+
+      const next = [
+        ...customPlaces.filter((p) => p.name.toLowerCase() !== cleanName.toLowerCase()),
+        newPlace,
+      ];
+      saveCustom(next);
+      setSelectedName(cleanName);
+      setNameInput("");
+      setStateInput("");
+      setNoteInput("");
+      setShowAdd(false);
+    } catch {
+      setAddError("Network lookup failed. Please try again.");
+    } finally {
+      setLookingUp(false);
+    }
   };
 
   const handleCopyJson = async () => {
@@ -146,9 +205,15 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // ignore clipboard restrictions
+      // ignore clipboard errors
     }
   };
+
+  const embedQuery = encodeURIComponent(
+    `${selectedPlace.name}, ${selectedPlace.state}`
+  );
+  const googleEmbedUrl = `https://maps.google.com/maps?q=${embedQuery}&t=${mapType}&z=10&ie=UTF8&iwloc=&output=embed`;
+  const googleOpenUrl = `https://www.google.com/maps/search/?api=1&query=${selectedPlace.lat},${selectedPlace.lng}`;
 
   const accent =
     variant === "matrix"
@@ -184,10 +249,18 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
     <div className={containerClass}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-mono text-xs opacity-75">PLACES VISITED ({allPlaces.length})</p>
+          <p className="font-mono text-xs opacity-75">GOOGLE MAPS &bull; PLACES VISITED ({allPlaces.length})</p>
           <h3 className="text-lg font-bold">Travel Map</h3>
         </div>
         <div className="flex flex-wrap gap-2 font-mono text-xs">
+          <button
+            type="button"
+            onClick={() => setMapType((m) => (m === "m" ? "k" : "m"))}
+            className="inline-flex items-center gap-1 border border-current/25 px-2.5 py-1.5 opacity-85 hover:opacity-100"
+          >
+            <Globe className="h-3.5 w-3.5" />
+            {mapType === "m" ? "Satellite" : "Road Map"}
+          </button>
           <button
             type="button"
             onClick={() => setShowAdd((s) => !s)}
@@ -203,6 +276,15 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
           </button>
           <button
             type="button"
+            onClick={() => setShowKeyBox((k) => !k)}
+            className="inline-flex items-center gap-1 border border-current/25 px-2.5 py-1.5 opacity-75 hover:opacity-100"
+            title="Optional Google Maps API key for multi-pin view"
+          >
+            <KeyRound className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">API Key</span>
+          </button>
+          <button
+            type="button"
             onClick={handleCopyJson}
             className="inline-flex items-center gap-1 border border-current/25 px-2.5 py-1.5 opacity-80 hover:opacity-100"
             title="Copy places JSON"
@@ -213,107 +295,66 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
         </div>
       </div>
 
+      {showKeyBox && (
+        <div className="mb-4 flex flex-wrap items-center gap-2 border border-current/20 p-3 font-mono text-xs">
+          <input
+            type="password"
+            placeholder="Optional Google Maps JS API Key for multi-pin view"
+            value={keyDraft}
+            onChange={(e) => setKeyDraft(e.target.value)}
+            className="min-w-[240px] flex-1 border border-current/25 bg-transparent px-2.5 py-1.5 outline-none"
+          />
+          <button
+            type="button"
+            onClick={() => {
+              const trimmed = keyDraft.trim();
+              setApiKey(trimmed);
+              if (trimmed) localStorage.setItem("jn-gmaps-key", trimmed);
+              else localStorage.removeItem("jn-gmaps-key");
+              setShowKeyBox(false);
+            }}
+            className="px-3 py-1.5 font-bold text-white"
+            style={{ backgroundColor: accent, color: variant === "matrix" ? "#000" : "#fff" }}
+          >
+            Apply Key
+          </button>
+        </div>
+      )}
+
       <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Interactive India SVG Map */}
+        {/* Real Google Maps Embed / Multi-Pin JS Map */}
         <div className="lg:col-span-7">
-          <div className="relative overflow-hidden border border-current/15 bg-current/[0.03] p-2">
-            <svg
-              viewBox="0 0 400 440"
-              onClick={handleMapClick}
-              className={`mx-auto h-auto w-full max-w-[380px] ${showAdd ? "cursor-crosshair" : ""}`}
-              role="img"
-              aria-label="Interactive map of places visited in India"
-            >
-              {/* India Silhouette */}
-              <path
-                d={indiaPath}
-                fill={isDark ? "rgba(255,255,255,0.06)" : "rgba(20,19,22,0.05)"}
-                stroke={accent}
-                strokeOpacity="0.6"
-                strokeWidth="1.8"
-                strokeLinejoin="round"
-              />
-
-              {/* Route Path connecting places */}
-              {allPlaces.length > 1 && (
-                <polyline
-                  fill="none"
-                  stroke={accent}
-                  strokeOpacity="0.35"
-                  strokeWidth="1.5"
-                  strokeDasharray="4 4"
-                  points={allPlaces
-                    .map((p) => {
-                      const { x, y } = project(p.lat, p.lng);
-                      return `${x.toFixed(1)},${y.toFixed(1)}`;
-                    })
-                    .join(" ")}
+          <div className="overflow-hidden border border-current/20 bg-black/5">
+            {apiKey && jsMapReady ? (
+              <div ref={gmapContainerRef} className="h-[340px] w-full sm:h-[380px]" />
+            ) : (
+              <>
+                {apiKey && <div ref={gmapContainerRef} className="hidden" />}
+                <iframe
+                  title={`Google Map of ${selectedPlace.name}`}
+                  src={googleEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-[340px] w-full border-0 sm:h-[380px]"
                 />
-              )}
-
-              {/* Draft Pin Preview when adding */}
-              {showAdd && !Number.isNaN(parseFloat(latInput)) && !Number.isNaN(parseFloat(lngInput)) && (
-                <circle
-                  cx={project(parseFloat(latInput), parseFloat(lngInput)).x}
-                  cy={project(parseFloat(latInput), parseFloat(lngInput)).y}
-                  r="6"
-                  fill="none"
-                  stroke="#f59e0b"
-                  strokeWidth="2"
-                />
-              )}
-
-              {/* Visited Pins */}
-              {allPlaces.map((place) => {
-                const { x, y } = project(place.lat, place.lng);
-                const active = selectedPlace?.name === place.name;
-                return (
-                  <g
-                    key={place.name}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedName(place.name);
-                    }}
-                    className="cursor-pointer"
-                  >
-                    {active && (
-                      <circle cx={x} cy={y} r="11" fill={accent} fillOpacity="0.22" />
-                    )}
-                    <circle
-                      cx={x}
-                      cy={y}
-                      r={active ? "5.5" : "4"}
-                      fill={active ? accent : isDark ? "#ffffff" : "#141316"}
-                      stroke={isDark ? "#07090d" : "#ffffff"}
-                      strokeWidth="1.5"
-                    />
-                    <text
-                      x={x + 7}
-                      y={y + 3}
-                      fontSize="10"
-                      fontFamily="monospace"
-                      fontWeight={active ? "700" : "500"}
-                      fill="currentColor"
-                    >
-                      {place.name}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
-            {showAdd && (
-              <p className="mt-1 text-center font-mono text-[11px] opacity-75">
-                Tip: Click anywhere on the map to pick coordinates, or choose a preset city.
-              </p>
+              </>
             )}
+          </div>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] opacity-75">
+            <span>
+              Pinned: {selectedPlace.name}, {selectedPlace.state}
+            </span>
+            <a href={googleOpenUrl} target="_blank" rel="noopener noreferrer" className="underline">
+              Open in Google Maps &nearr;
+            </a>
           </div>
         </div>
 
-        {/* Place List & Add Place Form */}
+        {/* Place Selector & Add Place Form */}
         <div className="space-y-4 lg:col-span-5">
           {showAdd ? (
             <form onSubmit={handleAddPlace} className="space-y-3 border border-current/20 p-4 text-xs">
-              <p className="font-mono font-bold">ADD A PLACE YOU VISITED</p>
+              <p className="font-mono font-bold">ADD A VISITED PLACE</p>
               <div>
                 <label className="mb-1 block font-mono opacity-75">Quick Preset</label>
                 <select
@@ -323,13 +364,11 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
                     if (found) {
                       setNameInput(found.name);
                       setStateInput(found.state);
-                      setLatInput(String(found.lat));
-                      setLngInput(String(found.lng));
                     }
                   }}
                   className="w-full border border-current/25 bg-transparent px-2.5 py-1.5 outline-none"
                 >
-                  <option value="">-- Select a city or enter custom --</option>
+                  <option value="">-- Select a preset or type any city --</option>
                   {PRESET_CITIES.map((c) => (
                     <option key={c.name} value={c.name} className="text-black">
                       {c.name}, {c.state}
@@ -348,7 +387,7 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
                 />
                 <input
                   type="text"
-                  placeholder="State / Region"
+                  placeholder="State / Country"
                   value={stateInput}
                   onChange={(e) => setStateInput(e.target.value)}
                   className="border border-current/25 bg-transparent px-2.5 py-1.5 outline-none"
@@ -356,35 +395,19 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
               </div>
               <input
                 type="text"
-                placeholder="Note (e.g., Dec 2025 trip)"
+                placeholder="Note (e.g., Solo trip)"
                 value={noteInput}
                 onChange={(e) => setNoteInput(e.target.value)}
                 className="w-full border border-current/25 bg-transparent px-2.5 py-1.5 outline-none"
               />
-              <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
-                <input
-                  type="number"
-                  step="any"
-                  value={latInput}
-                  onChange={(e) => setLatInput(e.target.value)}
-                  aria-label="Latitude"
-                  className="border border-current/25 bg-transparent px-2 py-1 outline-none"
-                />
-                <input
-                  type="number"
-                  step="any"
-                  value={lngInput}
-                  onChange={(e) => setLngInput(e.target.value)}
-                  aria-label="Longitude"
-                  className="border border-current/25 bg-transparent px-2 py-1 outline-none"
-                />
-              </div>
+              {addError && <p className="text-[11px] text-red-500">{addError}</p>}
               <button
                 type="submit"
-                className="w-full py-2 font-mono font-bold text-white"
+                disabled={lookingUp}
+                className="w-full py-2 font-mono font-bold text-white disabled:opacity-60"
                 style={{ backgroundColor: accent, color: variant === "matrix" ? "#000" : "#fff" }}
               >
-                Save Pin to Map
+                {lookingUp ? "Locating on Map..." : "Add Place to Google Map"}
               </button>
             </form>
           ) : (
@@ -406,42 +429,53 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
             )
           )}
 
-          {/* Pin Chips */}
-          <div className="flex flex-wrap gap-2">
-            {allPlaces.map((place) => {
-              const active = selectedPlace?.name === place.name;
-              return (
-                <div
-                  key={place.name}
-                  className={`inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-xs transition-colors ${
-                    active ? "font-bold" : "border-current/20 opacity-80 hover:opacity-100"
-                  }`}
-                  style={active ? { borderColor: accent } : undefined}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedName(place.name)}
-                    className="text-left"
+          {/* Place Chips */}
+          <div>
+            <p className="mb-2 font-mono text-[11px] opacity-70">CLICK A PLACE TO VIEW ON GOOGLE MAPS:</p>
+            <div className="flex flex-wrap gap-2">
+              {allPlaces.map((place) => {
+                const active = selectedPlace?.name === place.name;
+                return (
+                  <div
+                    key={place.name}
+                    className={`inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-xs transition-colors ${
+                      active ? "font-bold" : "border-current/20 opacity-80 hover:opacity-100"
+                    }`}
+                    style={
+                      active
+                        ? {
+                            borderColor: accent,
+                            backgroundColor: accent,
+                            color: variant === "matrix" ? "#000" : "#fff",
+                          }
+                        : undefined
+                    }
                   >
-                    {place.name}
-                  </button>
-                  {place.custom && (
                     <button
                       type="button"
-                      onClick={() => {
-                        const next = customPlaces.filter((c) => c.name !== place.name);
-                        saveCustom(next);
-                        if (selectedName === place.name) setSelectedName("Jaipur");
-                      }}
-                      title={`Remove ${place.name}`}
-                      className="opacity-60 hover:text-red-500 hover:opacity-100"
+                      onClick={() => setSelectedName(place.name)}
+                      className="text-left"
                     >
-                      <Trash2 className="h-3 w-3" />
+                      {place.name}
                     </button>
-                  )}
-                </div>
-              );
-            })}
+                    {place.custom && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const next = customPlaces.filter((c) => c.name !== place.name);
+                          saveCustom(next);
+                          if (selectedName === place.name) setSelectedName("Jaipur");
+                        }}
+                        title={`Remove ${place.name}`}
+                        className="opacity-75 hover:opacity-100"
+                      >
+                        <Trash2 className="h-3 w-3" />
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
