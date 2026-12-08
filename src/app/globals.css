@@ -150,11 +150,6 @@
   animation: synthGridScroll 1.2s linear infinite;
 }
 
-.jn-map-pin-wrap {
-  background: transparent !important;
-  border: none !important;
-}
-
 @media print {
   header,
   footer,

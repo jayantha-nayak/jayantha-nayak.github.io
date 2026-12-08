@@ -4,11 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Code2 } from "lucide-react";
 import { JourneyFlow } from "@/components/JourneyFlow";
-import { TravelMap } from "@/components/TravelMap";
 import { ContactForm } from "@/components/ContactForm";
 import { portfolioData } from "@/data/portfolio";
 
-type FileKey = "overview" | "projects" | "skills" | "experience" | "about" | "travel" | "contact";
+type FileKey = "overview" | "projects" | "skills" | "experience" | "about" | "contact";
 
 export function TerminalHome() {
   const [activeFile, setActiveFile] = useState<FileKey>("overview");
@@ -26,7 +25,6 @@ export function TerminalHome() {
     { key: "skills", label: "skills.json", cmd: "jq . skills.json" },
     { key: "experience", label: "journey.log", cmd: "cat journey.log" },
     { key: "about", label: "about.txt", cmd: "cat about.txt" },
-    { key: "travel", label: "places.map", cmd: "open places.map" },
     { key: "contact", label: "contact.env", cmd: "send_msg" },
   ];
 
@@ -54,9 +52,6 @@ export function TerminalHome() {
       journey: "experience",
       about: "about",
       "cat about.txt": "about",
-      travel: "travel",
-      map: "travel",
-      "open places.map": "travel",
       contact: "contact",
     };
 
@@ -68,7 +63,7 @@ export function TerminalHome() {
         ...prev,
         {
           cmd: raw,
-          out: "Commands: readme | projects | skills | experience | about | travel | contact | clear",
+          out: "Commands: readme | projects | skills | experience | about | contact | clear",
         },
       ]);
     } else {
@@ -313,8 +308,6 @@ export function TerminalHome() {
                 </p>
               </div>
             )}
-
-            {activeFile === "travel" && <TravelMap variant="terminal" />}
 
             {activeFile === "contact" && (
               <div className="space-y-6 text-xs">

@@ -12,7 +12,7 @@ const sections = [
   { id: "work", label: "projects" },
   { id: "skills", label: "stack" },
   { id: "journey", label: "journey" },
-  { id: "about-note", label: "note" },
+  { id: "about-note", label: "about" },
 ];
 
 function TemplateDropdown({ dark }: { dark?: boolean }) {
@@ -36,6 +36,32 @@ function TemplateDropdown({ dark }: { dark?: boolean }) {
 
   return (
     <div ref={wrapRef} className="relative flex items-center gap-1.5">
+      {/* Quick 1-click toggle for Creative vs Professional */}
+      <div
+        className={`hidden items-center rounded-xl border p-0.5 font-mono text-[11px] xl:inline-flex ${
+          dark ? "border-white/15 bg-white/5 text-white/80" : "border-[#141316]/15 bg-white/85 text-[#4a484f]"
+        }`}
+        role="group"
+        aria-label="Quick mode switch"
+      >
+        {coreModes.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => setMode(t.id)}
+            className={`rounded-lg px-2 py-1 transition-colors ${
+              mode === t.id
+                ? dark
+                  ? "bg-white text-black font-semibold"
+                  : "bg-[#141316] text-white font-semibold"
+                : "hover:opacity-80"
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -49,7 +75,7 @@ function TemplateDropdown({ dark }: { dark?: boolean }) {
       >
         <Sparkles className="h-3.5 w-3.5 opacity-80" />
         <span>{activeMeta.label}</span>
-        <ChevronDown className="h-3.5 w-3.5 opacity-70" />
+        <ChevronDown className={`h-3.5 w-3.5 opacity-70 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
 
       <button

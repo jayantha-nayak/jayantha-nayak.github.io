@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Code2 } from "lucide-react";
 import { JourneyFlow } from "@/components/JourneyFlow";
-import { TravelMap } from "@/components/TravelMap";
 import { ContactForm } from "@/components/ContactForm";
 import { portfolioData } from "@/data/portfolio";
 
@@ -164,22 +163,18 @@ export function MatrixHome() {
           <JourneyFlow variant="matrix" />
         </section>
 
-        {/* Note About Me */}
-        <section className="mt-8 border border-[#00ff41]/30 bg-black/85 p-6 text-xs leading-relaxed text-[#bbf7d0]">
-          <p className="mb-2 text-[#00ff41]">// TRANSMISSION: A NOTE ABOUT ME</p>
-          <div className="space-y-2">
-            {portfolioData.about.creative.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-            <p className="pt-2 text-[#00ff41]">
-              &gt; HOBBIES: {portfolioData.hobbies.join(" // ")}
-            </p>
-          </div>
-        </section>
-        {/* Travel Map & Direct Message */}
+        {/* Note About Me & Direct Message */}
         <section className="mt-8 grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <TravelMap variant="matrix" />
+          <div className="border border-[#00ff41]/30 bg-black/85 p-6 text-xs leading-relaxed text-[#bbf7d0] lg:col-span-7">
+            <p className="mb-2 text-[#00ff41]">// TRANSMISSION: A NOTE ABOUT ME</p>
+            <div className="space-y-2">
+              {portfolioData.about.creative.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+              <p className="pt-2 text-[#00ff41]">
+                &gt; HOBBIES: {portfolioData.hobbies.join(" // ")}
+              </p>
+            </div>
           </div>
           <div className="lg:col-span-5">
             <ContactForm variant="matrix" />

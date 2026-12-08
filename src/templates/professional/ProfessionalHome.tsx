@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Code2, Mail } from "lucide-react";
 import { JourneyFlow } from "@/components/JourneyFlow";
-import { TravelMap } from "@/components/TravelMap";
 import { ContactForm } from "@/components/ContactForm";
 import { portfolioData } from "@/data/portfolio";
 
@@ -132,11 +131,6 @@ export function ProfessionalHome() {
           <JourneyFlow variant="professional" />
         </section>
 
-        {/* Travel Map */}
-        <section className="border-b border-stone-300 py-12">
-          <TravelMap variant="professional" />
-        </section>
-
         {/* Certifications & Contact */}
         <section className="grid gap-10 py-12 md:grid-cols-12">
           <div className="md:col-span-6">
@@ -150,7 +144,7 @@ export function ProfessionalHome() {
               ))}
             </ul>
             <p className="mt-5 text-xs text-stone-500">
-              <strong className="text-stone-700">Hobbies:</strong> {portfolioData.hobbies.join(" · ")}
+              <strong className="text-stone-700">Hobbies &amp; Travel:</strong> {portfolioData.hobbies.join(" · ")}
             </p>
           </div>
 

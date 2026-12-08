@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Code2 } from "lucide-react";
 import { JourneyFlow } from "@/components/JourneyFlow";
-import { TravelMap } from "@/components/TravelMap";
 import { ContactForm } from "@/components/ContactForm";
 import { portfolioData } from "@/data/portfolio";
 
@@ -171,24 +170,20 @@ export function BrutalistHome() {
           <JourneyFlow variant="brutalist" />
         </section>
 
-        {/* Note About Me */}
-        <section className="mt-12 border-2 border-[#111111] bg-white p-6 shadow-[6px_6px_0_#111111]">
-          <h2 className="border-b-2 border-[#111111] pb-2 font-display text-2xl font-extrabold uppercase">
-            04 / Note About Me &amp; Hobbies
-          </h2>
-          <div className="mt-4 space-y-3 text-sm leading-relaxed">
-            {portfolioData.about.creative.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-            <p className="border-t-2 border-[#111111] pt-3 font-mono text-xs font-bold uppercase">
-              HOBBIES: {portfolioData.hobbies.join(" / ")}
-            </p>
-          </div>
-        </section>
-        {/* Travel Map & Direct Message */}
+        {/* Note About Me & Direct Message */}
         <section className="mt-12 grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <TravelMap variant="brutalist" />
+          <div className="border-2 border-[#111111] bg-white p-6 shadow-[6px_6px_0_#111111] lg:col-span-7">
+            <h2 className="border-b-2 border-[#111111] pb-2 font-display text-2xl font-extrabold uppercase">
+              04 / Note About Me &amp; Hobbies
+            </h2>
+            <div className="mt-4 space-y-3 text-sm leading-relaxed">
+              {portfolioData.about.creative.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+              <p className="border-t-2 border-[#111111] pt-3 font-mono text-xs font-bold uppercase">
+                HOBBIES: {portfolioData.hobbies.join(" / ")}
+              </p>
+            </div>
           </div>
           <div className="lg:col-span-5">
             <ContactForm variant="brutalist" />

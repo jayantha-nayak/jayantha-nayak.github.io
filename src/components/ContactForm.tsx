@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Send, CheckCircle2 } from "lucide-react";
+import { Mail, Send, CheckCircle2, Copy, Check } from "lucide-react";
 import { portfolioData, type TemplateMode } from "@/data/portfolio";
 
 export function ContactForm({ variant = "creative" }: { variant?: TemplateMode }) {
@@ -9,6 +9,7 @@ export function ContactForm({ variant = "creative" }: { variant?: TemplateMode }
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,6 +43,16 @@ export function ContactForm({ variant = "creative" }: { variant?: TemplateMode }
     }
   };
 
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(portfolioData.personal.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 1800);
+    } catch {
+      // ignore clipboard restrictions
+    }
+  };
+
   const mailtoFallback = `mailto:${portfolioData.personal.email}?subject=${encodeURIComponent(
     `Message from ${name || "Visitor"}`
   )}&body=${encodeURIComponent(`${message}\n\nFrom: ${name} (${email})`)}`;
@@ -65,37 +76,52 @@ export function ContactForm({ variant = "creative" }: { variant?: TemplateMode }
 
   const btnStyle =
     variant === "matrix"
-      ? "bg-[#00ff41] text-black font-bold"
+      ? "bg-[#00ff41] text-black font-bold hover:brightness-110"
       : variant === "space"
-        ? "bg-indigo-500 text-white rounded-full"
+        ? "bg-indigo-500 text-white rounded-full hover:bg-indigo-400"
         : variant === "nature"
-          ? "bg-[#173324] text-white rounded-full"
+          ? "bg-[#173324] text-white rounded-full hover:bg-[#2f6f44]"
           : variant === "brutalist"
-            ? "border-2 border-[#111111] bg-[#ff3b1d] text-white font-bold"
+            ? "border-2 border-[#111111] bg-[#ff3b1d] text-white font-bold hover:translate-x-[-1px] hover:translate-y-[-1px]"
             : variant === "terminal"
               ? "border border-[#3fb950] bg-[#3fb950] text-black font-bold"
               : variant === "retro"
                 ? "border-2 border-b-[#000] border-l-[#fff] border-r-[#000] border-t-[#fff] bg-[#c0c0c0] text-black font-bold"
                 : variant === "professional"
-                  ? "bg-stone-900 text-white"
-                  : "sketch-pill bg-[#6b4fd8] text-white";
+                  ? "bg-stone-900 text-white hover:bg-stone-800"
+                  : "sketch-pill bg-[#6b4fd8] text-white hover:opacity-95";
 
   return (
     <div className={boxClass}>
-      <p className="font-mono text-xs opacity-75">DIRECT MESSAGE</p>
-      <h3 className="mt-1 text-xl font-bold">Send a Message</h3>
-      <p className="mt-1 text-xs opacity-80">
-        Goes straight to{" "}
-        <a href={`mailto:${portfolioData.personal.email}`} className="underline">
-          {portfolioData.personal.email}
-        </a>
-        .
-      </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="font-mono text-xs opacity-75">DIRECT MESSAGE</p>
+          <h3 className="mt-0.5 text-xl font-bold">Send a Message</h3>
+        </div>
+        <button
+          type="button"
+          onClick={handleCopyEmail}
+          className="inline-flex items-center gap-1.5 border border-current/25 px-2.5 py-1 font-mono text-[11px] opacity-85 transition-opacity hover:opacity-100"
+          title="Copy email address"
+        >
+          {copiedEmail ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
+          <span>{copiedEmail ? "Copied!" : portfolioData.personal.email}</span>
+        </button>
+      </div>
 
       {status === "sent" ? (
-        <div className="mt-4 flex items-center gap-2 border border-emerald-500/40 bg-emerald-500/10 p-3 text-xs">
-          <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-          <span>Message sent! Thanks for reaching out.</span>
+        <div className="mt-5 space-y-3 border border-emerald-500/40 bg-emerald-500/10 p-4 text-xs">
+          <div className="flex items-center gap-2 font-semibold">
+            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+            <span>Message sent! Thanks for reaching out.</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setStatus("idle")}
+            className="border border-current/25 px-3 py-1 font-mono text-[11px] hover:opacity-80"
+          >
+            Send another message
+          </button>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="mt-4 space-y-3 text-xs">
@@ -104,47 +130,50 @@ export function ContactForm({ variant = "creative" }: { variant?: TemplateMode }
               type="text"
               required
               placeholder="Your name *"
+              aria-label="Your name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="border border-current/25 bg-transparent px-3 py-2 outline-none"
+              className="border border-current/25 bg-transparent px-3 py-2.5 outline-none transition-colors focus:border-current"
             />
             <input
               type="email"
               required
               placeholder="Your email *"
+              aria-label="Your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="border border-current/25 bg-transparent px-3 py-2 outline-none"
+              className="border border-current/25 bg-transparent px-3 py-2.5 outline-none transition-colors focus:border-current"
             />
           </div>
           <textarea
             rows={3}
             required
             placeholder="Write your message..."
+            aria-label="Your message"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="w-full border border-current/25 bg-transparent px-3 py-2 outline-none"
+            className="w-full border border-current/25 bg-transparent px-3 py-2.5 outline-none transition-colors focus:border-current"
           />
           {status === "error" && (
             <p className="text-[11px] text-amber-500">
               Could not submit inline — use the Email App button below to send directly.
             </p>
           )}
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-2.5 pt-1">
             <button
               type="submit"
               disabled={status === "sending"}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 font-mono text-xs transition-opacity disabled:opacity-60 ${btnStyle}`}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 font-mono text-xs transition-all disabled:opacity-60 ${btnStyle}`}
             >
               <Send className="h-3.5 w-3.5" />
               {status === "sending" ? "Sending..." : "Send Message"}
             </button>
             <a
               href={mailtoFallback}
-              className="inline-flex items-center gap-1.5 border border-current/25 px-3.5 py-2 font-mono text-xs opacity-85 hover:opacity-100"
+              className="inline-flex items-center gap-1.5 border border-current/25 px-3.5 py-2 font-mono text-xs opacity-85 transition-opacity hover:opacity-100"
             >
               <Mail className="h-3.5 w-3.5" />
-              Open Email App
+              Email App
             </a>
           </div>
         </form>

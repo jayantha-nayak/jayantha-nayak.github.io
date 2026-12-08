@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Code2, Terminal } from "lucide-react";
 import { JourneyFlow } from "@/components/JourneyFlow";
-import { TravelMap } from "@/components/TravelMap";
 import { ContactForm } from "@/components/ContactForm";
 import { portfolioData } from "@/data/portfolio";
 
@@ -415,9 +414,9 @@ export function CreativeHome() {
           <JourneyFlow variant="creative" />
         </section>
 
-        {/* SECTION 4: NOTE ABOUT ME + HOBBIES + TRAVEL MAP + CONTACT */}
-        <section id="about-note" className="space-y-10 pt-14">
-          <div className="grid gap-8 lg:grid-cols-12">
+        {/* SECTION 4: NOTE ABOUT ME + HOBBIES + CONTACT */}
+        <section id="about-note" className="pt-14">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
               <span className="font-hand text-xl font-bold text-[#6b4fd8]">04. a note about me</span>
               <h2 className="mt-1 mb-4 font-display text-3xl font-bold">Off the Clock &amp; Beyond Code</h2>
@@ -427,7 +426,7 @@ export function CreativeHome() {
                 ))}
               </div>
               <div className="mt-5 flex flex-wrap items-center gap-2">
-                <span className="font-hand text-lg font-bold text-[#6b4fd8]">hobbies:</span>
+                <span className="font-hand text-lg font-bold text-[#6b4fd8]">hobbies &amp; travels:</span>
                 {portfolioData.hobbies.map((hobby) => (
                   <span key={hobby} className="sketch-pill border border-[#141316]/15 bg-[#f6f5f2] px-3 py-1 font-mono text-xs text-[#141316]">
                     {hobby}
@@ -440,8 +439,6 @@ export function CreativeHome() {
               <ContactForm variant="creative" />
             </div>
           </div>
-
-          <TravelMap variant="creative" />
         </section>
       </main>
     </div>
