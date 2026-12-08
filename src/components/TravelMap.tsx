@@ -346,27 +346,27 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
 
   const containerClass =
     variant === "professional"
-      ? "border border-stone-300 bg-white p-5 text-stone-900"
+      ? "border border-stone-300 bg-white p-4 text-stone-900"
       : variant === "matrix"
-        ? "border border-[#00ff41]/45 bg-black/85 p-5 text-[#bbf7d0]"
+        ? "border border-[#00ff41]/45 bg-black/85 p-4 text-[#bbf7d0]"
         : variant === "space"
-          ? "rounded-2xl border border-indigo-400/30 bg-[#080b1f]/85 p-5 text-slate-200 backdrop-blur-md"
+          ? "rounded-2xl border border-indigo-400/30 bg-[#080b1f]/85 p-4 text-slate-200 backdrop-blur-md"
           : variant === "nature"
-            ? "rounded-3xl border border-[#2f6f44]/25 bg-white/90 p-5 text-[#173324]"
+            ? "rounded-3xl border border-[#2f6f44]/25 bg-white/90 p-4 text-[#173324]"
             : variant === "brutalist"
-              ? "border-2 border-[#111111] bg-white p-5 text-[#111111] shadow-[6px_6px_0_#111111]"
+              ? "border-2 border-[#111111] bg-white p-4 text-[#111111] shadow-[5px_5px_0_#111111]"
               : variant === "terminal"
-                ? "border border-[#30363d] bg-[#0d1117] p-5 text-[#c9d1d9]"
+                ? "border border-[#30363d] bg-[#0d1117] p-4 text-[#c9d1d9]"
                 : variant === "retro"
-                  ? "border-2 border-b-[#fff] border-l-[#808080] border-r-[#fff] border-t-[#808080] bg-white p-4 text-black"
-                  : "sketch-box border-[1.5px] border-[#141316] bg-[#f6f5f2] p-5 text-[#141316]";
+                  ? "border-2 border-b-[#fff] border-l-[#808080] border-r-[#fff] border-t-[#808080] bg-white p-3.5 text-black"
+                  : "sketch-box border-[1.5px] border-[#141316] bg-[#f6f5f2] p-4 text-[#141316]";
 
   return (
     <div className={containerClass}>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="font-mono text-xs opacity-75">INTERACTIVE MAP &bull; {allPlaces.length} PLACES PINNED</p>
-          <h3 className="text-lg font-bold">Places Visited</h3>
+          <p className="font-mono text-[11px] opacity-75">INTERACTIVE MAP &bull; {allPlaces.length} PLACES PINNED</p>
+          <h3 className="text-base font-bold">Places Visited</h3>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
@@ -420,21 +420,21 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+      <div className="grid gap-4 lg:grid-cols-12 lg:items-start">
         {/* Multi-pin Interactive Map */}
-        <div className="lg:col-span-8">
+        <div className="lg:col-span-6">
           <div className="overflow-hidden border border-current/20">
-            <div ref={mapDivRef} className="h-[360px] w-full sm:h-[400px]" />
+            <div ref={mapDivRef} className="h-[220px] w-full sm:h-[240px]" />
           </div>
           {showAdd && (
-            <p className="mt-2 font-mono text-[11px] opacity-80">
+            <p className="mt-1.5 font-mono text-[11px] opacity-80">
               Tip: Click anywhere on the map to drop a pin &amp; auto-fill city/state, or type a city name.
             </p>
           )}
         </div>
 
         {/* Right Controls: Add Form + Selected Pin + City Chips */}
-        <div className="space-y-4 lg:col-span-4">
+        <div className="space-y-3 lg:col-span-6">
           {showAdd ? (
             <form onSubmit={handleAddPlace} className="space-y-3 border border-current/20 p-4 text-xs">
               <p className="font-mono font-bold">ADD A VISITED PLACE</p>
