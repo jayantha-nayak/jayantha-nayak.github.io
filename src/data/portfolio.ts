@@ -64,7 +64,7 @@ export const portfolioData = {
     handle: "jayantha-nayak",
     title: "ETL & Data Engineer",
     secondaryTitle: "Cloud-Native Security & Distributed Systems Builder",
-    location: "Bangalore, India",
+    location: "Udupi, India",
     email: "jayanthanayak28@gmail.com",
     phone: "+91-9483412141",
     github: "https://github.com/jayantha-nayak",

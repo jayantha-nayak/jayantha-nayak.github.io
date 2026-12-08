@@ -277,7 +277,7 @@ export function RetroHome() {
         </div>
 
         <span className="border border-b-[#fff] border-l-[#808080] border-r-[#fff] border-t-[#808080] px-2 py-0.5 text-[11px]">
-          BLR // IN
+          UDUPI // IN
         </span>
       </div>
     </div>

@@ -62,7 +62,7 @@ export default function ProjectsPage() {
     return (
       <main className="min-h-screen bg-[#07090d] px-4 py-10 font-mono text-[#c9d1d9] sm:px-6">
         <div className="mx-auto max-w-6xl space-y-5">
-          <p className="text-xs text-[#3fb950]">jayantha@blr:~$ ls -la ~/projects</p>
+          <p className="text-xs text-[#3fb950]">jayantha@udupi:~$ ls -la ~/projects</p>
           {portfolioData.projects.map((proj, idx) => (
             <article key={proj.slug} className="border border-[#30363d] bg-[#0d1117] p-5">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">

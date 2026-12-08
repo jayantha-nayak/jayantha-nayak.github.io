@@ -40,7 +40,7 @@ export function CreativeHome() {
 
     const responses: Record<string, string> = {
       help: "help | whoami | stack | projects | contact | clear",
-      whoami: "Jayantha Nayak (BLR, IN) — ~3 yrs TietoEVRY + K8s ML Security, Tulu NLP & Microservices",
+      whoami: "Jayantha Nayak (Udupi, IN) — ~3 yrs TietoEVRY + K8s ML Security, Tulu NLP & Microservices",
       stack: "Beyond Resume: Kubernetes, FastAPI, Redis, PostgreSQL, TypeScript, React, Terraform, x86 Assembly, NMT, OCR",
       projects: "k8s_security_assessment | tulu-model | ecommerce_microservices",
       contact: `${portfolioData.personal.email} | ${portfolioData.personal.github}`,

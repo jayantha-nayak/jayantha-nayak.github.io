@@ -39,7 +39,7 @@ export default function AboutPage() {
     return (
       <main className="min-h-screen bg-[#07090d] px-4 py-10 font-mono text-xs text-[#c9d1d9] sm:px-6">
         <div className="mx-auto max-w-4xl border border-[#30363d] bg-[#0d1117] p-6">
-          <p className="text-[#3fb950]">jayantha@blr:~$ cat ~/about.md</p>
+          <p className="text-[#3fb950]">jayantha@udupi:~$ cat ~/about.md</p>
           <div className="mt-4 space-y-3 leading-relaxed">
             {portfolioData.about.creative.map((p, i) => (
               <p key={i}>{p}</p>

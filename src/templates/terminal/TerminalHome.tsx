@@ -14,7 +14,7 @@ export function TerminalHome() {
   const [log, setLog] = useState<{ cmd: string; out: string }[]>([
     {
       cmd: "uname -a",
-      out: "JayanthaOS 2026.12 Bangalore-IN x86_64 — ETL/Data + K8s Security + Tulu NLP",
+      out: "JayanthaOS 2026.12 Udupi-IN x86_64 — ETL/Data + K8s Security + Tulu NLP",
     },
   ]);
 
@@ -81,7 +81,7 @@ export function TerminalHome() {
         <div className="border border-[#30363d] bg-[#0d1117] px-4 py-2.5 text-xs text-[#8b949e]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span>
-              <span className="text-[#3fb950]">●</span> ssh jayantha@blr-workstation &mdash;{" "}
+              <span className="text-[#3fb950]">●</span> ssh jayantha@udupi-workstation &mdash;{" "}
               {portfolioData.personal.title}
             </span>
             <span>{portfolioData.personal.location}</span>
@@ -172,7 +172,7 @@ export function TerminalHome() {
           {/* Right Main Terminal Buffer */}
           <section className="border border-[#30363d] bg-[#0d1117] p-5 sm:p-7 lg:col-span-8">
             <div className="mb-5 border-b border-[#30363d] pb-3 text-xs text-[#8b949e]">
-              <span className="text-[#3fb950]">jayantha@blr</span>:
+              <span className="text-[#3fb950]">jayantha@udupi</span>:
               <span className="text-[#58a6ff]">~</span>$ {files.find((f) => f.key === activeFile)?.cmd}
             </div>
 
