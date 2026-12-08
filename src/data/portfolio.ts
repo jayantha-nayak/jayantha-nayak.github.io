@@ -250,19 +250,14 @@ export const portfolioData = {
         { name: "Git", source: "resume" },
       ],
     },
-    {
-      category: "Backend & Web",
-      origin: "beyond",
-      items: [
-        { name: "FastAPI", source: "beyond" },
-        { name: "Redis", source: "beyond" },
-        { name: "PostgreSQL", source: "beyond" },
-        { name: "SQLite", source: "beyond" },
-        { name: "React", source: "beyond" },
-        { name: "HTML5 & CSS3", source: "beyond" },
-      ],
-    },
   ] as SkillGroup[],
+  visitedPlaces: [
+    { name: "Udupi", state: "Karnataka", lat: 13.3409, lng: 74.7421, note: "Home base" },
+    { name: "Bengaluru", state: "Karnataka", lat: 12.9716, lng: 77.5946, note: "Work · TietoEVRY" },
+    { name: "Jaipur", state: "Rajasthan", lat: 26.9124, lng: 75.7873, note: "Pink City" },
+    { name: "Jodhpur", state: "Rajasthan", lat: 26.2389, lng: 73.0243, note: "Blue City" },
+    { name: "Delhi", state: "NCR", lat: 28.6139, lng: 77.209, note: "Capital" },
+  ],
   experience: [
     {
       role: "Associate Software Engineer",

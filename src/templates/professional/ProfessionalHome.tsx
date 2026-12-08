@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { ArrowUpRight, Code2, Mail } from "lucide-react";
 import { JourneyFlow } from "@/components/JourneyFlow";
+import { TravelMap } from "@/components/TravelMap";
+import { ContactForm } from "@/components/ContactForm";
 import { portfolioData } from "@/data/portfolio";
 
 export function ProfessionalHome() {
@@ -130,9 +132,14 @@ export function ProfessionalHome() {
           <JourneyFlow variant="professional" />
         </section>
 
+        {/* Travel Map */}
+        <section className="border-b border-stone-300 py-12">
+          <TravelMap variant="professional" />
+        </section>
+
         {/* Certifications & Contact */}
         <section className="grid gap-10 py-12 md:grid-cols-12">
-          <div className="md:col-span-7">
+          <div className="md:col-span-6">
             <h2 className="mb-4 font-serif text-2xl font-semibold text-stone-950">Certifications &amp; Awards</h2>
             <ul className="space-y-2.5 text-sm text-stone-700">
               {portfolioData.certifications.map((c) => (
@@ -142,44 +149,13 @@ export function ProfessionalHome() {
                 </li>
               ))}
             </ul>
+            <p className="mt-5 text-xs text-stone-500">
+              <strong className="text-stone-700">Hobbies:</strong> {portfolioData.hobbies.join(" · ")}
+            </p>
           </div>
 
-          <div className="bg-stone-100 p-6 md:col-span-5">
-            <h2 className="font-serif text-xl font-semibold text-stone-950">Contact</h2>
-            <p className="mt-2 text-sm text-stone-600">{portfolioData.personal.availability}</p>
-            <div className="mt-4 space-y-2 text-sm">
-              <p>
-                <span className="text-stone-500">Email: </span>
-                <a href={`mailto:${portfolioData.personal.email}`} className="font-medium underline underline-offset-4">
-                  {portfolioData.personal.email}
-                </a>
-              </p>
-              <p>
-                <span className="text-stone-500">GitHub: </span>
-                <a
-                  href={portfolioData.personal.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium underline underline-offset-4"
-                >
-                  github.com/{portfolioData.personal.handle}
-                </a>
-              </p>
-              <p>
-                <span className="text-stone-500">LeetCode: </span>
-                <a
-                  href={portfolioData.personal.leetcode}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium underline underline-offset-4"
-                >
-                  leetcode.com/u/{portfolioData.personal.leetcodeHandle}
-                </a>
-              </p>
-              <p className="pt-2 text-xs text-stone-500">
-                <strong className="text-stone-700">Interests:</strong> {portfolioData.hobbies.join(" · ")}
-              </p>
-            </div>
+          <div className="md:col-span-6">
+            <ContactForm variant="professional" />
           </div>
         </section>
       </main>

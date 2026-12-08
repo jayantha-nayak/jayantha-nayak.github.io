@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Code2, Folder, Terminal, User, Cpu, Briefcase } from "lucide-react";
+import { ArrowUpRight, Code2, Folder, Terminal, User, Cpu, Briefcase, MapPin } from "lucide-react";
 import { JourneyFlow } from "@/components/JourneyFlow";
+import { TravelMap } from "@/components/TravelMap";
+import { ContactForm } from "@/components/ContactForm";
 import { portfolioData } from "@/data/portfolio";
 
-type WindowId = "about" | "projects" | "skills" | "experience" | "profiles";
+type WindowId = "about" | "projects" | "skills" | "experience" | "travel" | "profiles";
 
 export function RetroHome() {
   const [activeWin, setActiveWin] = useState<WindowId>("projects");
@@ -17,7 +19,8 @@ export function RetroHome() {
     { id: "about", label: "About_Me.txt", icon: <User className="h-7 w-7 text-white" /> },
     { id: "skills", label: "Tech_Stack.ini", icon: <Cpu className="h-7 w-7 text-[#93c5fd]" /> },
     { id: "experience", label: "Career.log", icon: <Briefcase className="h-7 w-7 text-[#fca5a5]" /> },
-    { id: "profiles", label: "Links.url", icon: <Code2 className="h-7 w-7 text-[#ffffff]" /> },
+    { id: "travel", label: "Travel.map", icon: <MapPin className="h-7 w-7 text-[#fde047]" /> },
+    { id: "profiles", label: "Message.eml", icon: <Code2 className="h-7 w-7 text-[#ffffff]" /> },
   ];
 
   const windowTitles: Record<WindowId, string> = {
@@ -25,7 +28,8 @@ export function RetroHome() {
     about: "About_Me.txt — Notepad",
     skills: "Tech_Stack.ini — System Info",
     experience: "Career.log — Event Viewer",
-    profiles: "Links.url — Coding Profiles",
+    travel: "Travel.map — Atlas Viewer",
+    profiles: "Message.eml — Mail & Links",
   };
 
   return (
@@ -215,9 +219,11 @@ export function RetroHome() {
               </div>
             )}
 
+            {activeWin === "travel" && <TravelMap variant="retro" />}
+
             {activeWin === "profiles" && (
               <div className="space-y-4">
-                <h2 className="border-b border-[#808080] pb-2 text-base font-bold">Coding Profiles &amp; Contact</h2>
+                <h2 className="border-b border-[#808080] pb-2 text-base font-bold">Coding Profiles &amp; Direct Message</h2>
                 <div className="flex flex-wrap gap-3">
                   <a
                     href={portfolioData.personal.leetcode}
@@ -236,6 +242,7 @@ export function RetroHome() {
                     <ArrowUpRight className="h-3.5 w-3.5" /> GitHub (@{portfolioData.personal.handle})
                   </a>
                 </div>
+                <ContactForm variant="retro" />
               </div>
             )}
           </div>

@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Code2, Leaf, Sprout } from "lucide-react";
 import { JourneyFlow } from "@/components/JourneyFlow";
+import { TravelMap } from "@/components/TravelMap";
+import { ContactForm } from "@/components/ContactForm";
 import { portfolioData } from "@/data/portfolio";
 
 export function NatureHome() {
@@ -208,6 +210,15 @@ export function NatureHome() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+        {/* Travel Map & Direct Message */}
+        <section className="mt-12 grid gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <TravelMap variant="nature" />
+          </div>
+          <div className="lg:col-span-5">
+            <ContactForm variant="nature" />
           </div>
         </section>
       </main>

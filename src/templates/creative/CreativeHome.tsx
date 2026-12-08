@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Code2, Terminal } from "lucide-react";
 import { JourneyFlow } from "@/components/JourneyFlow";
+import { TravelMap } from "@/components/TravelMap";
+import { ContactForm } from "@/components/ContactForm";
 import { portfolioData } from "@/data/portfolio";
 
 const tuluSamples = [
@@ -413,82 +415,33 @@ export function CreativeHome() {
           <JourneyFlow variant="creative" />
         </section>
 
-        {/* SECTION 4: NOTE ABOUT ME + HOBBIES + CONTACT */}
-        <section id="about-note" className="grid gap-8 pt-14 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <span className="font-hand text-xl font-bold text-[#6b4fd8]">04. a note about me</span>
-            <h2 className="mt-1 mb-4 font-display text-3xl font-bold">Off the Clock &amp; Beyond Code</h2>
-            <div className="space-y-3.5 text-base leading-relaxed text-[#4a484f]">
-              {portfolioData.about.creative.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              <span className="font-hand text-lg font-bold text-[#6b4fd8]">hobbies:</span>
-              {portfolioData.hobbies.map((hobby) => (
-                <span key={hobby} className="sketch-pill border border-[#141316]/15 bg-[#f6f5f2] px-3 py-1 font-mono text-xs text-[#141316]">
-                  {hobby}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="sketch-box flex flex-col justify-between border-[1.5px] border-[#141316] bg-[#f6f5f2] p-6 lg:col-span-5">
-            <div>
-              <span className="font-hand text-xl font-bold text-[#6b4fd8]">say hello</span>
-              <h3 className="mt-1 font-display text-2xl font-bold">Get in touch</h3>
-              <p className="mt-2 text-sm text-[#4a484f]">{portfolioData.personal.availability}</p>
-
-              <div className="mt-5 space-y-2 font-mono text-xs">
-                <div>
-                  <span className="text-[#8e8c95]">email: </span>
-                  <a href={`mailto:${portfolioData.personal.email}`} className="font-medium text-[#6b4fd8] underline">
-                    {portfolioData.personal.email}
-                  </a>
-                </div>
-                <div>
-                  <span className="text-[#8e8c95]">github: </span>
-                  <a
-                    href={portfolioData.personal.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-[#141316] underline"
-                  >
-                    {portfolioData.personal.github}
-                  </a>
-                </div>
-                <div>
-                  <span className="text-[#8e8c95]">leetcode: </span>
-                  <a
-                    href={portfolioData.personal.leetcode}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-[#6b4fd8] underline"
-                  >
-                    leetcode.com/u/{portfolioData.personal.leetcodeHandle}
-                  </a>
-                </div>
+        {/* SECTION 4: NOTE ABOUT ME + HOBBIES + TRAVEL MAP + CONTACT */}
+        <section id="about-note" className="space-y-10 pt-14">
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="font-hand text-xl font-bold text-[#6b4fd8]">04. a note about me</span>
+              <h2 className="mt-1 mb-4 font-display text-3xl font-bold">Off the Clock &amp; Beyond Code</h2>
+              <div className="space-y-3.5 text-base leading-relaxed text-[#4a484f]">
+                {portfolioData.about.creative.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+              <div className="mt-5 flex flex-wrap items-center gap-2">
+                <span className="font-hand text-lg font-bold text-[#6b4fd8]">hobbies:</span>
+                {portfolioData.hobbies.map((hobby) => (
+                  <span key={hobby} className="sketch-pill border border-[#141316]/15 bg-[#f6f5f2] px-3 py-1 font-mono text-xs text-[#141316]">
+                    {hobby}
+                  </span>
+                ))}
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-2.5 text-xs font-medium">
-              <a
-                href={portfolioData.personal.leetcode}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="sketch-pill inline-flex items-center gap-1.5 bg-[#141316] px-4 py-2.5 text-white"
-              >
-                <Code2 className="h-3.5 w-3.5" />
-                LeetCode Profile
-              </a>
-              <Link
-                href="/projects/"
-                className="sketch-pill inline-flex items-center gap-1.5 border border-[#141316] bg-white px-4 py-2.5 text-[#141316]"
-              >
-                Projects &rarr;
-              </Link>
+            <div className="lg:col-span-5">
+              <ContactForm variant="creative" />
             </div>
           </div>
+
+          <TravelMap variant="creative" />
         </section>
       </main>
     </div>
