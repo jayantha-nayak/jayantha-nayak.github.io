@@ -25,6 +25,53 @@ export default function AboutPage() {
     );
   }
 
+  if (mode === "terminal") {
+    return (
+      <main className="min-h-screen bg-[#07090d] px-4 py-10 font-mono text-xs text-[#c9d1d9] sm:px-6">
+        <div className="mx-auto max-w-4xl border border-[#30363d] bg-[#0d1117] p-6">
+          <p className="text-[#3fb950]">jayantha@blr:~$ cat ~/about.md</p>
+          <div className="mt-4 space-y-3 leading-relaxed">
+            {portfolioData.about.creative.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  if (mode === "brutalist") {
+    return (
+      <main className="min-h-screen bg-[#f3f0e6] px-4 py-10 text-[#111111] sm:px-6">
+        <div className="mx-auto max-w-4xl border-4 border-[#111111] bg-white p-6 shadow-[8px_8px_0_#111111]">
+          <h1 className="border-b-4 border-[#111111] pb-2 font-display text-4xl font-extrabold uppercase">
+            About Me
+          </h1>
+          <div className="mt-5 space-y-4 text-base font-medium">
+            {portfolioData.about.creative.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  if (mode === "retro") {
+    return (
+      <main className="min-h-screen bg-[#008080] px-4 py-8 font-mono text-xs text-black">
+        <div className="mx-auto max-w-4xl border-2 border-b-[#000] border-l-[#fff] border-r-[#000] border-t-[#fff] bg-[#c0c0c0] p-1">
+          <div className="bg-[#000080] px-3 py-1.5 font-bold text-white">About_Me.txt — Notepad</div>
+          <div className="m-1.5 space-y-3 border-2 border-b-[#fff] border-l-[#808080] border-r-[#fff] border-t-[#808080] bg-white p-5">
+            {portfolioData.about.creative.map((p, i) => (
+              <p key={i} className="leading-relaxed">{p}</p>
+            ))}
+          </div>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="dot-paper min-h-screen bg-[#ffffff] px-4 py-12 text-[#141316] sm:px-6">
       <div className="sketch-box mx-auto max-w-4xl border-[1.5px] border-[#141316] bg-[#f6f5f2] p-6 sm:p-8">

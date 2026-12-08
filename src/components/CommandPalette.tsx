@@ -2,10 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useTemplate } from "./TemplateProvider";
-import { portfolioData } from "@/data/portfolio";
+import { TEMPLATE_MODES, portfolioData } from "@/data/portfolio";
 
 export function CommandPalette() {
-  const { paletteOpen, setPaletteOpen, setMode } = useTemplate();
+  const { paletteOpen, setPaletteOpen, mode, setMode } = useTemplate();
   const router = useRouter();
 
   if (!paletteOpen) return null;
@@ -17,7 +17,7 @@ export function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#141316]/45 px-4 pt-24 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#141316]/50 px-4 pt-20 backdrop-blur-xs"
       onClick={() => setPaletteOpen(false)}
       role="dialog"
       aria-modal="true"
@@ -28,7 +28,7 @@ export function CommandPalette() {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-3 flex items-center justify-between border-b border-[#e8e6e2] pb-2.5 text-xs text-[#8e8c95]">
-          <span>COMMAND PALETTE // NAVIGATE</span>
+          <span>COMMAND PALETTE // NAVIGATE &amp; TEMPLATES</span>
           <button
             type="button"
             onClick={() => setPaletteOpen(false)}
@@ -84,27 +84,30 @@ export function CommandPalette() {
           </button>
         </div>
 
-        <div className="mt-4 flex gap-2 border-t border-[#e8e6e2] pt-3 text-xs">
-          <button
-            type="button"
-            onClick={() => {
-              setMode("creative");
-              setPaletteOpen(false);
-            }}
-            className="flex-1 rounded-lg bg-[#6b4fd8] py-2 font-medium text-white"
-          >
-            Mode: Creative
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMode("professional");
-              setPaletteOpen(false);
-            }}
-            className="flex-1 rounded-lg border border-[#141316]/25 py-2 text-[#141316] hover:bg-[#f6f5f2]"
-          >
-            Mode: Professional
-          </button>
+        <div className="mt-4 border-t border-[#e8e6e2] pt-3">
+          <p className="mb-2 text-[11px] text-[#8e8c95]">SWITCH PROFILE TEMPLATE</p>
+          <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-3">
+            {TEMPLATE_MODES.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  setMode(t.id);
+                  setPaletteOpen(false);
+                }}
+                className={`rounded-lg px-2.5 py-2 text-left transition-colors ${
+                  mode === t.id
+                    ? "bg-[#6b4fd8] font-medium text-white"
+                    : "border border-[#141316]/20 text-[#141316] hover:bg-[#f6f5f2]"
+                }`}
+              >
+                <div>{t.label}</div>
+                <div className={`text-[10px] ${mode === t.id ? "text-white/80" : "text-[#8e8c95]"}`}>
+                  {t.tag}
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </div>

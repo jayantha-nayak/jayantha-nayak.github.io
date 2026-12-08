@@ -68,6 +68,108 @@ export function ProjectDetailView({ project }: { project: ProjectItem }) {
     );
   }
 
+  if (mode === "terminal") {
+    return (
+      <main className="min-h-screen bg-[#07090d] px-4 py-10 font-mono text-xs text-[#c9d1d9] sm:px-6">
+        <div className="mx-auto max-w-4xl border border-[#30363d] bg-[#0d1117] p-6">
+          <Link href="/projects/" className="text-[#58a6ff] hover:underline">
+            &larr; cd ../projects
+          </Link>
+          <h1 className="mt-4 text-xl font-bold text-white">{project.name}</h1>
+          <p className="mt-2 text-[#8b949e]">{project.shortDescription}</p>
+          <div className="mt-6 space-y-5 border-t border-[#30363d] pt-5">
+            <div>
+              <span className="text-[#3fb950]">[PROBLEM]</span>
+              <p className="mt-1">{project.problem}</p>
+            </div>
+            <div>
+              <span className="text-[#3fb950]">[SOLUTION]</span>
+              <p className="mt-1">{project.solution}</p>
+            </div>
+            <div>
+              <span className="text-[#58a6ff]">[ARCHITECTURE]</span>
+              <ul className="mt-1 list-disc space-y-1 pl-5">
+                {project.architecture.map((a, i) => (
+                  <li key={i}>{a}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <span className="text-[#58a6ff]">[DECISIONS]</span>
+              <ul className="mt-1 list-disc space-y-1 pl-5">
+                {project.engineeringDecisions.map((d, i) => (
+                  <li key={i}>{d}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  if (mode === "brutalist") {
+    return (
+      <main className="min-h-screen bg-[#f3f0e6] px-4 py-10 text-[#111111] sm:px-6">
+        <div className="mx-auto max-w-4xl border-4 border-[#111111] bg-white p-6 shadow-[8px_8px_0_#111111]">
+          <Link href="/projects/" className="font-mono text-xs font-bold uppercase underline">
+            &larr; Projects
+          </Link>
+          <h1 className="mt-4 font-display text-3xl font-extrabold uppercase">{project.name}</h1>
+          <p className="mt-2 text-sm font-medium">{project.shortDescription}</p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="border-2 border-[#111111] bg-[#ffe600] p-4 text-sm">
+              <strong className="font-mono text-xs uppercase">Problem</strong>
+              <p className="mt-1">{project.problem}</p>
+            </div>
+            <div className="border-2 border-[#111111] bg-[#f3f0e6] p-4 text-sm">
+              <strong className="font-mono text-xs uppercase">Solution</strong>
+              <p className="mt-1">{project.solution}</p>
+            </div>
+          </div>
+          <div className="mt-6 border-t-2 border-[#111111] pt-4 text-sm">
+            <strong className="font-mono text-xs uppercase">Architecture</strong>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              {project.architecture.map((a, i) => (
+                <li key={i}>{a}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  if (mode === "retro") {
+    return (
+      <main className="min-h-screen bg-[#008080] px-4 py-8 font-mono text-xs text-black">
+        <div className="mx-auto max-w-4xl border-2 border-b-[#000] border-l-[#fff] border-r-[#000] border-t-[#fff] bg-[#c0c0c0] p-1">
+          <div className="flex items-center justify-between bg-[#000080] px-3 py-1.5 font-bold text-white">
+            <span>{project.code}.spec</span>
+            <Link href="/projects/" className="border border-b-[#000] border-l-[#fff] border-r-[#000] border-t-[#fff] bg-[#c0c0c0] px-2 text-black">
+              Back
+            </Link>
+          </div>
+          <div className="m-1.5 space-y-4 border-2 border-b-[#fff] border-l-[#808080] border-r-[#fff] border-t-[#808080] bg-white p-5">
+            <h1 className="text-base font-bold text-[#000080]">{project.name}</h1>
+            <p>{project.shortDescription}</p>
+            <div>
+              <strong>Problem:</strong> {project.problem}
+            </div>
+            <div>
+              <strong>Solution:</strong> {project.solution}
+            </div>
+            <ul className="list-disc space-y-1 pl-5">
+              {project.architecture.map((a, i) => (
+                <li key={i}>{a}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="dot-paper min-h-screen bg-[#ffffff] px-4 py-12 text-[#141316] sm:px-6">
       <div className="mx-auto max-w-4xl">

@@ -1,4 +1,12 @@
-export type TemplateMode = "creative" | "professional";
+export type TemplateMode = "creative" | "professional" | "terminal" | "brutalist" | "retro";
+
+export const TEMPLATE_MODES: { id: TemplateMode; label: string; tag: string }[] = [
+  { id: "creative", label: "Creative", tag: "Sketchbook & Lab" },
+  { id: "professional", label: "Professional", tag: "Editorial Monograph" },
+  { id: "terminal", label: "Terminal", tag: "Interactive Unix Shell" },
+  { id: "brutalist", label: "Brutalist", tag: "Raw Poster Grid" },
+  { id: "retro", label: "Retro OS", tag: "Windowed Desktop" },
+];
 
 export interface ProjectItem {
   slug: string;

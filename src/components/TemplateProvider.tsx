@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
-import type { TemplateMode } from "@/data/portfolio";
+import { TEMPLATE_MODES, type TemplateMode } from "@/data/portfolio";
 
 interface TemplateContextValue {
   mode: TemplateMode;
@@ -12,6 +12,7 @@ interface TemplateContextValue {
 }
 
 const TemplateContext = createContext<TemplateContextValue | null>(null);
+const VALID_MODES = new Set<TemplateMode>(TEMPLATE_MODES.map((m) => m.id));
 
 export function TemplateProvider({ children }: { children: React.ReactNode }) {
   const [mode, setModeState] = useState<TemplateMode>("creative");
@@ -19,22 +20,21 @@ export function TemplateProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const urlMode = params.get("mode");
-    const saved = localStorage.getItem("jn-template-mode");
+    const urlMode = params.get("mode") as TemplateMode | null;
+    const saved = localStorage.getItem("jn-template-mode") as TemplateMode | null;
 
-    if (urlMode === "creative" || urlMode === "professional") {
+    if (urlMode && VALID_MODES.has(urlMode)) {
       setModeState(urlMode);
-    } else if (saved === "creative" || saved === "professional") {
+    } else if (saved && VALID_MODES.has(saved)) {
       setModeState(saved);
     }
 
-    // Console easter egg for inspecting developers
     console.log(
-      "%c> jayantha.nayak // portfolio",
-      "color: #a3e635; background: #0f172a; padding: 6px 10px; font-weight: bold; font-family: monospace;"
+      "%c> jayantha.nayak // 5-template portfolio",
+      "color: #b8a8f5; background: #141316; padding: 6px 10px; font-weight: bold; font-family: monospace;"
     );
     console.log(
-      "Tip: Press Cmd/Ctrl+K for the command palette, or Shift+M to switch between Creative & Professional modes."
+      "Templates: creative | professional | terminal | brutalist | retro — Press Cmd/Ctrl+K or Shift+M to switch."
     );
   }, []);
 
@@ -48,8 +48,16 @@ export function TemplateProvider({ children }: { children: React.ReactNode }) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setPaletteOpen((prev) => !prev);
-      } else if (e.shiftKey && e.key.toLowerCase() === "m" && document.activeElement?.tagName !== "INPUT") {
-        setModeState((prev) => (prev === "creative" ? "professional" : "creative"));
+      } else if (
+        e.shiftKey &&
+        e.key.toLowerCase() === "m" &&
+        document.activeElement?.tagName !== "INPUT" &&
+        document.activeElement?.tagName !== "TEXTAREA"
+      ) {
+        setModeState((prev) => {
+          const idx = TEMPLATE_MODES.findIndex((m) => m.id === prev);
+          return TEMPLATE_MODES[(idx + 1) % TEMPLATE_MODES.length].id;
+        });
       } else if (e.key === "Escape") {
         setPaletteOpen(false);
       }
@@ -59,11 +67,14 @@ export function TemplateProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const setMode = (next: TemplateMode) => {
-    setModeState(next);
+    if (VALID_MODES.has(next)) setModeState(next);
   };
 
   const toggleMode = () => {
-    setModeState((prev) => (prev === "creative" ? "professional" : "creative"));
+    setModeState((prev) => {
+      const idx = TEMPLATE_MODES.findIndex((m) => m.id === prev);
+      return TEMPLATE_MODES[(idx + 1) % TEMPLATE_MODES.length].id;
+    });
   };
 
   return (

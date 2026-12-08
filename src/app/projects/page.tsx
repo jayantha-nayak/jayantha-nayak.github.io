@@ -58,6 +58,82 @@ export default function ProjectsPage() {
     );
   }
 
+  if (mode === "terminal") {
+    return (
+      <main className="min-h-screen bg-[#07090d] px-4 py-10 font-mono text-[#c9d1d9] sm:px-6">
+        <div className="mx-auto max-w-6xl space-y-5">
+          <p className="text-xs text-[#3fb950]">jayantha@blr:~$ ls -la ~/projects</p>
+          {portfolioData.projects.map((proj, idx) => (
+            <article key={proj.slug} className="border border-[#30363d] bg-[#0d1117] p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="text-[#58a6ff]">0{idx + 1} // {proj.code}</span>
+                <div className="flex gap-3">
+                  {proj.githubUrl && (
+                    <a href={proj.githubUrl} target="_blank" rel="noopener noreferrer" className="text-[#c9d1d9] hover:text-[#3fb950]">
+                      git_remote ↗
+                    </a>
+                  )}
+                  <Link href={`/projects/${proj.slug}/`} className="text-[#3fb950] underline">
+                    cat SPEC.md &rarr;
+                  </Link>
+                </div>
+              </div>
+              <h2 className="mt-2 text-lg font-bold text-white">{proj.name}</h2>
+              <p className="mt-1.5 text-xs text-[#8b949e]">{proj.shortDescription}</p>
+            </article>
+          ))}
+        </div>
+      </main>
+    );
+  }
+
+  if (mode === "brutalist") {
+    return (
+      <main className="min-h-screen bg-[#f3f0e6] px-4 py-10 text-[#111111] sm:px-6">
+        <div className="mx-auto max-w-6xl space-y-6">
+          <h1 className="border-b-4 border-[#111111] pb-2 font-display text-4xl font-extrabold uppercase">
+            Projects Index
+          </h1>
+          {portfolioData.projects.map((proj, idx) => (
+            <article key={proj.slug} className="border-2 border-[#111111] bg-white p-6 shadow-[6px_6px_0_#111111]">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold uppercase">
+                <span className="bg-[#ffe600] px-2 py-0.5">0{idx + 1} // {proj.code}</span>
+                <Link href={`/projects/${proj.slug}/`} className="underline">
+                  Case Study &rarr;
+                </Link>
+              </div>
+              <h2 className="mt-2 font-display text-2xl font-extrabold uppercase">{proj.name}</h2>
+              <p className="mt-2 text-sm">{proj.shortDescription}</p>
+            </article>
+          ))}
+        </div>
+      </main>
+    );
+  }
+
+  if (mode === "retro") {
+    return (
+      <main className="min-h-screen bg-[#008080] px-4 py-8 font-mono text-xs text-black">
+        <div className="mx-auto max-w-5xl border-2 border-b-[#000] border-l-[#fff] border-r-[#000] border-t-[#fff] bg-[#c0c0c0] p-1">
+          <div className="bg-[#000080] px-3 py-1.5 font-bold text-white">C:\Jayantha\Projects</div>
+          <div className="m-1.5 space-y-4 border-2 border-b-[#fff] border-l-[#808080] border-r-[#fff] border-t-[#808080] bg-white p-5">
+            {portfolioData.projects.map((proj) => (
+              <article key={proj.slug} className="border border-[#808080] bg-[#f4f4f4] p-4">
+                <div className="flex flex-wrap justify-between gap-2">
+                  <strong className="text-sm text-[#000080]">{proj.name}</strong>
+                  <Link href={`/projects/${proj.slug}/`} className="border border-b-[#000] border-l-[#fff] border-r-[#000] border-t-[#fff] bg-[#c0c0c0] px-2 py-0.5 font-bold">
+                    Open Spec
+                  </Link>
+                </div>
+                <p className="mt-1.5">{proj.shortDescription}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="dot-paper min-h-screen bg-[#ffffff] px-4 py-12 text-[#141316] sm:px-6">
       <div className="mx-auto max-w-6xl">
