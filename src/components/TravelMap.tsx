@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { MapPin, Plus, Trash2, Copy, Check, Globe, KeyRound } from "lucide-react";
+import { MapPin, Plus, Trash2, Copy, Check, Maximize2 } from "lucide-react";
+import "leaflet/dist/leaflet.css";
+import type * as LeafletNS from "leaflet";
 import { portfolioData, type TemplateMode } from "@/data/portfolio";
 
 export interface VisitedPlace {
@@ -27,38 +29,28 @@ const PRESET_CITIES: Omit<VisitedPlace, "custom">[] = [
   { name: "Kolkata", state: "West Bengal", lat: 22.5726, lng: 88.3639 },
 ];
 
-declare global {
-  interface Window {
-    google?: {
-      maps: {
-        Map: new (el: HTMLElement, opts: Record<string, unknown>) => unknown;
-        Marker: new (opts: Record<string, unknown>) => {
-          addListener: (ev: string, cb: () => void) => void;
-        };
-        LatLngBounds: new () => {
-          extend: (pos: { lat: number; lng: number }) => void;
-        };
-      };
-    };
-  }
-}
+type TileStyle = "auto" | "google_streets" | "google_sat" | "dark";
 
 export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) {
   const [customPlaces, setCustomPlaces] = useState<VisitedPlace[]>([]);
-  const [selectedName, setSelectedName] = useState<string>("Jaipur");
-  const [mapType, setMapType] = useState<"m" | "k">("m"); // m = roadmap, k = satellite
+  const [selectedName, setSelectedName] = useState<string>("");
+  const [tileStyle, setTileStyle] = useState<TileStyle>("auto");
   const [showAdd, setShowAdd] = useState(false);
-  const [showKeyBox, setShowKeyBox] = useState(false);
-  const [apiKey, setApiKey] = useState<string>(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "");
-  const [keyDraft, setKeyDraft] = useState("");
   const [nameInput, setNameInput] = useState("");
   const [stateInput, setStateInput] = useState("");
   const [noteInput, setNoteInput] = useState("");
+  const [coordsInput, setCoordsInput] = useState<{ lat: number; lng: number } | null>(null);
   const [lookingUp, setLookingUp] = useState(false);
   const [addError, setAddError] = useState("");
   const [copied, setCopied] = useState(false);
-  const gmapContainerRef = useRef<HTMLDivElement | null>(null);
-  const [jsMapReady, setJsMapReady] = useState(false);
+
+  const mapDivRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<LeafletNS.Map | null>(null);
+  const layerGroupRef = useRef<LeafletNS.LayerGroup | null>(null);
+  const tileLayerRef = useRef<LeafletNS.TileLayer | null>(null);
+  const leafletRef = useRef<typeof LeafletNS | null>(null);
+  const showAddRef = useRef(showAdd);
+  showAddRef.current = showAdd;
 
   useEffect(() => {
     try {
@@ -67,8 +59,6 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
         const parsed = JSON.parse(savedPlaces) as VisitedPlace[];
         if (Array.isArray(parsed)) setCustomPlaces(parsed);
       }
-      const savedKey = localStorage.getItem("jn-gmaps-key");
-      if (savedKey) setApiKey(savedKey);
     } catch {
       // ignore storage errors
     }
@@ -83,51 +73,192 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
   );
 
   const selectedPlace =
-    allPlaces.find((p) => p.name === selectedName) ?? allPlaces[0];
+    allPlaces.find((p) => p.name === selectedName) ?? null;
 
-  // Optional multi-pin Google Maps JS API when user provides an API key
+  const isDarkTemplate = variant === "matrix" || variant === "space" || variant === "terminal";
+
+  const accent =
+    variant === "matrix"
+      ? "#00ff41"
+      : variant === "space"
+        ? "#818cf8"
+        : variant === "nature"
+          ? "#2f6f44"
+          : variant === "brutalist"
+            ? "#ff3b1d"
+            : variant === "professional"
+              ? "#1c1917"
+              : "#6b4fd8";
+
+  const getTileConfig = (style: TileStyle) => {
+    const resolved =
+      style === "auto" ? (isDarkTemplate ? "dark" : "voyager") : style;
+    switch (resolved) {
+      case "dark":
+        return {
+          url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+          attribution: "&copy; OpenStreetMap &copy; CARTO",
+        };
+      case "google_streets":
+        return {
+          url: "https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}",
+          attribution: "&copy; Google Maps",
+        };
+      case "google_sat":
+        return {
+          url: "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}",
+          attribution: "&copy; Google Satellite",
+        };
+      case "voyager":
+      default:
+        return {
+          url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+          attribution: "&copy; OpenStreetMap &copy; CARTO",
+        };
+    }
+  };
+
+  // Initialize Leaflet map once on client
   useEffect(() => {
-    if (!apiKey || !gmapContainerRef.current) {
-      setJsMapReady(false);
-      return;
-    }
+    let mounted = true;
 
-    const initMap = () => {
-      if (!window.google?.maps || !gmapContainerRef.current) return;
-      const map = new window.google.maps.Map(gmapContainerRef.current, {
-        center: { lat: selectedPlace.lat, lng: selectedPlace.lng },
+    (async () => {
+      if (!mapDivRef.current || mapRef.current) return;
+      const L = await import("leaflet");
+      if (!mounted || !mapDivRef.current) return;
+      leafletRef.current = L;
+
+      const map = L.map(mapDivRef.current, {
+        center: [21.5, 76.5],
         zoom: 5,
-        mapTypeId: mapType === "k" ? "hybrid" : "roadmap",
+        scrollWheelZoom: false,
+        attributionControl: true,
       });
-      const bounds = new window.google.maps.LatLngBounds();
-      allPlaces.forEach((p) => {
-        const pos = { lat: p.lat, lng: p.lng };
-        bounds.extend(pos);
-        const marker = new window.google!.maps.Marker({
-          position: pos,
-          map,
-          title: `${p.name}, ${p.state}${p.note ? ` — ${p.note}` : ""}`,
-        });
-        marker.addListener("click", () => setSelectedName(p.name));
+
+      const cfg = getTileConfig(tileStyle);
+      tileLayerRef.current = L.tileLayer(cfg.url, {
+        attribution: cfg.attribution,
+        maxZoom: 18,
+      }).addTo(map);
+
+      layerGroupRef.current = L.layerGroup().addTo(map);
+
+      map.on("click", async (ev: LeafletNS.LeafletMouseEvent) => {
+        if (!showAddRef.current) return;
+        const { lat, lng } = ev.latlng;
+        setCoordsInput({ lat, lng });
+        try {
+          const res = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=10`
+          );
+          if (res.ok) {
+            const data = (await res.json()) as {
+              address?: { city?: string; town?: string; village?: string; state?: string; country?: string };
+            };
+            const city = data.address?.city || data.address?.town || data.address?.village || "";
+            const state = data.address?.state || data.address?.country || "";
+            if (city) setNameInput(city);
+            if (state) setStateInput(state);
+          }
+        } catch {
+          // ignore reverse lookup failure
+        }
       });
-      setJsMapReady(true);
+
+      mapRef.current = map;
+      // Trigger marker render immediately
+      setSelectedName((prev) => prev || "");
+    })();
+
+    return () => {
+      mounted = false;
+      if (mapRef.current) {
+        mapRef.current.remove();
+        mapRef.current = null;
+      }
     };
+  }, []);
 
-    if (window.google?.maps) {
-      initMap();
-      return;
+  // Update tile layer when template or tile style changes
+  useEffect(() => {
+    const L = leafletRef.current;
+    const map = mapRef.current;
+    if (!L || !map) return;
+
+    if (tileLayerRef.current) {
+      map.removeLayer(tileLayerRef.current);
+    }
+    const cfg = getTileConfig(tileStyle);
+    tileLayerRef.current = L.tileLayer(cfg.url, {
+      attribution: cfg.attribution,
+      maxZoom: 18,
+    }).addTo(map);
+  }, [tileStyle, variant]);
+
+  // Render markers & connecting route polyline whenever places or active selection changes
+  useEffect(() => {
+    const L = leafletRef.current;
+    const map = mapRef.current;
+    const group = layerGroupRef.current;
+    if (!L || !map || !group) return;
+
+    group.clearLayers();
+
+    if (allPlaces.length > 1) {
+      L.polyline(
+        allPlaces.map((p) => [p.lat, p.lng] as [number, number]),
+        {
+          color: accent,
+          weight: 2,
+          opacity: 0.55,
+          dashArray: "6 6",
+        }
+      ).addTo(group);
     }
 
-    const existing = document.getElementById("jn-gmaps-sdk");
-    if (!existing) {
-      const script = document.createElement("script");
-      script.id = "jn-gmaps-sdk";
-      script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}`;
-      script.async = true;
-      script.onload = initMap;
-      document.head.appendChild(script);
+    allPlaces.forEach((place) => {
+      const isActive = selectedName === place.name;
+      const icon = L.divIcon({
+        className: "jn-map-pin-wrap",
+        html: `<div style="display:flex;align-items:center;gap:6px;transform:translate(-7px,-7px);">
+          <span style="width:${isActive ? 14 : 11}px;height:${isActive ? 14 : 11}px;border-radius:9999px;background:${isActive ? accent : "#ffffff"};border:2.5px solid ${isActive ? "#ffffff" : accent};box-shadow:0 0 12px ${accent};display:inline-block;"></span>
+          <span style="background:rgba(15,15,20,0.85);color:#fff;padding:2px 7px;border-radius:6px;font-family:monospace;font-size:11px;font-weight:${isActive ? "700" : "500"};white-space:nowrap;border:1px solid ${isActive ? accent : "rgba(255,255,255,0.2)"};">${place.name}</span>
+        </div>`,
+        iconSize: [0, 0],
+      });
+
+      const marker = L.marker([place.lat, place.lng], { icon }).addTo(group);
+      marker.on("click", () => {
+        setSelectedName(place.name);
+        map.flyTo([place.lat, place.lng], 8, { duration: 0.9 });
+      });
+    });
+
+    if (coordsInput && showAdd) {
+      const draftIcon = L.divIcon({
+        className: "jn-map-pin-wrap",
+        html: `<span style="width:14px;height:14px;border-radius:9999px;background:#f59e0b;border:2px solid #fff;display:inline-block;transform:translate(-7px,-7px);"></span>`,
+        iconSize: [0, 0],
+      });
+      L.marker([coordsInput.lat, coordsInput.lng], { icon: draftIcon }).addTo(group);
     }
-  }, [apiKey, allPlaces, mapType, selectedPlace.lat, selectedPlace.lng]);
+  }, [allPlaces, selectedName, accent, coordsInput, showAdd]);
+
+  const handleFitAll = () => {
+    const L = leafletRef.current;
+    const map = mapRef.current;
+    if (!L || !map || allPlaces.length === 0) return;
+    setSelectedName("");
+    const bounds = L.latLngBounds(allPlaces.map((p) => [p.lat, p.lng] as [number, number]));
+    map.fitBounds(bounds, { padding: [45, 45], maxZoom: 6 });
+  };
+
+  const handleSelectPlace = (place: VisitedPlace) => {
+    setSelectedName(place.name);
+    if (mapRef.current) {
+      mapRef.current.flyTo([place.lat, place.lng], 8, { duration: 0.9 });
+    }
+  };
 
   const saveCustom = (next: VisitedPlace[]) => {
     setCustomPlaces(next);
@@ -145,8 +276,8 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
       const preset = PRESET_CITIES.find(
         (c) => c.name.toLowerCase() === cleanName.toLowerCase()
       );
-      let lat = preset?.lat;
-      let lng = preset?.lng;
+      let lat = coordsInput?.lat ?? preset?.lat;
+      let lng = coordsInput?.lng ?? preset?.lng;
       let resolvedState = stateInput.trim() || preset?.state || "";
 
       if (lat === undefined || lng === undefined) {
@@ -168,7 +299,7 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
       }
 
       if (lat === undefined || lng === undefined || Number.isNaN(lat) || Number.isNaN(lng)) {
-        setAddError("Could not find coordinates for that place. Try including the state or country.");
+        setAddError("Could not locate that city. Try clicking the map or adding the state/country.");
         setLookingUp(false);
         return;
       }
@@ -188,12 +319,16 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
       ];
       saveCustom(next);
       setSelectedName(cleanName);
+      setCoordsInput(null);
       setNameInput("");
       setStateInput("");
       setNoteInput("");
       setShowAdd(false);
+      if (mapRef.current) {
+        mapRef.current.flyTo([lat, lng], 8, { duration: 1.0 });
+      }
     } catch {
-      setAddError("Network lookup failed. Please try again.");
+      setAddError("Location lookup failed. Please try again.");
     } finally {
       setLookingUp(false);
     }
@@ -205,65 +340,63 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // ignore clipboard errors
+      // ignore clipboard restrictions
     }
   };
 
-  const embedQuery = encodeURIComponent(
-    `${selectedPlace.name}, ${selectedPlace.state}`
-  );
-  const googleEmbedUrl = `https://maps.google.com/maps?q=${embedQuery}&t=${mapType}&z=10&ie=UTF8&iwloc=&output=embed`;
-  const googleOpenUrl = `https://www.google.com/maps/search/?api=1&query=${selectedPlace.lat},${selectedPlace.lng}`;
-
-  const accent =
-    variant === "matrix"
-      ? "#00ff41"
-      : variant === "space"
-        ? "#818cf8"
-        : variant === "nature"
-          ? "#2f6f44"
-          : variant === "brutalist"
-            ? "#ff3b1d"
-            : variant === "professional"
-              ? "#1c1917"
-              : "#6b4fd8";
-
   const containerClass =
     variant === "professional"
-      ? "border border-stone-300 bg-white p-4 text-stone-900"
+      ? "border border-stone-300 bg-white p-5 text-stone-900"
       : variant === "matrix"
-        ? "border border-[#00ff41]/45 bg-black/85 p-4 text-[#bbf7d0]"
+        ? "border border-[#00ff41]/45 bg-black/85 p-5 text-[#bbf7d0]"
         : variant === "space"
-          ? "rounded-2xl border border-indigo-400/30 bg-[#080b1f]/85 p-4 text-slate-200 backdrop-blur-md"
+          ? "rounded-2xl border border-indigo-400/30 bg-[#080b1f]/85 p-5 text-slate-200 backdrop-blur-md"
           : variant === "nature"
-            ? "rounded-3xl border border-[#2f6f44]/25 bg-white/90 p-4 text-[#173324]"
+            ? "rounded-3xl border border-[#2f6f44]/25 bg-white/90 p-5 text-[#173324]"
             : variant === "brutalist"
-              ? "border-2 border-[#111111] bg-white p-4 text-[#111111] shadow-[5px_5px_0_#111111]"
+              ? "border-2 border-[#111111] bg-white p-5 text-[#111111] shadow-[6px_6px_0_#111111]"
               : variant === "terminal"
-                ? "border border-[#30363d] bg-[#0d1117] p-4 text-[#c9d1d9]"
+                ? "border border-[#30363d] bg-[#0d1117] p-5 text-[#c9d1d9]"
                 : variant === "retro"
-                  ? "border-2 border-b-[#fff] border-l-[#808080] border-r-[#fff] border-t-[#808080] bg-white p-3.5 text-black"
-                  : "sketch-box border-[1.5px] border-[#141316] bg-[#f6f5f2] p-4 text-[#141316]";
+                  ? "border-2 border-b-[#fff] border-l-[#808080] border-r-[#fff] border-t-[#808080] bg-white p-4 text-black"
+                  : "sketch-box border-[1.5px] border-[#141316] bg-[#f6f5f2] p-5 text-[#141316]";
 
   return (
     <div className={containerClass}>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-mono text-[11px] opacity-75">GOOGLE MAPS &bull; PLACES VISITED ({allPlaces.length})</p>
-          <h3 className="text-base font-bold">Travel Map</h3>
+          <p className="font-mono text-xs opacity-75">INTERACTIVE MAP &bull; {allPlaces.length} PLACES PINNED</p>
+          <h3 className="text-lg font-bold">Places Visited</h3>
         </div>
-        <div className="flex flex-wrap gap-2 font-mono text-xs">
+
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+          <select
+            value={tileStyle}
+            onChange={(e) => setTileStyle(e.target.value as TileStyle)}
+            aria-label="Map tile style"
+            className="border border-current/25 bg-transparent px-2.5 py-1.5 outline-none"
+          >
+            <option value="auto" className="text-black">Style: Auto (Theme)</option>
+            <option value="google_streets" className="text-black">Google Streets</option>
+            <option value="google_sat" className="text-black">Google Satellite</option>
+            <option value="dark" className="text-black">Dark Matter</option>
+          </select>
+
           <button
             type="button"
-            onClick={() => setMapType((m) => (m === "m" ? "k" : "m"))}
+            onClick={handleFitAll}
             className="inline-flex items-center gap-1 border border-current/25 px-2.5 py-1.5 opacity-85 hover:opacity-100"
           >
-            <Globe className="h-3.5 w-3.5" />
-            {mapType === "m" ? "Satellite" : "Road Map"}
+            <Maximize2 className="h-3.5 w-3.5" />
+            All Pins
           </button>
+
           <button
             type="button"
-            onClick={() => setShowAdd((s) => !s)}
+            onClick={() => {
+              setShowAdd((s) => !s);
+              setCoordsInput(null);
+            }}
             className="inline-flex items-center gap-1 border px-3 py-1.5 font-semibold transition-colors"
             style={{
               borderColor: accent,
@@ -274,15 +407,7 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
             <Plus className="h-3.5 w-3.5" />
             {showAdd ? "Close Form" : "Add Place"}
           </button>
-          <button
-            type="button"
-            onClick={() => setShowKeyBox((k) => !k)}
-            className="inline-flex items-center gap-1 border border-current/25 px-2.5 py-1.5 opacity-75 hover:opacity-100"
-            title="Optional Google Maps API key for multi-pin view"
-          >
-            <KeyRound className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">API Key</span>
-          </button>
+
           <button
             type="button"
             onClick={handleCopyJson}
@@ -295,107 +420,65 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
         </div>
       </div>
 
-      {showKeyBox && (
-        <div className="mb-4 flex flex-wrap items-center gap-2 border border-current/20 p-3 font-mono text-xs">
-          <input
-            type="password"
-            placeholder="Optional Google Maps JS API Key for multi-pin view"
-            value={keyDraft}
-            onChange={(e) => setKeyDraft(e.target.value)}
-            className="min-w-[240px] flex-1 border border-current/25 bg-transparent px-2.5 py-1.5 outline-none"
-          />
-          <button
-            type="button"
-            onClick={() => {
-              const trimmed = keyDraft.trim();
-              setApiKey(trimmed);
-              if (trimmed) localStorage.setItem("jn-gmaps-key", trimmed);
-              else localStorage.removeItem("jn-gmaps-key");
-              setShowKeyBox(false);
-            }}
-            className="px-3 py-1.5 font-bold text-white"
-            style={{ backgroundColor: accent, color: variant === "matrix" ? "#000" : "#fff" }}
-          >
-            Apply Key
-          </button>
-        </div>
-      )}
-
-      <div className="grid gap-4 lg:grid-cols-12 lg:items-start">
-        {/* Real Google Maps Embed / Multi-Pin JS Map */}
-        <div className="lg:col-span-6">
-          <div className="overflow-hidden border border-current/20 bg-black/5">
-            {apiKey && jsMapReady ? (
-              <div ref={gmapContainerRef} className="h-[200px] w-full sm:h-[220px]" />
-            ) : (
-              <>
-                {apiKey && <div ref={gmapContainerRef} className="hidden" />}
-                <iframe
-                  title={`Google Map of ${selectedPlace.name}`}
-                  src={googleEmbedUrl}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="h-[200px] w-full border-0 sm:h-[220px]"
-                />
-              </>
-            )}
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+        {/* Multi-pin Interactive Map */}
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden border border-current/20">
+            <div ref={mapDivRef} className="h-[360px] w-full sm:h-[400px]" />
           </div>
-          <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] opacity-75">
-            <span>
-              {selectedPlace.name}, {selectedPlace.state}
-            </span>
-            <a href={googleOpenUrl} target="_blank" rel="noopener noreferrer" className="underline">
-              Open in Google Maps &nearr;
-            </a>
-          </div>
+          {showAdd && (
+            <p className="mt-2 font-mono text-[11px] opacity-80">
+              Tip: Click anywhere on the map to drop a pin &amp; auto-fill city/state, or type a city name.
+            </p>
+          )}
         </div>
 
-        {/* Place Selector & Add Place Form */}
-        <div className="space-y-3 lg:col-span-6">
+        {/* Right Controls: Add Form + Selected Pin + City Chips */}
+        <div className="space-y-4 lg:col-span-4">
           {showAdd ? (
             <form onSubmit={handleAddPlace} className="space-y-3 border border-current/20 p-4 text-xs">
               <p className="font-mono font-bold">ADD A VISITED PLACE</p>
-              <div>
-                <label className="mb-1 block font-mono opacity-75">Quick Preset</label>
-                <select
-                  defaultValue=""
-                  onChange={(e) => {
-                    const found = PRESET_CITIES.find((c) => c.name === e.target.value);
-                    if (found) {
-                      setNameInput(found.name);
-                      setStateInput(found.state);
-                    }
-                  }}
-                  className="w-full border border-current/25 bg-transparent px-2.5 py-1.5 outline-none"
-                >
-                  <option value="">-- Select a preset or type any city --</option>
-                  {PRESET_CITIES.map((c) => (
-                    <option key={c.name} value={c.name} className="text-black">
-                      {c.name}, {c.state}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                <input
-                  type="text"
-                  required
-                  placeholder="City name *"
-                  value={nameInput}
-                  onChange={(e) => setNameInput(e.target.value)}
-                  className="border border-current/25 bg-transparent px-2.5 py-1.5 outline-none"
-                />
-                <input
-                  type="text"
-                  placeholder="State / Country"
-                  value={stateInput}
-                  onChange={(e) => setStateInput(e.target.value)}
-                  className="border border-current/25 bg-transparent px-2.5 py-1.5 outline-none"
-                />
-              </div>
+              <select
+                defaultValue=""
+                onChange={(e) => {
+                  const found = PRESET_CITIES.find((c) => c.name === e.target.value);
+                  if (found) {
+                    setNameInput(found.name);
+                    setStateInput(found.state);
+                    setCoordsInput({ lat: found.lat, lng: found.lng });
+                  }
+                }}
+                className="w-full border border-current/25 bg-transparent px-2.5 py-1.5 outline-none"
+              >
+                <option value="">-- Quick city preset --</option>
+                {PRESET_CITIES.map((c) => (
+                  <option key={c.name} value={c.name} className="text-black">
+                    {c.name}, {c.state}
+                  </option>
+                ))}
+              </select>
+
               <input
                 type="text"
-                placeholder="Note (e.g., Solo trip)"
+                required
+                placeholder="City name *"
+                value={nameInput}
+                onChange={(e) => {
+                  setNameInput(e.target.value);
+                  setCoordsInput(null);
+                }}
+                className="w-full border border-current/25 bg-transparent px-2.5 py-1.5 outline-none"
+              />
+              <input
+                type="text"
+                placeholder="State / Country"
+                value={stateInput}
+                onChange={(e) => setStateInput(e.target.value)}
+                className="w-full border border-current/25 bg-transparent px-2.5 py-1.5 outline-none"
+              />
+              <input
+                type="text"
+                placeholder="Note (e.g., Road trip)"
                 value={noteInput}
                 onChange={(e) => setNoteInput(e.target.value)}
                 className="w-full border border-current/25 bg-transparent px-2.5 py-1.5 outline-none"
@@ -407,75 +490,76 @@ export function TravelMap({ variant = "creative" }: { variant?: TemplateMode }) 
                 className="w-full py-2 font-mono font-bold text-white disabled:opacity-60"
                 style={{ backgroundColor: accent, color: variant === "matrix" ? "#000" : "#fff" }}
               >
-                {lookingUp ? "Locating on Map..." : "Add Place to Google Map"}
+                {lookingUp ? "Locating..." : "Pin to Map"}
               </button>
             </form>
-          ) : (
-            selectedPlace && (
-              <div className="border border-current/20 p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold">
-                    <MapPin className="h-3.5 w-3.5" style={{ color: accent }} />
-                    {selectedPlace.name}, {selectedPlace.state}
-                  </span>
-                  <span className="font-mono text-[11px] opacity-70">
-                    {selectedPlace.lat.toFixed(2)}°N, {selectedPlace.lng.toFixed(2)}°E
-                  </span>
-                </div>
-                {selectedPlace.note && (
-                  <p className="mt-1.5 text-xs opacity-80">{selectedPlace.note}</p>
-                )}
+          ) : selectedPlace ? (
+            <div className="border border-current/20 p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold">
+                  <MapPin className="h-3.5 w-3.5" style={{ color: accent }} />
+                  {selectedPlace.name}, {selectedPlace.state}
+                </span>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${selectedPlace.lat},${selectedPlace.lng}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-[11px] underline opacity-80 hover:opacity-100"
+                >
+                  Google Maps ↗
+                </a>
               </div>
-            )
+              {selectedPlace.note && <p className="mt-1.5 text-xs opacity-80">{selectedPlace.note}</p>}
+            </div>
+          ) : (
+            <div className="border border-current/20 p-4 text-xs opacity-80">
+              Showing all {allPlaces.length} visited places across India. Click any pin or city chip below to zoom in.
+            </div>
           )}
 
-          {/* Place Chips */}
-          <div>
-            <p className="mb-2 font-mono text-[11px] opacity-70">CLICK A PLACE TO VIEW ON GOOGLE MAPS:</p>
-            <div className="flex flex-wrap gap-2">
-              {allPlaces.map((place) => {
-                const active = selectedPlace?.name === place.name;
-                return (
-                  <div
-                    key={place.name}
-                    className={`inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-xs transition-colors ${
-                      active ? "font-bold" : "border-current/20 opacity-80 hover:opacity-100"
-                    }`}
-                    style={
-                      active
-                        ? {
-                            borderColor: accent,
-                            backgroundColor: accent,
-                            color: variant === "matrix" ? "#000" : "#fff",
-                          }
-                        : undefined
-                    }
+          <div className="flex flex-wrap gap-2">
+            {allPlaces.map((place) => {
+              const active = selectedName === place.name;
+              return (
+                <div
+                  key={place.name}
+                  className={`inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-xs transition-colors ${
+                    active ? "font-bold" : "border-current/20 opacity-80 hover:opacity-100"
+                  }`}
+                  style={
+                    active
+                      ? {
+                          borderColor: accent,
+                          backgroundColor: accent,
+                          color: variant === "matrix" ? "#000" : "#fff",
+                        }
+                      : undefined
+                  }
+                >
+                  <button
+                    type="button"
+                    onClick={() => handleSelectPlace(place)}
+                    className="text-left"
                   >
+                    {place.name}
+                  </button>
+                  {place.custom && (
                     <button
                       type="button"
-                      onClick={() => setSelectedName(place.name)}
-                      className="text-left"
+                      onClick={() => {
+                        const next = customPlaces.filter((c) => c.name !== place.name);
+                        saveCustom(next);
+                        if (selectedName === place.name) handleFitAll();
+                      }}
+                      title={`Remove ${place.name}`}
+                      className="opacity-75 hover:opacity-100"
                     >
-                      {place.name}
+                      <Trash2 className="h-3 w-3" />
                     </button>
-                    {place.custom && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const next = customPlaces.filter((c) => c.name !== place.name);
-                          saveCustom(next);
-                          if (selectedName === place.name) setSelectedName("Jaipur");
-                        }}
-                        title={`Remove ${place.name}`}
-                        className="opacity-75 hover:opacity-100"
-                      >
-                        <Trash2 className="h-3 w-3" />
-                      </button>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
