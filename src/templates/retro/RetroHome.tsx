@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Download, FileText, Folder, Terminal, User, Cpu, Briefcase } from "lucide-react";
+import { ArrowUpRight, Code2, Folder, Terminal, User, Cpu, Briefcase } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
-type WindowId = "about" | "projects" | "skills" | "experience" | "resume";
+type WindowId = "about" | "projects" | "skills" | "experience" | "profiles";
 
 export function RetroHome() {
   const [activeWin, setActiveWin] = useState<WindowId>("projects");
@@ -16,7 +16,7 @@ export function RetroHome() {
     { id: "about", label: "About_Me.txt", icon: <User className="h-7 w-7 text-white" /> },
     { id: "skills", label: "Tech_Stack.ini", icon: <Cpu className="h-7 w-7 text-[#93c5fd]" /> },
     { id: "experience", label: "Career.log", icon: <Briefcase className="h-7 w-7 text-[#fca5a5]" /> },
-    { id: "resume", label: "Resume.pdf", icon: <FileText className="h-7 w-7 text-[#ffffff]" /> },
+    { id: "profiles", label: "Links.url", icon: <Code2 className="h-7 w-7 text-[#ffffff]" /> },
   ];
 
   const windowTitles: Record<WindowId, string> = {
@@ -24,7 +24,7 @@ export function RetroHome() {
     about: "About_Me.txt — Notepad",
     skills: "Tech_Stack.ini — System Info",
     experience: "Career.log — Event Viewer",
-    resume: "Resume.pdf — Document Viewer",
+    profiles: "Links.url — Coding Profiles",
   };
 
   return (
@@ -148,20 +148,34 @@ export function RetroHome() {
                     {p}
                   </p>
                 ))}
-                <div className="border border-[#808080] bg-[#ffffe1] p-3 text-[11px]">
-                  <strong>Contact:</strong>{" "}
-                  <a href={`mailto:${portfolioData.personal.email}`} className="text-[#000080] underline">
-                    {portfolioData.personal.email}
-                  </a>{" "}
-                  |{" "}
-                  <a
-                    href={portfolioData.personal.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#000080] underline"
-                  >
-                    {portfolioData.personal.github}
-                  </a>
+                <div className="border border-[#808080] bg-[#ffffe1] p-3 text-[11px] space-y-1">
+                  <div>
+                    <strong>Hobbies:</strong> {portfolioData.hobbies.join(", ")}
+                  </div>
+                  <div>
+                    <strong>Contact:</strong>{" "}
+                    <a href={`mailto:${portfolioData.personal.email}`} className="text-[#000080] underline">
+                      {portfolioData.personal.email}
+                    </a>{" "}
+                    |{" "}
+                    <a
+                      href={portfolioData.personal.leetcode}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#000080] underline"
+                    >
+                      LeetCode
+                    </a>{" "}
+                    |{" "}
+                    <a
+                      href={portfolioData.personal.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#000080] underline"
+                    >
+                      GitHub
+                    </a>
+                  </div>
                 </div>
               </div>
             )}
@@ -226,23 +240,26 @@ export function RetroHome() {
               </div>
             )}
 
-            {activeWin === "resume" && (
+            {activeWin === "profiles" && (
               <div className="space-y-4">
-                <h2 className="border-b border-[#808080] pb-2 text-base font-bold">Resume Actions</h2>
-                <p>Open the full print-ready resume view or export directly to PDF:</p>
+                <h2 className="border-b border-[#808080] pb-2 text-base font-bold">Coding Profiles &amp; Contact</h2>
                 <div className="flex flex-wrap gap-3">
-                  <Link
-                    href="/resume/"
+                  <a
+                    href={portfolioData.personal.leetcode}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 border-2 border-b-[#000] border-l-[#fff] border-r-[#000] border-t-[#fff] bg-[#c0c0c0] px-4 py-2 font-bold"
                   >
-                    <FileText className="h-3.5 w-3.5" /> View Resume
-                  </Link>
-                  <Link
-                    href="/resume/?print=1"
+                    <Code2 className="h-3.5 w-3.5" /> LeetCode (@{portfolioData.personal.leetcodeHandle})
+                  </a>
+                  <a
+                    href={portfolioData.personal.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 border-2 border-b-[#000] border-l-[#fff] border-r-[#000] border-t-[#fff] bg-[#c0c0c0] px-4 py-2 font-bold"
                   >
-                    <Download className="h-3.5 w-3.5" /> Download PDF
-                  </Link>
+                    <ArrowUpRight className="h-3.5 w-3.5" /> GitHub (@{portfolioData.personal.handle})
+                  </a>
                 </div>
               </div>
             )}

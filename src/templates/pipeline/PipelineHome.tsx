@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Database, Download, FileText, Play, Pause, GitBranch, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Code2, Database, Play, Pause, GitBranch, ShieldCheck } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 type StageId = "ingest" | "transform" | "validate" | "serve";
@@ -166,12 +166,9 @@ export function PipelineHome() {
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3 font-mono text-xs">
-            <Link href="/resume/" className="inline-flex items-center gap-1.5 bg-cyan-400 px-4 py-2.5 font-bold text-slate-950">
-              <FileText className="h-3.5 w-3.5" /> View Resume
-            </Link>
-            <Link href="/resume/?print=1" className="inline-flex items-center gap-1.5 border border-cyan-400/40 bg-[#0b1926] px-4 py-2.5 text-cyan-200">
-              <Download className="h-3.5 w-3.5" /> Download PDF
-            </Link>
+            <a href={portfolioData.personal.leetcode} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 bg-cyan-400 px-4 py-2.5 font-bold text-slate-950">
+              <Code2 className="h-3.5 w-3.5" /> LeetCode @{portfolioData.personal.leetcodeHandle}
+            </a>
             <a href={portfolioData.personal.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 border border-slate-700 px-4 py-2.5 text-slate-300 hover:border-cyan-400">
               GitHub @{portfolioData.personal.handle} <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
@@ -279,6 +276,9 @@ export function PipelineHome() {
               {portfolioData.about.creative.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
+              <p className="font-mono text-xs text-cyan-300">
+                HOBBIES: {portfolioData.hobbies.join(" · ")}
+              </p>
             </div>
           </div>
           <div className="border border-slate-800 bg-[#0b1622] p-5 lg:col-span-5">

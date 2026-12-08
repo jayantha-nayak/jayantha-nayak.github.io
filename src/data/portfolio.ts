@@ -72,8 +72,15 @@ export const portfolioData = {
     email: "jayanthanayak28@gmail.com",
     phone: "+91-9483412141",
     github: "https://github.com/jayantha-nayak",
+    leetcode: "https://leetcode.com/u/jayanthaNayak/",
+    leetcodeHandle: "jayanthaNayak",
     availability: "Open to Data Engineering, Cloud-Native & Backend/Platform roles",
   },
+  hobbies: [
+    "Travelling",
+    "Reading",
+    "Exploring new tech & building side projects",
+  ],
   about: {
     creative: [
       "I started in Electronics & Communication Engineering (8.9 CGPA) before spending close to three years at TietoEVRY in the Healthcare & Insurance unit, building Snowflake warehouses, Azure pipelines, and SQL Server automation.",

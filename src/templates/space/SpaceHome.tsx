@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Download, FileText, Orbit, Rocket } from "lucide-react";
+import { ArrowUpRight, Code2, Orbit, Rocket } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 export function SpaceHome() {
@@ -105,12 +105,12 @@ export function SpaceHome() {
                 {warp ? "Disengage Warp" : "Engage Warp Drive"}
               </button>
 
-              <Link href="/resume/" className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 backdrop-blur-sm hover:border-sky-300">
-                <FileText className="h-3.5 w-3.5" /> Resume
-              </Link>
-              <Link href="/resume/?print=1" className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 backdrop-blur-sm hover:border-sky-300">
-                <Download className="h-3.5 w-3.5" /> PDF
-              </Link>
+              <a href={portfolioData.personal.leetcode} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 backdrop-blur-sm hover:border-sky-300">
+                <Code2 className="h-3.5 w-3.5" /> LeetCode
+              </a>
+              <a href={portfolioData.personal.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 backdrop-blur-sm hover:border-sky-300">
+                GitHub <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
 
@@ -212,6 +212,9 @@ export function SpaceHome() {
               {portfolioData.about.creative.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
+              <p className="font-mono text-xs text-sky-300">
+                OFF-ORBIT HOBBIES: {portfolioData.hobbies.join(" · ")}
+              </p>
             </div>
           </div>
 

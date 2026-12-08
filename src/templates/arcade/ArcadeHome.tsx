@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Download, FileText, Gamepad2, Zap } from "lucide-react";
+import { ArrowUpRight, Code2, Gamepad2, Zap } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 export function ArcadeHome() {
@@ -40,13 +40,10 @@ export function ArcadeHome() {
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3 text-xs">
-            <Link href="/resume/" className="inline-flex items-center gap-1.5 border-2 border-cyan-400 bg-cyan-400 px-4 py-2 font-bold text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.6)]">
-              <FileText className="h-3.5 w-3.5" /> START // RESUME
-            </Link>
-            <Link href="/resume/?print=1" className="inline-flex items-center gap-1.5 border-2 border-fuchsia-400 px-4 py-2 font-bold text-fuchsia-200 hover:bg-fuchsia-500/20">
-              <Download className="h-3.5 w-3.5" /> SAVE PDF
-            </Link>
-            <a href={portfolioData.personal.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 border border-white/25 px-4 py-2 text-white hover:border-amber-300 hover:text-amber-300">
+            <a href={portfolioData.personal.leetcode} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 border-2 border-cyan-400 bg-cyan-400 px-4 py-2 font-bold text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.6)]">
+              <Code2 className="h-3.5 w-3.5" /> LEETCODE @{portfolioData.personal.leetcodeHandle}
+            </a>
+            <a href={portfolioData.personal.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 border-2 border-fuchsia-400 px-4 py-2 font-bold text-fuchsia-200 hover:bg-fuchsia-500/20">
               GITHUB <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
@@ -107,6 +104,9 @@ export function ArcadeHome() {
               {portfolioData.about.creative.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
+              <p className="text-amber-300">
+                SIDE_QUESTS (HOBBIES): {portfolioData.hobbies.join(" // ")}
+              </p>
             </div>
           </div>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Download, FileText } from "lucide-react";
+import { ArrowUpRight, Code2, Mail } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 export function ProfessionalHome() {
@@ -32,33 +32,29 @@ export function ProfessionalHome() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-3 text-sm font-medium">
-            <Link
-              href="/resume/"
-              className="inline-flex items-center gap-2 bg-stone-900 px-4 py-2.5 text-white transition-colors hover:bg-stone-800"
-            >
-              <FileText className="h-4 w-4" />
-              View Resume
-            </Link>
-            <Link
-              href="/resume/?print=1"
-              className="inline-flex items-center gap-2 border border-stone-300 bg-white px-4 py-2.5 text-stone-800 transition-colors hover:border-stone-900"
-            >
-              <Download className="h-4 w-4" />
-              Download Resume
-            </Link>
             <a
               href={`mailto:${portfolioData.personal.email}`}
-              className="px-2 py-2 text-stone-700 underline underline-offset-4 hover:text-stone-950"
+              className="inline-flex items-center gap-2 bg-stone-900 px-4 py-2.5 text-white transition-colors hover:bg-stone-800"
             >
+              <Mail className="h-4 w-4" />
               {portfolioData.personal.email}
             </a>
             <a
               href={portfolioData.personal.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-2 py-2 text-stone-700 underline underline-offset-4 hover:text-stone-950"
+              className="inline-flex items-center gap-1.5 border border-stone-300 bg-white px-4 py-2.5 text-stone-800 transition-colors hover:border-stone-900"
             >
-              github.com/{portfolioData.personal.handle} <ArrowUpRight className="h-3.5 w-3.5" />
+              GitHub <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href={portfolioData.personal.leetcode}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 border border-stone-300 bg-white px-4 py-2.5 text-stone-800 transition-colors hover:border-stone-900"
+            >
+              <Code2 className="h-4 w-4" />
+              LeetCode @{portfolioData.personal.leetcodeHandle}
             </a>
           </div>
 
@@ -220,6 +216,20 @@ export function ProfessionalHome() {
                 >
                   github.com/{portfolioData.personal.handle}
                 </a>
+              </p>
+              <p>
+                <span className="text-stone-500">LeetCode: </span>
+                <a
+                  href={portfolioData.personal.leetcode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium underline underline-offset-4"
+                >
+                  leetcode.com/u/{portfolioData.personal.leetcodeHandle}
+                </a>
+              </p>
+              <p className="pt-2 text-xs text-stone-500">
+                <strong className="text-stone-700">Interests:</strong> {portfolioData.hobbies.join(" · ")}
               </p>
             </div>
           </div>

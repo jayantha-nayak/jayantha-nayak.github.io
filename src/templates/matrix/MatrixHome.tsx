@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Download, FileText } from "lucide-react";
+import { ArrowUpRight, Code2 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 export function MatrixHome() {
@@ -93,12 +93,12 @@ export function MatrixHome() {
             >
               BLUE PILL: ENTERPRISE CORE
             </button>
-            <Link href="/resume/" className="inline-flex items-center gap-1.5 border border-[#00ff41] px-4 py-2 hover:bg-[#00ff41] hover:text-black">
-              <FileText className="h-3.5 w-3.5" /> VIEW RESUME
-            </Link>
-            <Link href="/resume/?print=1" className="inline-flex items-center gap-1.5 border border-[#00ff41]/50 px-4 py-2 hover:border-[#00ff41]">
-              <Download className="h-3.5 w-3.5" /> PDF
-            </Link>
+            <a href={portfolioData.personal.leetcode} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 border border-[#00ff41] px-4 py-2 hover:bg-[#00ff41] hover:text-black">
+              <Code2 className="h-3.5 w-3.5" /> LEETCODE @{portfolioData.personal.leetcodeHandle}
+            </a>
+            <a href={portfolioData.personal.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 border border-[#00ff41]/50 px-4 py-2 hover:border-[#00ff41]">
+              GITHUB <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </div>
         </section>
 
@@ -162,6 +162,9 @@ export function MatrixHome() {
             {portfolioData.about.creative.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
+            <p className="pt-2 text-[#00ff41]">
+              &gt; HOBBIES: {portfolioData.hobbies.join(" // ")}
+            </p>
           </div>
         </section>
       </main>

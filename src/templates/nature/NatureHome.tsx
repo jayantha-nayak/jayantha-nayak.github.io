@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Download, FileText, Leaf, Sprout } from "lucide-react";
+import { ArrowUpRight, Code2, Leaf, Sprout } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 export function NatureHome() {
@@ -98,13 +98,10 @@ export function NatureHome() {
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3 text-sm font-medium">
-              <Link href="/resume/" className="inline-flex items-center gap-2 rounded-full bg-[#173324] px-5 py-2.5 text-white hover:bg-[#2f6f44]">
-                <FileText className="h-4 w-4" /> View Resume
-              </Link>
-              <Link href="/resume/?print=1" className="inline-flex items-center gap-2 rounded-full border border-[#173324]/30 bg-white/85 px-5 py-2.5 text-[#173324] hover:border-[#173324]">
-                <Download className="h-4 w-4" /> Download PDF
-              </Link>
-              <a href={portfolioData.personal.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 px-3 py-2.5 underline underline-offset-4">
+              <a href={portfolioData.personal.leetcode} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#173324] px-5 py-2.5 text-white hover:bg-[#2f6f44]">
+                <Code2 className="h-4 w-4" /> LeetCode @{portfolioData.personal.leetcodeHandle}
+              </a>
+              <a href={portfolioData.personal.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-[#173324]/30 bg-white/85 px-5 py-2.5 text-[#173324] hover:border-[#173324]">
                 GitHub <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
@@ -184,6 +181,13 @@ export function NatureHome() {
               {portfolioData.about.creative.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
+              <div className="flex flex-wrap gap-2 pt-2">
+                {portfolioData.hobbies.map((h) => (
+                  <span key={h} className="rounded-full bg-[#e3efe0] px-3 py-1 font-mono text-xs text-[#173324]">
+                    {h}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 

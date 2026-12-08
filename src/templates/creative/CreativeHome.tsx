@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Download, FileText, Terminal } from "lucide-react";
+import { ArrowUpRight, Code2, Terminal } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 const tuluSamples = [
@@ -93,21 +93,22 @@ export function CreativeHome() {
                 <span>Explore 3 Projects</span>
               </Link>
 
-              <Link
-                href="/resume/"
+              <a
+                href={portfolioData.personal.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="sketch-pill inline-flex min-h-[44px] items-center gap-2 bg-[#6b4fd8] px-5 font-medium text-white shadow-[0_12px_24px_-14px_rgba(107,79,216,0.7)] transition-transform hover:-translate-y-0.5"
               >
-                <FileText className="h-4 w-4" />
-                <span>View Resume</span>
-              </Link>
+                <Code2 className="h-4 w-4" />
+                <span>LeetCode @{portfolioData.personal.leetcodeHandle}</span>
+              </a>
 
-              <Link
-                href="/resume/?print=1"
+              <a
+                href={`mailto:${portfolioData.personal.email}`}
                 className="sketch-pill inline-flex min-h-[44px] items-center gap-2 border border-[#141316] bg-white px-4 font-medium text-[#141316] transition-transform hover:-translate-y-0.5"
               >
-                <Download className="h-4 w-4" />
-                <span>Download PDF</span>
-              </Link>
+                <span>Email Me</span>
+              </a>
 
               <a
                 href={portfolioData.personal.github}
@@ -445,14 +446,22 @@ export function CreativeHome() {
           </div>
         </section>
 
-        {/* SECTION 4: NOTE ABOUT ME + CONTACT */}
+        {/* SECTION 4: NOTE ABOUT ME + HOBBIES + CONTACT */}
         <section id="about-note" className="grid gap-8 pt-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="font-hand text-xl font-bold text-[#6b4fd8]">04. a note about me</span>
-            <h2 className="mt-1 mb-4 font-display text-3xl font-bold">Beyond the PDF</h2>
+            <h2 className="mt-1 mb-4 font-display text-3xl font-bold">Off the Clock &amp; Beyond Code</h2>
             <div className="space-y-3.5 text-base leading-relaxed text-[#4a484f]">
               {portfolioData.about.creative.map((p, i) => (
                 <p key={i}>{p}</p>
+              ))}
+            </div>
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <span className="font-hand text-lg font-bold text-[#6b4fd8]">hobbies:</span>
+              {portfolioData.hobbies.map((hobby) => (
+                <span key={hobby} className="sketch-pill border border-[#141316]/15 bg-[#f6f5f2] px-3 py-1 font-mono text-xs text-[#141316]">
+                  {hobby}
+                </span>
               ))}
             </div>
           </div>
@@ -481,23 +490,35 @@ export function CreativeHome() {
                     {portfolioData.personal.github}
                   </a>
                 </div>
+                <div>
+                  <span className="text-[#8e8c95]">leetcode: </span>
+                  <a
+                    href={portfolioData.personal.leetcode}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-[#6b4fd8] underline"
+                  >
+                    leetcode.com/u/{portfolioData.personal.leetcodeHandle}
+                  </a>
+                </div>
               </div>
             </div>
 
             <div className="mt-6 flex flex-wrap gap-2.5 text-xs font-medium">
-              <Link
-                href="/resume/"
+              <a
+                href={portfolioData.personal.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="sketch-pill inline-flex items-center gap-1.5 bg-[#141316] px-4 py-2.5 text-white"
               >
-                <FileText className="h-3.5 w-3.5" />
-                View Resume
-              </Link>
+                <Code2 className="h-3.5 w-3.5" />
+                LeetCode Profile
+              </a>
               <Link
-                href="/resume/?print=1"
+                href="/projects/"
                 className="sketch-pill inline-flex items-center gap-1.5 border border-[#141316] bg-white px-4 py-2.5 text-[#141316]"
               >
-                <Download className="h-3.5 w-3.5" />
-                Download PDF
+                Projects &rarr;
               </Link>
             </div>
           </div>

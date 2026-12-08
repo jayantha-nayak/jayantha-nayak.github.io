@@ -74,14 +74,15 @@ export function CommandPalette() {
             <span>cat ~/about.md</span>
             <span className="text-xs text-[#8e8c95]">/about</span>
           </button>
-          <button
-            type="button"
-            onClick={() => go("/resume/")}
+          <a
+            href={portfolioData.personal.leetcode}
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex w-full items-center justify-between rounded-lg border border-[#e8e6e2] bg-[#f6f5f2] px-3 py-2 text-left hover:border-[#6b4fd8] hover:text-[#6b4fd8]"
           >
-            <span>open ~/resume.pdf</span>
-            <span className="text-xs text-[#8e8c95]">/resume</span>
-          </button>
+            <span>open leetcode/@{portfolioData.personal.leetcodeHandle}</span>
+            <span className="text-xs text-[#8e8c95]">external ↗</span>
+          </a>
         </div>
 
         <div className="mt-4 border-t border-[#e8e6e2] pt-3">

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Download, FileText } from "lucide-react";
+import { ArrowUpRight, Code2 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 export function BrutalistHome() {
@@ -27,20 +27,24 @@ export function BrutalistHome() {
               {portfolioData.about.professional}
             </p>
             <div className="flex flex-col gap-2.5 font-mono text-xs font-bold uppercase lg:col-span-4">
-              <Link
-                href="/resume/"
+              <a
+                href={portfolioData.personal.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-between border-2 border-[#111111] bg-[#ff3b1d] px-4 py-3 text-white shadow-[4px_4px_0_#111111] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
               >
-                <span>View Resume</span>
-                <FileText className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/resume/?print=1"
+                <span>LeetCode @{portfolioData.personal.leetcodeHandle}</span>
+                <Code2 className="h-4 w-4" />
+              </a>
+              <a
+                href={portfolioData.personal.github}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-between border-2 border-[#111111] bg-[#ffe600] px-4 py-3 text-[#111111] shadow-[4px_4px_0_#111111] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
               >
-                <span>Download PDF</span>
-                <Download className="h-4 w-4" />
-              </Link>
+                <span>GitHub @{portfolioData.personal.handle}</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
             </div>
           </div>
         </section>
@@ -186,6 +190,9 @@ export function BrutalistHome() {
               {portfolioData.about.creative.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
+              <p className="border-t-2 border-[#111111] pt-3 font-mono text-xs font-bold uppercase">
+                HOBBIES: {portfolioData.hobbies.join(" / ")}
+              </p>
             </div>
           </div>
 

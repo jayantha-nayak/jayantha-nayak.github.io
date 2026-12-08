@@ -164,7 +164,6 @@ export function SiteHeader() {
     { href: "/", label: "Home" },
     { href: "/projects/", label: "Projects" },
     { href: "/about/", label: "About" },
-    { href: "/resume/", label: "Resume" },
   ];
 
   const isDark = DARK_MODES.includes(mode);

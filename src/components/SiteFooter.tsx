@@ -36,9 +36,12 @@ export function SiteFooter() {
           <Link href="/about/" className="hover:underline">
             About
           </Link>
-          <Link href="/resume/" className="hover:underline">
-            Resume
-          </Link>
+          <a href={portfolioData.personal.leetcode} target="_blank" rel="noopener noreferrer" className="hover:underline">
+            LeetCode
+          </a>
+          <a href={portfolioData.personal.github} target="_blank" rel="noopener noreferrer" className="hover:underline">
+            GitHub
+          </a>
           <span className="opacity-70">Cmd/Ctrl+K palette &middot; Shift+M next template</span>
         </div>
       </div>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Download, FileText } from "lucide-react";
+import { ArrowUpRight, Code2 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 type FileKey = "overview" | "projects" | "skills" | "experience" | "about" | "contact";
@@ -121,20 +121,23 @@ export function TerminalHome() {
               </ul>
 
               <div className="mt-4 flex flex-wrap gap-2 border-t border-[#30363d] pt-4 text-xs">
-                <Link
-                  href="/resume/"
+                <a
+                  href={portfolioData.personal.leetcode}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 border border-[#3fb950] px-2.5 py-1.5 text-[#3fb950] hover:bg-[#3fb950] hover:text-[#07090d]"
                 >
-                  <FileText className="h-3.5 w-3.5" />
-                  resume.pdf
-                </Link>
-                <Link
-                  href="/resume/?print=1"
-                  className="inline-flex items-center gap-1.5 border border-[#30363d] px-2.5 py-1.5 text-[#c9d1d9] hover:border-[#58a6ff]"
+                  <Code2 className="h-3.5 w-3.5" />
+                  leetcode/{portfolioData.personal.leetcodeHandle}
+                </a>
+                <a
+                  href={portfolioData.personal.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 border border-[#30363d] px-2.5 py-1.5 text-[#c9d1d9] hover:border-[#58a6ff]"
                 >
-                  <Download className="h-3.5 w-3.5" />
-                  download
-                </Link>
+                  github ↗
+                </a>
               </div>
             </div>
 
@@ -326,6 +329,9 @@ export function TerminalHome() {
                 {portfolioData.about.creative.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
+                <p className="border-t border-[#30363d] pt-3 text-[#3fb950]">
+                  HOBBIES: {portfolioData.hobbies.join(" | ")}
+                </p>
               </div>
             )}
 
@@ -350,6 +356,17 @@ export function TerminalHome() {
                     className="text-[#58a6ff] underline"
                   >
                     &quot;{portfolioData.personal.github}&quot;
+                  </a>
+                </p>
+                <p>
+                  <span className="text-[#8b949e]">LEETCODE=</span>
+                  <a
+                    href={portfolioData.personal.leetcode}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#3fb950] underline"
+                  >
+                    &quot;{portfolioData.personal.leetcode}&quot;
                   </a>
                 </p>
                 <p>

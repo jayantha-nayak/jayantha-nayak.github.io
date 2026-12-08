@@ -11,7 +11,7 @@ export default function AboutPage() {
       <main className="min-h-screen bg-[#faf9f6] px-5 py-12 text-stone-900">
         <div className="mx-auto max-w-4xl">
           <p className="font-mono text-xs uppercase tracking-widest text-stone-500">About</p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold text-stone-950">Background &amp; Approach</h1>
+          <h1 className="mt-2 font-serif text-4xl font-semibold text-stone-950">Background &amp; Interests</h1>
           <p className="mt-4 text-lg leading-relaxed text-stone-700">{portfolioData.about.professional}</p>
           <div className="mt-6 space-y-4 border-t border-stone-300 pt-6 text-stone-700">
             {portfolioData.about.creative.map((p, i) => (
@@ -19,6 +19,16 @@ export default function AboutPage() {
                 {p}
               </p>
             ))}
+          </div>
+          <div className="mt-8 border-t border-stone-300 pt-6 text-sm text-stone-700">
+            <strong className="text-stone-950">Hobbies &amp; Interests:</strong>{" "}
+            {portfolioData.hobbies.join(" · ")}
+          </div>
+          <div className="mt-4 text-sm text-stone-700">
+            <strong className="text-stone-950">LeetCode:</strong>{" "}
+            <a href={portfolioData.personal.leetcode} target="_blank" rel="noopener noreferrer" className="underline">
+              leetcode.com/u/{portfolioData.personal.leetcodeHandle}
+            </a>
           </div>
         </div>
       </main>
@@ -34,6 +44,15 @@ export default function AboutPage() {
             {portfolioData.about.creative.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
+            <p className="border-t border-[#30363d] pt-3 text-[#58a6ff]">
+              HOBBIES: {portfolioData.hobbies.join(" | ")}
+            </p>
+            <p>
+              LEETCODE:{" "}
+              <a href={portfolioData.personal.leetcode} target="_blank" rel="noopener noreferrer" className="text-[#3fb950] underline">
+                {portfolioData.personal.leetcode}
+              </a>
+            </p>
           </div>
         </div>
       </main>
@@ -51,6 +70,9 @@ export default function AboutPage() {
             {portfolioData.about.creative.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
+            <p className="border-t-2 border-[#111111] pt-3 font-mono text-xs font-bold uppercase">
+              HOBBIES: {portfolioData.hobbies.join(" / ")}
+            </p>
           </div>
         </div>
       </main>
@@ -66,6 +88,7 @@ export default function AboutPage() {
             {portfolioData.about.creative.map((p, i) => (
               <p key={i} className="leading-relaxed">{p}</p>
             ))}
+            <p><strong>Hobbies:</strong> {portfolioData.hobbies.join(", ")}</p>
           </div>
         </div>
       </main>
@@ -76,11 +99,28 @@ export default function AboutPage() {
     <main className="dot-paper min-h-screen bg-[#ffffff] px-4 py-12 text-[#141316] sm:px-6">
       <div className="sketch-box mx-auto max-w-4xl border-[1.5px] border-[#141316] bg-[#f6f5f2] p-6 sm:p-8">
         <span className="font-hand text-2xl font-bold text-[#6b4fd8]">a note about me</span>
-        <h1 className="mt-1 font-display text-3xl font-bold sm:text-4xl">Beyond the Resume</h1>
+        <h1 className="mt-1 font-display text-3xl font-bold sm:text-4xl">Off the Clock &amp; Beyond Code</h1>
         <div className="mt-6 space-y-4 text-base leading-relaxed text-[#4a484f]">
           {portfolioData.about.creative.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[#e8e6e2] pt-5">
+          <span className="font-hand text-lg font-bold text-[#6b4fd8]">hobbies:</span>
+          {portfolioData.hobbies.map((h) => (
+            <span key={h} className="sketch-pill border border-[#141316]/15 bg-white px-3 py-1 font-mono text-xs">
+              {h}
+            </span>
+          ))}
+          <a
+            href={portfolioData.personal.leetcode}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sketch-pill bg-[#6b4fd8] px-3 py-1 font-mono text-xs text-white"
+          >
+            LeetCode @{portfolioData.personal.leetcodeHandle} ↗
+          </a>
         </div>
 
         <div className="mt-8 border-t border-[#e8e6e2] pt-6">
