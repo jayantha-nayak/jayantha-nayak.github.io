@@ -50,26 +50,6 @@ export function BrutalistHome() {
           </div>
         </section>
 
-        {/* Stark Impact Strip */}
-        <section className="mt-8 grid grid-cols-2 border-2 border-[#111111] bg-[#111111] text-white sm:grid-cols-4">
-          <div className="border-b border-r border-white/20 p-5 sm:border-b-0">
-            <div className="font-mono text-3xl font-bold text-[#ffe600]">~3 YRS</div>
-            <div className="mt-1 font-mono text-xs uppercase">Data &amp; ETL</div>
-          </div>
-          <div className="border-b border-white/20 p-5 sm:border-b-0 sm:border-r">
-            <div className="font-mono text-3xl font-bold text-[#ffe600]">95%</div>
-            <div className="mt-1 font-mono text-xs uppercase">Validation Saved</div>
-          </div>
-          <div className="border-r border-white/20 p-5">
-            <div className="font-mono text-3xl font-bold text-[#ff3b1d]">649+</div>
-            <div className="mt-1 font-mono text-xs uppercase">K8s Security Tests</div>
-          </div>
-          <div className="p-5">
-            <div className="font-mono text-3xl font-bold text-white">8.9/10</div>
-            <div className="mt-1 font-mono text-xs uppercase">B.E. ECE CGPA</div>
-          </div>
-        </section>
-
         {/* Numbered Project Posters */}
         <section className="mt-12">
           <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b-4 border-[#111111] pb-2">

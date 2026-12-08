@@ -58,26 +58,6 @@ export function ProfessionalHome() {
               LeetCode @{portfolioData.personal.leetcodeHandle}
             </a>
           </div>
-
-          {/* Verified Impact Strip */}
-          <div className="mt-10 grid grid-cols-2 border-y border-stone-300 sm:grid-cols-4">
-            <div className="border-r border-stone-200 py-4 pr-4">
-              <span className="font-serif text-2xl font-semibold text-stone-950">~3 yrs</span>
-              <p className="mt-0.5 text-xs text-stone-500">Enterprise Data &amp; ETL</p>
-            </div>
-            <div className="border-r border-stone-200 px-4 py-4">
-              <span className="font-serif text-2xl font-semibold text-stone-950">95%</span>
-              <p className="mt-0.5 text-xs text-stone-500">Manual validation time saved</p>
-            </div>
-            <div className="border-r border-stone-200 px-4 py-4">
-              <span className="font-serif text-2xl font-semibold text-stone-950">40%</span>
-              <p className="mt-0.5 text-xs text-stone-500">Stored procedure load reduction</p>
-            </div>
-            <div className="py-4 pl-4">
-              <span className="font-serif text-2xl font-semibold text-stone-950">8.9 / 10</span>
-              <p className="mt-0.5 text-xs text-stone-500">B.E. ECE (MITE Karnataka)</p>
-            </div>
-          </div>
         </section>
 
         {/* Selected Projects */}

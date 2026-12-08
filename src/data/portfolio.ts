@@ -66,7 +66,6 @@ export const portfolioData = {
     secondaryTitle: "Cloud-Native Security & Distributed Systems Builder",
     location: "Udupi, India",
     email: "jayanthanayak28@gmail.com",
-    phone: "+91-9483412141",
     github: "https://github.com/jayantha-nayak",
     leetcode: "https://leetcode.com/u/jayanthaNayak/",
     leetcodeHandle: "jayanthaNayak",
@@ -79,7 +78,7 @@ export const portfolioData = {
   ],
   about: {
     creative: [
-      "I started in Electronics & Communication Engineering (8.9 CGPA) before spending close to three years at TietoEVRY in the Healthcare & Insurance unit, building Snowflake warehouses, Azure pipelines, and SQL Server automation.",
+      "I started in Electronics & Communication Engineering before spending close to three years at TietoEVRY in the Healthcare & Insurance unit, building Snowflake warehouses, Azure pipelines, and SQL Server automation.",
       "Outside of enterprise ETL, I don't like treating software as a black box. When I want to understand a domain, I build a full system for it: an ML-driven Kubernetes CNAPP security scanner, a Unicode 16.0 Tigalari script & Tulu translation engine, and FastAPI microservices — alongside bare-metal x86 kernels and UDP networking tools.",
       "I care about engineering that holds up under real constraints: sub-millisecond AST scans, 95% faster data validation, and preserving regional linguistic heritage with clean tooling.",
     ],
@@ -324,7 +323,6 @@ export const portfolioData = {
     institution: "Mangalore Institute of Technology & Engineering",
     location: "Karnataka, IN",
     period: "2018 – 2022",
-    cgpa: "8.9 / 10",
   },
   certifications: [
     {
@@ -364,10 +362,10 @@ export const portfolioData = {
       period: "2018 – 2022",
       title: "B.E. Electronics & Communication",
       org: "MITE, Karnataka",
-      badge: "CGPA 8.9 / 10",
+      badge: "B.E. ECE",
       summary: "Built foundational engineering skills in C, electronics, and distributed logic.",
       details: [
-        "Graduated with 8.9/10 CGPA from Mangalore Institute of Technology & Engineering.",
+        "Graduated in Electronics & Communication Engineering from Mangalore Institute of Technology & Engineering.",
         "Developed strong problem-solving fundamentals bridging hardware thinking and software.",
       ],
     },
