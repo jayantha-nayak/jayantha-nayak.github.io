@@ -1,11 +1,26 @@
-export type TemplateMode = "creative" | "professional" | "terminal" | "brutalist" | "retro";
+export type TemplateMode =
+  | "creative"
+  | "professional"
+  | "terminal"
+  | "brutalist"
+  | "retro"
+  | "pipeline"
+  | "matrix"
+  | "space"
+  | "nature"
+  | "arcade";
 
-export const TEMPLATE_MODES: { id: TemplateMode; label: string; tag: string }[] = [
-  { id: "creative", label: "Creative", tag: "Sketchbook & Lab" },
-  { id: "professional", label: "Professional", tag: "Editorial Monograph" },
-  { id: "terminal", label: "Terminal", tag: "Interactive Unix Shell" },
-  { id: "brutalist", label: "Brutalist", tag: "Raw Poster Grid" },
-  { id: "retro", label: "Retro OS", tag: "Windowed Desktop" },
+export const TEMPLATE_MODES: { id: TemplateMode; label: string; tag: string; group: "core" | "funky" }[] = [
+  { id: "creative", label: "Creative", tag: "Sketchbook & Lab", group: "core" },
+  { id: "professional", label: "Professional", tag: "Editorial Monograph", group: "core" },
+  { id: "pipeline", label: "Data Pipeline", tag: "Animated ETL DAG", group: "funky" },
+  { id: "matrix", label: "Matrix", tag: "Digital Rain CRT", group: "funky" },
+  { id: "space", label: "Deep Space", tag: "Warp Starfield & Orbit", group: "funky" },
+  { id: "nature", label: "Living Nature", tag: "Botanical & Fireflies", group: "funky" },
+  { id: "arcade", label: "Synth Arcade", tag: "80s Grid & Neon", group: "funky" },
+  { id: "terminal", label: "Terminal", tag: "Interactive Unix Shell", group: "funky" },
+  { id: "brutalist", label: "Brutalist", tag: "Raw Poster Grid", group: "funky" },
+  { id: "retro", label: "Retro OS", tag: "Windowed Desktop", group: "funky" },
 ];
 
 export interface ProjectItem {

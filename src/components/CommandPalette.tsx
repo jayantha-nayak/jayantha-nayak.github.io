@@ -24,7 +24,7 @@ export function CommandPalette() {
       aria-label="Command palette"
     >
       <div
-        className="sketch-box w-full max-w-lg border-2 border-[#141316] bg-white p-5 font-mono text-sm text-[#141316] shadow-[0_24px_48px_-18px_rgba(20,19,22,0.45)]"
+        className="sketch-box max-h-[85vh] w-full max-w-lg overflow-y-auto border-2 border-[#141316] bg-white p-5 font-mono text-sm text-[#141316] shadow-[0_24px_48px_-18px_rgba(20,19,22,0.45)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-3 flex items-center justify-between border-b border-[#e8e6e2] pb-2.5 text-xs text-[#8e8c95]">
