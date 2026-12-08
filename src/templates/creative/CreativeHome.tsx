@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Code2, Terminal } from "lucide-react";
+import { JourneyFlow } from "@/components/JourneyFlow";
 import { portfolioData } from "@/data/portfolio";
 
 const tuluSamples = [
@@ -403,47 +404,13 @@ export function CreativeHome() {
           </div>
         </section>
 
-        {/* SECTION 3: JOURNEY */}
+        {/* SECTION 3: JOURNEY FLOW */}
         <section id="journey" className="border-b border-[#e8e6e2] py-14">
-          <span className="font-hand text-xl font-bold text-[#6b4fd8]">03. timeline</span>
+          <span className="font-hand text-xl font-bold text-[#6b4fd8]">03. the journey flow</span>
           <h2 className="mb-8 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            Experience &amp; Milestones
+            From MITE to Cloud-Native Systems
           </h2>
-
-          <div className="space-y-8 border-l-2 border-[#141316]/20 pl-6">
-            {portfolioData.experience.map((exp) => (
-              <div key={exp.role} className="relative">
-                <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-[#6b4fd8] bg-white" />
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-display text-xl font-bold">
-                    {exp.role} &mdash; {exp.company}
-                  </h3>
-                  <span className="font-mono text-xs font-medium text-[#6b4fd8]">{exp.period}</span>
-                </div>
-                <p className="font-mono text-xs text-[#8e8c95]">
-                  {exp.unit} &bull; {exp.location}
-                </p>
-                <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm text-[#4a484f]">
-                  {exp.highlights.map((h, i) => (
-                    <li key={i}>{h}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-
-            <div className="relative">
-              <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-[#141316] bg-white" />
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-display text-xl font-bold">{portfolioData.education.degree}</h3>
-                <span className="font-mono text-xs text-[#4a484f]">
-                  {portfolioData.education.period} &bull; CGPA {portfolioData.education.cgpa}
-                </span>
-              </div>
-              <p className="font-mono text-xs text-[#8e8c95]">
-                {portfolioData.education.institution} &bull; {portfolioData.education.location}
-              </p>
-            </div>
-          </div>
+          <JourneyFlow variant="creative" />
         </section>
 
         {/* SECTION 4: NOTE ABOUT ME + HOBBIES + CONTACT */}

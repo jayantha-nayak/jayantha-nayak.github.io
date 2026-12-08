@@ -4,20 +4,16 @@ export type TemplateMode =
   | "terminal"
   | "brutalist"
   | "retro"
-  | "pipeline"
   | "matrix"
   | "space"
-  | "nature"
-  | "arcade";
+  | "nature";
 
 export const TEMPLATE_MODES: { id: TemplateMode; label: string; tag: string; group: "core" | "funky" }[] = [
   { id: "creative", label: "Creative", tag: "Sketchbook & Lab", group: "core" },
   { id: "professional", label: "Professional", tag: "Editorial Monograph", group: "core" },
-  { id: "pipeline", label: "Data Pipeline", tag: "Animated ETL DAG", group: "funky" },
   { id: "matrix", label: "Matrix", tag: "Digital Rain CRT", group: "funky" },
   { id: "space", label: "Deep Space", tag: "Warp Starfield & Orbit", group: "funky" },
   { id: "nature", label: "Living Nature", tag: "Botanical & Fireflies", group: "funky" },
-  { id: "arcade", label: "Synth Arcade", tag: "80s Grid & Neon", group: "funky" },
   { id: "terminal", label: "Terminal", tag: "Interactive Unix Shell", group: "funky" },
   { id: "brutalist", label: "Brutalist", tag: "Raw Poster Grid", group: "funky" },
   { id: "retro", label: "Retro OS", tag: "Windowed Desktop", group: "funky" },
@@ -362,4 +358,56 @@ export const portfolioData = {
       detail: "Recognized at TietoEVRY for significant achievement and contribution.",
     },
   ] as CertificationItem[],
+  journey: [
+    {
+      step: "01",
+      period: "2018 – 2022",
+      title: "B.E. Electronics & Communication",
+      org: "MITE, Karnataka",
+      badge: "CGPA 8.9 / 10",
+      summary: "Built foundational engineering skills in C, electronics, and distributed logic.",
+      details: [
+        "Graduated with 8.9/10 CGPA from Mangalore Institute of Technology & Engineering.",
+        "Developed strong problem-solving fundamentals bridging hardware thinking and software.",
+      ],
+    },
+    {
+      step: "02",
+      period: "Aug 2022 – Sep 2023",
+      title: "Trainee Engineer (R&D)",
+      org: "TietoEVRY · Bangalore",
+      badge: "-60% Validation Time",
+      summary: "Digital Innovation R&D — SQL migration validation, ER modeling & ETL tooling.",
+      details: [
+        "Executed SQL migration validation across SQL Server, MySQL, Informatica Cloud, and Snowflake.",
+        "Built an initial ETL Validation Tool reducing validation time by 60%.",
+        "Created ER models for distributed databases and automated tasks with Python and MS Azure.",
+      ],
+    },
+    {
+      step: "03",
+      period: "Oct 2023 – Aug 2025",
+      title: "Associate Software Engineer",
+      org: "TietoEVRY · Healthcare & Insurance",
+      badge: "-95% Validation · -40% Load",
+      summary: "Architected Snowflake + Azure + Databricks solutions and enterprise validation suites.",
+      details: [
+        "Snowflake + Azure + Databricks solutions boosted data processing efficiency by 30%.",
+        "Optimized legacy SQL Server stored procedures, cutting load times by 40%.",
+        "Built Python Snowflake-to-Git deployment utility (-60% deploy time) and multi-format Data Validation Tool (-95% manual effort).",
+      ],
+    },
+    {
+      step: "04",
+      period: "2024 – Present",
+      title: "Certs & Systems Builder",
+      org: "Cloud-Native, ML Security & NLP",
+      badge: "6 Credentials · 3 Flagships",
+      summary: "Microsoft Azure Data, Snowflake, Gen AI, K8s ML Security, Tulu NMT & Microservices.",
+      details: [
+        "Earned Microsoft Azure Data Fundamentals (Mar 2025), Snowflake Badge, Power BI, Gen AI, Tech Utsav, and Team Kudos Awards.",
+        "Built k8s_security_assessment (649 tests), tulu-model (Unicode 16.0 Tigalari + NMT), and ecommerce_microservices.",
+      ],
+    },
+  ],
 };

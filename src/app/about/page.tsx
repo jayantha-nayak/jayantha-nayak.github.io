@@ -35,7 +35,7 @@ export default function AboutPage() {
     );
   }
 
-  if (mode === "terminal" || mode === "pipeline" || mode === "matrix" || mode === "space" || mode === "arcade") {
+  if (mode === "terminal" || mode === "matrix" || mode === "space") {
     return (
       <main className="min-h-screen bg-[#07090d] px-4 py-10 font-mono text-xs text-[#c9d1d9] sm:px-6">
         <div className="mx-auto max-w-4xl border border-[#30363d] bg-[#0d1117] p-6">

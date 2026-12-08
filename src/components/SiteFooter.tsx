@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useTemplate } from "./TemplateProvider";
 import { portfolioData, type TemplateMode } from "@/data/portfolio";
 
-const DARK_MODES: TemplateMode[] = ["terminal", "pipeline", "matrix", "space", "arcade"];
+const DARK_MODES: TemplateMode[] = ["terminal", "matrix", "space"];
 
 export function SiteFooter() {
   const { mode } = useTemplate();

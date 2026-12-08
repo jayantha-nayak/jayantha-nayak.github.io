@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Code2 } from "lucide-react";
+import { JourneyFlow } from "@/components/JourneyFlow";
 import { portfolioData } from "@/data/portfolio";
 
 export function BrutalistHome() {
@@ -180,43 +181,26 @@ export function BrutalistHome() {
           </div>
         </section>
 
-        {/* Note About Me + Experience */}
-        <section className="mt-12 grid gap-6 lg:grid-cols-12">
-          <div className="border-2 border-[#111111] bg-white p-6 shadow-[6px_6px_0_#111111] lg:col-span-5">
-            <h2 className="border-b-2 border-[#111111] pb-2 font-display text-2xl font-extrabold uppercase">
-              03 / Note About Me
-            </h2>
-            <div className="mt-4 space-y-3 text-sm leading-relaxed">
-              {portfolioData.about.creative.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-              <p className="border-t-2 border-[#111111] pt-3 font-mono text-xs font-bold uppercase">
-                HOBBIES: {portfolioData.hobbies.join(" / ")}
-              </p>
-            </div>
-          </div>
+        {/* Journey Flow */}
+        <section className="mt-12">
+          <h2 className="mb-5 border-b-4 border-[#111111] pb-2 font-display text-3xl font-extrabold uppercase">
+            03 / Journey Flow
+          </h2>
+          <JourneyFlow variant="brutalist" />
+        </section>
 
-          <div className="border-2 border-[#111111] bg-white p-6 shadow-[6px_6px_0_#111111] lg:col-span-7">
-            <h2 className="border-b-2 border-[#111111] pb-2 font-display text-2xl font-extrabold uppercase">
-              04 / Experience
-            </h2>
-            <div className="mt-4 space-y-5">
-              {portfolioData.experience.map((exp) => (
-                <div key={exp.role} className="border-b border-[#111111]/20 pb-4 last:border-b-0">
-                  <div className="flex flex-wrap justify-between gap-2 font-mono text-xs font-bold">
-                    <span>
-                      {exp.role} &mdash; {exp.company}
-                    </span>
-                    <span className="bg-[#ffe600] px-1.5">{exp.period}</span>
-                  </div>
-                  <ul className="mt-2 list-disc space-y-1 pl-4 text-sm">
-                    {exp.highlights.map((h, i) => (
-                      <li key={i}>{h}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+        {/* Note About Me */}
+        <section className="mt-12 border-2 border-[#111111] bg-white p-6 shadow-[6px_6px_0_#111111]">
+          <h2 className="border-b-2 border-[#111111] pb-2 font-display text-2xl font-extrabold uppercase">
+            04 / Note About Me &amp; Hobbies
+          </h2>
+          <div className="mt-4 space-y-3 text-sm leading-relaxed">
+            {portfolioData.about.creative.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+            <p className="border-t-2 border-[#111111] pt-3 font-mono text-xs font-bold uppercase">
+              HOBBIES: {portfolioData.hobbies.join(" / ")}
+            </p>
           </div>
         </section>
       </main>

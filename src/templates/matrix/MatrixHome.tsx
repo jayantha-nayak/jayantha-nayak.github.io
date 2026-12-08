@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Code2 } from "lucide-react";
+import { JourneyFlow } from "@/components/JourneyFlow";
 import { portfolioData } from "@/data/portfolio";
 
 export function MatrixHome() {
@@ -153,6 +154,12 @@ export function MatrixHome() {
               </Link>
             </article>
           ))}
+        </section>
+
+        {/* Journey Flow */}
+        <section className="mt-8 border border-[#00ff41]/35 bg-black/85 p-6">
+          <p className="mb-4 text-xs text-[#00ff41]">// EXECUTION_FLOW: JOURNEY</p>
+          <JourneyFlow variant="matrix" />
         </section>
 
         {/* Note About Me */}

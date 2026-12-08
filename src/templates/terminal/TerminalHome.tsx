@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Code2 } from "lucide-react";
+import { JourneyFlow } from "@/components/JourneyFlow";
 import { portfolioData } from "@/data/portfolio";
 
 type FileKey = "overview" | "projects" | "skills" | "experience" | "about" | "contact";
@@ -294,35 +295,7 @@ export function TerminalHome() {
               </div>
             )}
 
-            {activeFile === "experience" && (
-              <div className="space-y-6 text-xs">
-                {portfolioData.experience.map((exp) => (
-                  <div key={exp.role} className="border-l-2 border-[#3fb950] pl-4">
-                    <div className="flex flex-wrap justify-between gap-2 text-white">
-                      <strong>
-                        {exp.role} @ {exp.company}
-                      </strong>
-                      <span className="text-[#3fb950]">{exp.period}</span>
-                    </div>
-                    <p className="text-[#8b949e]">
-                      {exp.unit} &bull; {exp.location}
-                    </p>
-                    <ul className="mt-2 list-disc space-y-1 pl-4 text-[#c9d1d9]">
-                      {exp.highlights.map((h, idx) => (
-                        <li key={idx}>{h}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-                <div className="border-l-2 border-[#58a6ff] pl-4">
-                  <strong className="text-white">{portfolioData.education.degree}</strong>
-                  <p className="text-[#8b949e]">
-                    {portfolioData.education.institution} &bull; {portfolioData.education.period} &bull; CGPA{" "}
-                    {portfolioData.education.cgpa}
-                  </p>
-                </div>
-              </div>
-            )}
+            {activeFile === "experience" && <JourneyFlow variant="terminal" />}
 
             {activeFile === "about" && (
               <div className="space-y-4 text-xs leading-relaxed text-[#c9d1d9]">

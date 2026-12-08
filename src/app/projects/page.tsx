@@ -58,7 +58,7 @@ export default function ProjectsPage() {
     );
   }
 
-  if (mode === "terminal" || mode === "pipeline" || mode === "matrix" || mode === "space" || mode === "arcade") {
+  if (mode === "terminal" || mode === "matrix" || mode === "space") {
     return (
       <main className="min-h-screen bg-[#07090d] px-4 py-10 font-mono text-[#c9d1d9] sm:px-6">
         <div className="mx-auto max-w-6xl space-y-5">

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Code2, Leaf, Sprout } from "lucide-react";
+import { JourneyFlow } from "@/components/JourneyFlow";
 import { portfolioData } from "@/data/portfolio";
 
 export function NatureHome() {
@@ -171,6 +172,12 @@ export function NatureHome() {
               </article>
             ))}
           </div>
+        </section>
+
+        {/* Journey Growth Flow */}
+        <section className="mt-12">
+          <h2 className="mb-5 font-serif text-3xl font-semibold text-[#12291c]">Growth &amp; Journey Flow</h2>
+          <JourneyFlow variant="nature" />
         </section>
 
         {/* Note About Me & Ecosystem Skills */}

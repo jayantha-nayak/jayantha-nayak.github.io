@@ -98,7 +98,7 @@ function TemplateDropdown({ dark }: { dark?: boolean }) {
           </div>
 
           <p className="mb-1.5 mt-3 px-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#6b4fd8]">
-            Funky &amp; Animated (8)
+            Funky &amp; Animated (6)
           </p>
           <div className="grid grid-cols-2 gap-1.5">
             {funkyModes.map((t) => (
@@ -129,7 +129,7 @@ function TemplateDropdown({ dark }: { dark?: boolean }) {
   );
 }
 
-const DARK_MODES: TemplateMode[] = ["terminal", "pipeline", "matrix", "space", "arcade"];
+const DARK_MODES: TemplateMode[] = ["terminal", "matrix", "space"];
 
 export function SiteHeader() {
   const { mode, setPaletteOpen } = useTemplate();

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Code2, Folder, Terminal, User, Cpu, Briefcase } from "lucide-react";
+import { JourneyFlow } from "@/components/JourneyFlow";
 import { portfolioData } from "@/data/portfolio";
 
 type WindowId = "about" | "projects" | "skills" | "experience" | "profiles";
@@ -208,35 +209,9 @@ export function RetroHome() {
             )}
 
             {activeWin === "experience" && (
-              <div className="space-y-5">
-                <h2 className="border-b border-[#808080] pb-2 text-base font-bold">
-                  Work History &amp; Education
-                </h2>
-                {portfolioData.experience.map((exp) => (
-                  <div key={exp.role} className="border-b border-[#d4d4d4] pb-3">
-                    <div className="flex flex-wrap justify-between font-bold text-[#000080]">
-                      <span>
-                        {exp.role} &mdash; {exp.company}
-                      </span>
-                      <span>{exp.period}</span>
-                    </div>
-                    <p className="text-[#555]">
-                      {exp.unit} &bull; {exp.location}
-                    </p>
-                    <ul className="mt-2 list-disc space-y-1 pl-4 text-[#222]">
-                      {exp.highlights.map((h, i) => (
-                        <li key={i}>{h}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-                <div>
-                  <strong className="text-[#000080]">{portfolioData.education.degree}</strong>
-                  <p className="text-[#444]">
-                    {portfolioData.education.institution} ({portfolioData.education.period}) &bull; CGPA{" "}
-                    {portfolioData.education.cgpa}
-                  </p>
-                </div>
+              <div className="space-y-4">
+                <h2 className="border-b border-[#808080] pb-2 text-base font-bold">Journey Flow</h2>
+                <JourneyFlow variant="retro" />
               </div>
             )}
 

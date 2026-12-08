@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Code2, Orbit, Rocket } from "lucide-react";
+import { JourneyFlow } from "@/components/JourneyFlow";
 import { portfolioData } from "@/data/portfolio";
 
 export function SpaceHome() {
@@ -202,6 +203,12 @@ export function SpaceHome() {
           <Link href={`/projects/${activeProject.slug}/`} className="mt-4 inline-block font-mono text-xs text-sky-300 underline">
             Open Full Mission Dossier &rarr;
           </Link>
+        </section>
+
+        {/* Journey Trajectory Flow */}
+        <section className="mt-10 rounded-2xl border border-indigo-400/25 bg-[#080b1f]/80 p-6 backdrop-blur-md">
+          <h2 className="mb-4 font-mono text-xs uppercase text-sky-300">TRAJECTORY_FLOW // JOURNEY</h2>
+          <JourneyFlow variant="space" />
         </section>
 
         {/* About & Tech Constellations */}

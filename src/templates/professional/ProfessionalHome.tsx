@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUpRight, Code2, Mail } from "lucide-react";
+import { JourneyFlow } from "@/components/JourneyFlow";
 import { portfolioData } from "@/data/portfolio";
 
 export function ProfessionalHome() {
@@ -143,43 +144,10 @@ export function ProfessionalHome() {
           </div>
         </section>
 
-        {/* Experience & Education */}
+        {/* Experience & Journey Flow */}
         <section className="border-b border-stone-300 py-12">
-          <h2 className="mb-8 font-serif text-2xl font-semibold text-stone-950">Experience &amp; Education</h2>
-          <div className="space-y-8">
-            {portfolioData.experience.map((exp) => (
-              <div key={exp.role} className="grid gap-2 md:grid-cols-12">
-                <div className="text-sm text-stone-500 md:col-span-4">
-                  <p className="font-medium text-stone-800">{exp.period}</p>
-                  <p>{exp.location}</p>
-                </div>
-                <div className="md:col-span-8">
-                  <h3 className="text-base font-semibold text-stone-950">
-                    {exp.role} &mdash; {exp.company}
-                  </h3>
-                  <p className="text-sm text-stone-500">{exp.unit}</p>
-                  <ul className="mt-2.5 list-disc space-y-1.5 pl-4 text-sm text-stone-700">
-                    {exp.highlights.map((h, i) => (
-                      <li key={i}>{h}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-
-            <div className="grid gap-2 border-t border-stone-200 pt-6 md:grid-cols-12">
-              <div className="text-sm text-stone-500 md:col-span-4">
-                <p className="font-medium text-stone-800">{portfolioData.education.period}</p>
-                <p>CGPA: {portfolioData.education.cgpa}</p>
-              </div>
-              <div className="md:col-span-8">
-                <h3 className="text-base font-semibold text-stone-950">{portfolioData.education.degree}</h3>
-                <p className="text-sm text-stone-600">
-                  {portfolioData.education.institution}, {portfolioData.education.location}
-                </p>
-              </div>
-            </div>
-          </div>
+          <h2 className="mb-6 font-serif text-2xl font-semibold text-stone-950">Career &amp; Education Flow</h2>
+          <JourneyFlow variant="professional" />
         </section>
 
         {/* Certifications & Contact */}
